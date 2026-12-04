@@ -278,12 +278,11 @@ async function fetchPostsFromZenSeoSitemap() {
       return [];
     }
 
-    // WordPress stores editorial releases in the supported `flyers` and
-    // `remixes` post types as well as the native `post` type. Products and
-    // pages have their own sitemap owners and must not land here.
+    // Only native posts have a frontend renderer. `flyers` and `remixes`
+    // permalinks currently return 404, so they must stay out of the sitemap.
     const normalized = posts
       .map(post => normalizePost(post, post?.lang || 'en'))
-      .filter(post => ['post', 'flyers', 'remixes'].includes(post.type) && post.slug && !post.noindex);
+      .filter(post => post.type === 'post' && post.slug && !post.noindex);
 
     console.log(`✅ Indexable posts loaded via Zen SEO endpoint: ${normalized.length}`);
     return normalized;
