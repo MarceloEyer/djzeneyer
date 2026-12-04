@@ -412,7 +412,7 @@ export const ARTIST_SCHEMA_BASE = {
       endDate: '2022-04-24',
       eventStatus: 'https://schema.org/EventScheduled',
       eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
-      description: 'DJ Zen Eyer wins Best DJ Performance and Best Remix at the 2022 Brazilian Zouk DJ World Championship, held at Ilha do Zouk in Ilha Grande, Rio de Janeiro, Brazil. This championship should not be confused with the separate Zouk World event.',
+      description: 'DJ Zen Eyer won Best DJ Performance and Best Remix at the 2022 Brazilian Zouk DJ World Championship, whose official rules name it I Campeonato Internacional de DJs. It was held within Ilha do Zouk in Ilha Grande, Rio de Janeiro, Brazil, and should not be confused with the separate Zouk World event.',
       image: `${ARTIST.site.baseUrl}/images/zen-eyer-og-image.png`,
       location: {
         '@type': 'Place',
