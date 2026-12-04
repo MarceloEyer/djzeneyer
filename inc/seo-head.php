@@ -14,7 +14,9 @@ add_action('wp_head', function () {
     if (is_admin()) return;
     if (function_exists('djz_is_native_woocommerce_page') && djz_is_native_woocommerce_page()) return;
 
-    $base_url = untrailingslashit(home_url());
+    // On PT requests home_url() already ends in /pt, and REQUEST_URI carries it too.
+    // Use the site root so canonical and schema URLs never become /pt/pt/.
+    $base_url = preg_replace('#/pt$#', '', untrailingslashit(home_url()));
     $path = strtok($_SERVER['REQUEST_URI'] ?? '/', '?') ?: '/';
     $is_pt = preg_match('#^/pt(?:/|$)#', $path) === 1;
     $canonical = $base_url . rtrim($path, '/');
