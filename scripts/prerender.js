@@ -29,6 +29,7 @@ let routesList = [];
 const EXPECTED_CANONICAL_OVERRIDES = new Map();
 const ROUTES_DATA_PATH = join(__dirname, '..', 'src', 'config', 'routes-slugs.json');
 const ENCYCLOPEDIA_TERMS_PATH = join(__dirname, '..', 'src', 'config', 'encyclopedia-term-slugs.json');
+const RELEASE_SLUGS_PATH = join(__dirname, '..', 'src', 'config', 'release-slugs.json');
 try {
   if (existsSync(ROUTES_DATA_PATH)) {
     const data = JSON.parse(readFileSync(ROUTES_DATA_PATH, 'utf8'));
@@ -60,6 +61,24 @@ try {
         if (!routesList.includes(ptRoute)) { routesList.push(ptRoute); added++; }
       }
       console.log(`📚 Encyclopedia: ${added} rotas adicionadas ao prerender.`);
+    }
+
+    // Release detail routes are dynamic in React Router but their content is
+    // static in the frontend discography. Inject both localized slugs so the
+    // deploy produces real HTML files instead of static-server 404s.
+    const releaseRoute = data.routes.find(r => r.key === 'release-detail');
+    if (releaseRoute) {
+      const releaseData = JSON.parse(readFileSync(RELEASE_SLUGS_PATH, 'utf8'));
+      let added = 0;
+      for (const release of releaseData.releases || []) {
+        const enSlug = release.en || release.id;
+        const ptSlug = release.pt || release.id;
+        const enRoute = `/${releaseRoute.en.replace('/:id', '')}/${enSlug}`;
+        const ptRoute = `/pt/${releaseRoute.pt.replace('/:id', '')}/${ptSlug}`;
+        if (!routesList.includes(enRoute)) { routesList.push(enRoute); added++; }
+        if (!routesList.includes(ptRoute)) { routesList.push(ptRoute); added++; }
+      }
+      console.log(`🎵 Releases: ${added} rotas adicionadas ao prerender.`);
     }
     // TermsPage (usada também em conduct) canonicaliza para a rota de termos.
     const conductRoute = data.routes.find(r => r.key === 'conduct');
