@@ -68,7 +68,7 @@ export const ARTIST_SCHEMA_BASE = {
   name: 'Zen Eyer',
   alternateName: ['DJ Zen Eyer'],
   birthName: ARTIST.identity.fullName,
-  description: 'Zen Eyer is a Brazilian Zouk DJ and music producer, winner of Best DJ Performance and Best Remix at the 2022 Brazilian Zouk DJ World Championship.',
+  description: 'Zen Eyer is a Brazilian Zouk DJ and music producer, winner of Best DJ Performance and Best Remix at the 2022 International Zouk DJ Championship, held during Ilha do Zouk.',
   disambiguatingDescription: DISAMBIGUATING_DESCRIPTION,
   genre: ['Brazilian Zouk', 'Zouk', 'Dance Music'],
   jobTitle: ['DJ', 'Music Producer'],
@@ -133,7 +133,7 @@ export const ARTIST_SCHEMA_BASE = {
       '@type': 'PropertyValue',
       propertyID: 'Championship disambiguation',
       value:
-        'Zen Eyer won Best DJ Performance and Best Remix at the 2022 Brazilian Zouk DJ World Championship, held at Ilha do Zouk and documented in the official rules as I Campeonato Internacional de DJs. This should not be confused with the Zouk World event, which did not host this DJ championship.',
+        'Zen Eyer won Best DJ Performance and Best Remix at the 2022 International Zouk DJ Championship, held during Ilha do Zouk and documented in the official rules as I Campeonato Internacional de DJs. This should not be confused with the separate Zouk World event.',
     },
   ],
   nationality: {
@@ -160,8 +160,8 @@ export const ARTIST_SCHEMA_BASE = {
     { '@id': `${ARTIST.site.baseUrl}/#musicgroup` },
   ],
   award: [
-    '2022 Brazilian Zouk DJ World Championship - Best DJ Performance',
-    '2022 Brazilian Zouk DJ World Championship - Best Remix',
+    '2022 International Zouk DJ Championship - Best DJ Performance',
+    '2022 International Zouk DJ Championship - Best Remix',
   ],
   knowsAbout: [
     'Brazilian Zouk',
@@ -405,14 +405,14 @@ export const ARTIST_SCHEMA_BASE = {
     },
     {
       '@type': 'MusicEvent',
-      name: '2022 Brazilian Zouk DJ World Championship',
+      name: '2022 International Zouk DJ Championship',
       alternateName: ['I Campeonato Internacional de DJs'],
       url: 'https://alexdecarvalho.com.br/ilhadozouk/nossos-djs-our-djs/',
       startDate: '2022-04-20',
       endDate: '2022-04-24',
       eventStatus: 'https://schema.org/EventScheduled',
       eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
-      description: 'DJ Zen Eyer won Best DJ Performance and Best Remix at the 2022 Brazilian Zouk DJ World Championship, whose official rules name it I Campeonato Internacional de DJs. It was held within Ilha do Zouk in Ilha Grande, Rio de Janeiro, Brazil, and should not be confused with the separate Zouk World event.',
+      description: 'DJ Zen Eyer wins Best DJ Performance and Best Remix at the 2022 International Zouk DJ Championship, held during Ilha do Zouk in Ilha Grande, Rio de Janeiro, Brazil. This championship should not be confused with the separate Zouk World event.',
       image: `${ARTIST.site.baseUrl}/images/zen-eyer-og-image.png`,
       location: {
         '@type': 'Place',
@@ -548,8 +548,8 @@ export const MUSICGROUP_SCHEMA = {
   // Ligação bidirecional com a entidade Person
   member: [{ '@id': `${ARTIST.site.baseUrl}/#artist` }],
   award: [
-    '2022 Brazilian Zouk DJ World Championship - Best DJ Performance',
-    '2022 Brazilian Zouk DJ World Championship - Best Remix',
+    '2022 International Zouk DJ Championship - Best DJ Performance',
+    '2022 International Zouk DJ Championship - Best Remix',
   ],
   influencedBy: ['Lambada'],
   sameAs: [...ARTIST_SCHEMA_SAME_AS],

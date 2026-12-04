@@ -329,7 +329,7 @@
     "shop_subtitle": "Exclusive merch & tracks",
     "tiktok_subtitle": "Cremosidade in 15 seconds",
     "instagram_subtitle": "Daily life & behind the scenes",
-    "events_title": "Events Schedule",
+    "events_title": "Zen Eyer: Brazilian Zouk Events",
     "events_subtitle": "Follow my global schedule",
     "hero_subtitle": "Brazilian Zouk DJ and championship category winner",
     "quiz_title": "Zouk Persona Quiz",
@@ -341,7 +341,7 @@
     "spotify_title": "Spotify",
     "subtitle": "Brazilian Zouk DJ and producer",
     "micro_champion": "Best DJ Performance + Best Remix",
-    "micro_island": "Brazilian Zouk DJ World Championship (2022)",
+    "micro_island": "2022 International Zouk DJ Championship",
     "micro_years_label": "years on stage",
     "whatsapp_message": "Hi Zen! I saw your link in bio."
   },
@@ -412,12 +412,12 @@
       "high": "high"
     }
   },
-  "music_page_title": "Music Hub",
-  "music_page_meta_desc": "Listen to the latest mixes and productions by DJ Zen Eyer",
+  "music_page_title": "Brazilian Zouk Music & Remixes",
+  "music_page_meta_desc": "Brazilian Zouk remixes, mixes and productions by DJ Zen Eyer. Listen and discover the Cremosidade sound.",
   "music": {
-    "pageTitle": "Music Hub",
+    "pageTitle": "Brazilian Zouk Music & Remixes",
     "pageDesc": "Listen and download exclusive tracks, remixes, and sets by DJ Zen Eyer.",
-    "hub_title_rich": "<0>Streaming</0> Hub",
+    "hub_title_rich": "<0>Brazilian Zouk Music</0> & Remixes",
     "back": "Back to Hub",
     "artist_tag": "A DJ Zen Eyer Production",
     "about_track": "About the Track",

@@ -360,7 +360,7 @@
     "shop_subtitle": "Merchandising e tracks exclusivas",
     "tiktok_subtitle": "Cremosidade em 15 segundos",
     "instagram_subtitle": "Dia a dia e bastidores",
-    "events_title": "Agenda de Eventos",
+    "events_title": "Zen Eyer: Eventos de Zouk Brasileiro",
     "events_subtitle": "Acompanhe minha agenda mundial",
     "hero_subtitle": "DJ de Zouk Brasileiro e vencedor em duas categorias",
     "quiz_title": "Quiz: Qual seu Persona?",
@@ -371,7 +371,7 @@
     "spotify_subtitle": "Ouça minhas músicas",
     "spotify_title": "Spotify",
     "micro_champion": "Best DJ Performance + Best Remix",
-    "micro_island": "Brazilian Zouk DJ World Championship (2022)",
+    "micro_island": "Campeonato Internacional de DJs de Zouk de 2022",
     "micro_years_label": "anos de pista",
     "whatsapp_message": "Olá Zen! Vi seu link na bio.",
     "subtitle": "DJ e produtor de Zouk Brasileiro"
@@ -411,12 +411,12 @@
       "high": "alta"
     }
   },
-  "music_page_title": "Hub de Música",
-  "music_page_meta_desc": "Ouça as últimas mixagens e produções do Zen Eyer",
+  "music_page_title": "Música de Zouk Brasileiro e Remixes",
+  "music_page_meta_desc": "Remixes, mixes e produções de Zouk Brasileiro por DJ Zen Eyer. Ouça e descubra o som da Cremosidade.",
   "music": {
-    "pageTitle": "Hub de Música",
+    "pageTitle": "Música de Zouk Brasileiro e Remixes",
     "pageDesc": "Ouça e baixe tracks exclusivas, remixes e sets do Zen Eyer.",
-    "hub_title_rich": "<0>Streaming</0> Hub",
+    "hub_title_rich": "<0>Música de Zouk Brasileiro</0> e Remixes",
     "back": "Voltar para o Hub",
     "artist_tag": "Uma Produção Zen Eyer",
     "about_track": "Sobre a Música",
