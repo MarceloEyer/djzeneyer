@@ -97,7 +97,8 @@ export const ARTIST = {
       name: 'Zurich Zouk Congress',
       country: 'Switzerland',
       flag: '🇨🇭',
-      url: 'https://www.zurichzoukcongress.com/',
+      // Evento encerrado: fica como histórico, sem link.
+      url: '',
       date: '2023-09-22',
     },
     {
