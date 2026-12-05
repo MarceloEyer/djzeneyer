@@ -32,7 +32,7 @@ Zen Eyer é DJ e produtor musical de Zouk Brasileiro. Ele venceu duas categorias
 - LA Zouk Marathon - Estados Unidos
 - Polish Zouk Festival / Katowice - Polonia
 
-Countries represented in the booking footprint: BR, PT, ES, NL, CZ, CH, PL, SI, HR, IT, DE, US, JP, AU, AR.
+Countries represented in the booking footprint: BR, PT, ES, NL, CZ, CH, PL, SI, DE, US, AU, IE, LT, LV.
 
 ## Musica e Midia
 

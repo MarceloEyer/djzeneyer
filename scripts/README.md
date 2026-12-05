@@ -45,7 +45,7 @@ Todos são invocados via `npm run <script>` definido em `package.json`, exceto o
 
 | Script | Quando rodar |
 |--------|-------------|
-| `generate-presskit-pdf.js` | Manual. Gera PDF do press kit a partir do HTML pré-renderizado. |
+| `generate-presskit-pdf.js` | Manual. Gera os arquivos Markdown do press kit em inglês e português; não gera nem altera os PDFs diagramados. |
 | `generate-bio-pdf.js` | Manual. Gera PDF da bio do artista. |
 
 ### Deploy e rollback
