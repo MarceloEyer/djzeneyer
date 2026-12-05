@@ -36,7 +36,7 @@
   "festivals_more": "many more",
   "festivals_directory_link": "Explore the Zouk festival directory",
   "press_desc": "Complete press kit, high-resolution photos, releases, and interviews available.",
-  "press_cta": "DOWNLOAD PRESS KIT 2025",
+  "press_cta": "DOWNLOAD PRESS KIT",
   "booking_title": "Bookers & Promoters",
   "booking_desc": "Available for congresses, festivals, workshops, and exclusive events in Brazil and abroad.",
   "booking_cta": "REQUEST QUOTE",
@@ -92,6 +92,6 @@
   "press": {
     "title": "Press & Media",
     "desc": "Complete press kit, high-resolution photos, releases, and interviews available.",
-    "cta": "DOWNLOAD PRESS KIT 2025"
+    "cta": "DOWNLOAD PRESS KIT"
   }
 }

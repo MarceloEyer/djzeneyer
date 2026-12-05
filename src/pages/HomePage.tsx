@@ -123,6 +123,9 @@ const HomePage: React.FC = () => {
   const baseUrl = artist?.site?.baseUrl || ARTIST.site.baseUrl;
   const currentUrl = `${baseUrl}${currentPath}`;
   const heroImages = HOME_HERO_IMAGES[currentTheme];
+  const pressKitUrl = currentLang === 'pt'
+    ? artist?.site?.media?.epkPdfPt || ARTIST.site.media.epkPdfPt
+    : artist?.site?.media?.epkPdfEn || ARTIST.site.media.epkPdfEn;
   const translatedHeroTitle = th('hero_title');
   const heroTitle = translatedHeroTitle === 'hero_title' ? ARTIST.identity.shortName : translatedHeroTitle;
   const [heroTitleLead, ...heroTitleRestParts] = heroTitle.split(' ');
@@ -439,9 +442,9 @@ const HomePage: React.FC = () => {
                 <Download size={20} className="text-primary" /> {th('press.title')}
               </h3>
               <p className="text-text/70 mb-4 text-sm">{th('press.desc')}</p>
-              <Link to={routes.booking} className="inline-flex items-center gap-2 text-primary hover:text-primary/80 font-semibold transition-colors">
+              <a href={safeUrl(pressKitUrl, '/dj-zen-eyer-presskit.pdf')} download className="inline-flex items-center gap-2 min-h-[44px] text-primary hover:text-primary/80 font-semibold transition-colors">
                 {th('press.cta')} →
-              </Link>
+              </a>
             </div>
             <div className="p-4 sm:p-8 bg-surface border-l-4 border-success rounded-r-lg shadow-lg hover:bg-surface/80 transition-colors" role="group" aria-labelledby="bookers-card-title">
               <h3 id="bookers-card-title" className="text-xl font-bold mb-3 flex items-center gap-2 font-display">
