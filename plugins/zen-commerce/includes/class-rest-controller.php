@@ -18,9 +18,9 @@ class Zen_Commerce_REST_Controller {
             'permission_callback' => '__return_true',
             'args'                => [
                 'lang'             => ['sanitize_callback' => [__CLASS__, 'sanitize_language'], 'validate_callback' => [__CLASS__, 'validate_language'], 'default' => 'en'],
-                'slug'             => ['sanitize_callback' => 'sanitize_title',      'default' => ''],
-                'category'         => ['sanitize_callback' => 'sanitize_title',      'default' => ''],
-                'exclude_category' => ['sanitize_callback' => 'sanitize_title',      'default' => ''],
+                'slug'             => ['sanitize_callback' => [__CLASS__, 'sanitize_slug'], 'default' => ''],
+                'category'         => ['sanitize_callback' => [__CLASS__, 'sanitize_slug'], 'default' => ''],
+                'exclude_category' => ['sanitize_callback' => [__CLASS__, 'sanitize_slug'], 'default' => ''],
                 'on_sale'          => ['sanitize_callback' => [__CLASS__, 'sanitize_boolean_or_null'], 'default' => null],
                 'limit'            => ['sanitize_callback' => [__CLASS__, 'sanitize_limit'], 'default' => 100],
                 'orderby'          => ['sanitize_callback' => 'sanitize_key', 'validate_callback' => [__CLASS__, 'validate_orderby'], 'default' => 'date'],
@@ -95,6 +95,15 @@ class Zen_Commerce_REST_Controller {
     public static function sanitize_language($value): string {
         $lang = strtolower(sanitize_key((string) $value));
         return in_array($lang, self::SUPPORTED_LANGUAGES, true) ? $lang : 'en';
+    }
+
+    /**
+     * Não usar 'sanitize_title' direto como sanitize_callback: o REST API passa
+     * ($value, $request, $param), e o 2º argumento de sanitize_title() é o
+     * fallback devolvido quando o valor é vazio (viraria o WP_REST_Request).
+     */
+    public static function sanitize_slug($value): string {
+        return sanitize_title((string) $value);
     }
 
     public static function validate_language($value): bool {
