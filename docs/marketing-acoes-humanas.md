@@ -11,7 +11,7 @@ Aparecer melhor em buscas e respostas de IA sobre DJ de Zouk Brasileiro. Primeir
 ## Ponto de partida (05/12/2026)
 
 - Google Brasil, consulta pontual: "dj zouk brasileiro" com o site em 3º (pela enciclopédia); "dj de zouk" sem o site no top 10.
-- Search Console, 02/09 a 02/12/2026: nenhuma impressão registrada para esses dois termos (a demanda é muito baixa).
+- Search Console, 02/09 a 02/12/2026: nenhuma impressão registrada para esses dois termos; isso não permite concluir o volume real de demanda.
 - Mesmo período: "brazilian zouk" com 492 impressões, posição média 11,6 e 1 clique.
 
 ## Ações, em ordem de prioridade
@@ -24,7 +24,7 @@ Aparecer melhor em buscas e respostas de IA sobre DJ de Zouk Brasileiro. Primeir
   Por quê: sets com o nome do evento aparecem nas buscas.
 - [ ] **4. Playlist pública no Spotify** chamada "Zouk Brasileiro – por DJ Zen Eyer".
   Por quê: na consulta de 05/12, o 1º resultado de "dj zouk brasileiro" era uma playlist.
-- [ ] **5. Corrigir textos antigos nas redes** que ainda dizem "2x World Champion". Usar: Best DJ Performance e Best Remix no 2022 International Zouk DJ Championship.
+- [ ] **5. Corrigir textos antigos nas redes** que ainda dizem "2x World Champion". Usar: Best DJ Performance e Best Remix no 2022 Brazilian Zouk DJ World Championship.
   Por quê: informação errada se espalha para buscadores e IAs.
 - [ ] **6. Lançar remixes e originais com regularidade.**
   Por quê: cada lançamento cria novas páginas e citações com o seu nome.
