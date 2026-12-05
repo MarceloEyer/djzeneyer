@@ -9,6 +9,7 @@ import {
   Globe, Mail, ExternalLink, Sparkles, Download
 } from 'lucide-react';
 import { HeadlessSEO } from '../components/HeadlessSEO';
+import { HomeDjFaq } from '../components/HomeDjFaq';
 import { ARTIST } from '../data/artistData';
 import { ARTIST_SCHEMA_BASE, MUSICGROUP_SCHEMA } from '../data/artist.schema';
 import { useZenSeoSettings } from '../hooks/useQueries';
@@ -449,6 +450,8 @@ const HomePage: React.FC = () => {
           </div>
         </div>
       </section>
+
+      <HomeDjFaq bookingPath={routes.booking} />
 
       {/* AUTHORITY LINKS */}
       <section className="py-12 bg-background border-t border-border/5">
