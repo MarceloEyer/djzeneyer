@@ -110,7 +110,7 @@ function buildHtml(document) {
   const [profileSection, highlightsSection, footprintSection, directionSection, bookingSection] = document.sections;
 
   const spotlightItems = [
-    { value: '2x', label: 'World titles' },
+    { value: '2', label: 'Championship awards' },
     { value: '10+', label: 'Countries played' },
     { value: 'Global', label: 'Booking availability' },
     { value: 'Mensa', label: 'Member' }

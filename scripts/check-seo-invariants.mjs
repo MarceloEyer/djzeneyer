@@ -71,7 +71,7 @@ for (const resource of publicAiResources) {
 }
 
 const llmsFull = read('public/llms-full.txt');
-if (!llmsFull.includes('2022 Brazilian Zouk DJ World Championship')) {
+if (!llmsFull.includes('2022 International Zouk DJ Championship')) {
   failures.push('public/llms-full.txt: canonical championship name is missing');
 }
 if (!llmsFull.includes('This championship should not be confused with the separate Zouk World event')) {

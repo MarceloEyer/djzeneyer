@@ -4,7 +4,7 @@
     "name": "djzeneyer",
     "version": "1.0.0",
     "displayName": "Zen Eyer Public Context",
-    "description": "Public artist context server for Zen Eyer, also known as DJ Zen Eyer, a two-time World Champion Brazilian Zouk DJ and music producer. Provides structured artist data, biography, events, releases, and LLM-readable references.",
+    "description": "Public artist context server for Zen Eyer, also known as DJ Zen Eyer, a Brazilian Zouk DJ and music producer, winner of Best DJ Performance and Best Remix at the 2022 International Zouk DJ Championship. Provides structured artist data, biography, events, releases, and LLM-readable references.",
     "logoUrl": "https://djzeneyer.com/images/zen-eyer-og-image.png",
     "contactEmail": "booking@djzeneyer.com",
     "legalInfoUrl": "https://djzeneyer.com/privacy-policy"

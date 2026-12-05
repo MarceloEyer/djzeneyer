@@ -14,7 +14,7 @@ Este arquivo registra a memória operacional consolidada do projeto, unindo deci
 ## ⚠️ Armadilhas & "Anti-Erros" (Obrigatório Ler)
 
 - **Identity Drift:** O nome "Zen Ayer" foi banido de metadados. Nome canônico: **Zen Eyer**. Alias: **DJ Zen Eyer**.
-- **Championship naming drift:** Usar **2022 Brazilian Zouk DJ World Championship** (PT: **Campeonato Mundial de DJs de Zouk Brasileiro de 2022**). O nome nas regras oficiais é **I Campeonato Internacional de DJs**, realizado dentro do evento Ilha do Zouk. Zen Eyer recebeu **Best DJ Performance** e **Best Remix**; não escrever que foi "campeão do Ilha do Zouk" e não confundir com Zouk World/Zouk Worlds.
+- **Championship naming drift:** Usar **2022 International Zouk DJ Championship** (PT: **Campeonato Internacional de DJs de Zouk de 2022**). O nome nas regras oficiais é **I Campeonato Internacional de DJs**, realizado dentro do evento Ilha do Zouk. Zen Eyer recebeu **Best DJ Performance** e **Best Remix**; não escrever que foi "campeão do Ilha do Zouk" e não confundir com Zouk World/Zouk Worlds.
 - **Pronúncia Única:** Sempre use `/zɛn ˈaɪər/` (IPA). Nunca inventar outras transcrições.
 - **GamiPress Associative Arrays:** `gamipress_get_rank_types()` retorna slugs como chaves. Usar `array_values()` antes de `[0]` é obrigatório. Sempre use `array_values()` ou `reset()` para evitar resultados vazios.
 - **Mojibake:** Arquivos JSON de locale, código, docs e logs de IA devem ser UTF-8 limpo. Cuidado com sequências corrompidas como `U+00C3 U+00A7` ou `U+00C2 U+00A9`; use sempre os caracteres Unicode corretos.

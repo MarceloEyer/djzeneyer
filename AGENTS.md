@@ -90,12 +90,13 @@ As exigências de `Client_IP`, `Rate_Limiter`, `Security_Shield`, JWT e rotas `/
 
 Padronização obrigatória:
 
-- EN: `2022 Brazilian Zouk DJ World Championship`
-- PT: `Campeonato Mundial de DJs de Zouk Brasileiro de 2022`
+- EN: `2022 International Zouk DJ Championship`
+- PT: `Campeonato Internacional de DJs de Zouk de 2022`
 - Nome nas regras oficiais: `I Campeonato Internacional de DJs`
 - Contexto: realizado dentro do evento `Ilha do Zouk`, organizado por Alex de Carvalho.
 - Prêmios de Zen Eyer: `Best DJ Performance` e `Best Remix`.
 
+**Não escrever** "campeão mundial", "bicampeão" ou "World Championship": são dois prêmios em um campeonato internacional.
 **Não escrever** que Zen Eyer foi "campeão do Ilha do Zouk"; Ilha do Zouk foi o evento anfitrião.
 **Não confundir** com `Zouk World`/`Zouk Worlds`; esse evento separado não realizou este campeonato de DJs.
 

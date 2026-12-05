@@ -252,7 +252,7 @@ Funcao: SSOT publica de fatos verificaveis.
 Linguagem: factual e util para Wikidata/KG/IA.
 SEO/AEO/GEO: muito forte.
 Schemas: `ProfilePage` + entidades globais.
-Problema de conteudo: lista de awards visual mostra `Best Remix` e `Brazilian Zouk DJ World Championship`, mas deveria mostrar `Best Remix` e `Best DJ Performance`; do jeito atual mistura premio com evento.
+Problema de conteudo: lista de awards visual mostra `Best Remix` e `International Zouk DJ Championship`, mas deveria mostrar `Best Remix` e `Best DJ Performance`; do jeito atual mistura premio com evento.
 Performance: leve.
 Tradução: i18n OK.
 Congruencia: essencial para Knowledge Graph.
