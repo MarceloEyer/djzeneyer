@@ -241,7 +241,7 @@ const AboutPage: React.FC = () => {
         </div>
 
         {/* Hero Section */}
-        <div className="pt-24 pb-12 relative md:pt-32 md:pb-20">
+        <div className="min-h-[360px] pt-24 pb-12 relative md:min-h-[480px] md:pt-32 md:pb-20">
           <div className="container mx-auto max-w-6xl relative z-10 px-4 pt-8">
             <PageHeader 
               titlePart1={t('about.hero.title_part1', { ns: 'about', defaultValue: 'The' })}

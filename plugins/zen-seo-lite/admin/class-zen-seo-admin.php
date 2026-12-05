@@ -289,7 +289,7 @@ class Zen_SEO_Admin
             'zen_technical',
             [
                 'id' => 'awards_list',
-                'desc' => __('One award per line. Example: 2022 Brazilian Zouk DJ World Championship - Best Remix', 'zen-seo'),
+                'desc' => __('One award per line. Example: 2022 International Zouk DJ Championship - Best Remix', 'zen-seo'),
                 'rows' => 5
             ]
         );

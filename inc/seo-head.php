@@ -14,7 +14,9 @@ add_action('wp_head', function () {
     if (is_admin()) return;
     if (function_exists('djz_is_native_woocommerce_page') && djz_is_native_woocommerce_page()) return;
 
-    $base_url = untrailingslashit(home_url());
+    // On PT requests home_url() already ends in /pt, and REQUEST_URI carries it too.
+    // Use the site root so canonical and schema URLs never become /pt/pt/.
+    $base_url = preg_replace('#/pt$#', '', untrailingslashit(home_url()));
     $path = strtok($_SERVER['REQUEST_URI'] ?? '/', '?') ?: '/';
     $is_pt = preg_match('#^/pt(?:/|$)#', $path) === 1;
     $canonical = $base_url . rtrim($path, '/');
@@ -25,22 +27,22 @@ add_action('wp_head', function () {
     }
 
     $website_description = $is_pt
-        ? 'Site oficial de Zen Eyer, DJ e produtor musical de Brazilian Zouk, vencedor de Best DJ Performance e Best Remix no Campeonato Mundial de DJs de Zouk Brasileiro de 2022.'
-        : 'Official website of Zen Eyer, Brazilian Zouk DJ and music producer, winner of Best DJ Performance and Best Remix at the 2022 Brazilian Zouk DJ World Championship.';
+        ? 'Site oficial de Zen Eyer, DJ e produtor musical de Brazilian Zouk, vencedor de Best DJ Performance e Best Remix no Campeonato Internacional de DJs de Zouk de 2022.'
+        : 'Official website of Zen Eyer, Brazilian Zouk DJ and music producer, winner of Best DJ Performance and Best Remix at the 2022 International Zouk DJ Championship.';
     $person_description = $is_pt
-        ? 'Zen Eyer é DJ e produtor musical de Brazilian Zouk, vencedor de Best DJ Performance e Best Remix no Campeonato Mundial de DJs de Zouk Brasileiro de 2022.'
-        : 'Zen Eyer is a Brazilian Zouk DJ and music producer, winner of Best DJ Performance and Best Remix at the 2022 Brazilian Zouk DJ World Championship.';
+        ? 'Zen Eyer é DJ e produtor musical de Brazilian Zouk, vencedor de Best DJ Performance e Best Remix no Campeonato Internacional de DJs de Zouk de 2022.'
+        : 'Zen Eyer is a Brazilian Zouk DJ and music producer, winner of Best DJ Performance and Best Remix at the 2022 International Zouk DJ Championship.';
     $musicgroup_description = $is_pt
         ? 'Zen Eyer é o nome artístico oficial para performances, remixes, edits e lançamentos de Brazilian Zouk.'
         : 'Zen Eyer is the official artist name for Brazilian Zouk DJ performances, remixes, edits, and official releases.';
     $awards = $is_pt
         ? [
-            'Campeonato Mundial de DJs de Zouk Brasileiro - Best DJ Performance, 2022',
-            'Campeonato Mundial de DJs de Zouk Brasileiro - Best Remix, 2022',
+            'Campeonato Internacional de DJs de Zouk - Best DJ Performance, 2022',
+            'Campeonato Internacional de DJs de Zouk - Best Remix, 2022',
         ]
         : [
-            '2022 Brazilian Zouk DJ World Championship - Best DJ Performance',
-            '2022 Brazilian Zouk DJ World Championship - Best Remix',
+            '2022 International Zouk DJ Championship - Best DJ Performance',
+            '2022 International Zouk DJ Championship - Best Remix',
         ];
 
     $schema = [

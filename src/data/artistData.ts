@@ -31,8 +31,8 @@ export const ARTIST = {
 
   // 🏆 Títulos e Credenciais (informação complementar, não contradiz Wikidata)
   titles: {
-    primary: '2022 Brazilian Zouk DJ World Championship winner (Best DJ Performance & Best Remix)',
-    event: 'Brazilian Zouk DJ World Championship',
+    primary: '2022 International Zouk DJ Championship winner (Best DJ Performance & Best Remix)',
+    event: 'International Zouk DJ Championship',
     eventUrl: 'https://alexdecarvalho.com.br/ilhadozouk/pt-br/campeonato-de-djs/',
     location: 'Ilha Grande, Rio de Janeiro, Brazil',
     year: 2022,
@@ -40,7 +40,7 @@ export const ARTIST = {
     officialRulesName: 'I Campeonato Internacional de DJs',
     hostEvent: 'Ilha do Zouk',
     description:
-      'Winner of Best DJ Performance and Best Remix at the 2022 Brazilian Zouk DJ World Championship, held at Ilha do Zouk and documented in the official rules as I Campeonato Internacional de DJs. This is not the Zouk World event.',
+      'Winner of Best DJ Performance and Best Remix at the 2022 International Zouk DJ Championship, held at Ilha do Zouk and documented in the official rules as I Campeonato Internacional de DJs. This is not the Zouk World event.',
   },
 
   // 🧠 Diferencial (Mensa)
@@ -239,7 +239,7 @@ export const ARTIST = {
     },
     {
       title: 'Zen Eyer - Brazilian Zouk DJ Profile',
-      description: 'Professional profile highlighting the Best DJ Performance and Best Remix awards won at the 2022 Brazilian Zouk DJ World Championship.',
+      description: 'Professional profile highlighting the Best DJ Performance and Best Remix awards won at the 2022 International Zouk DJ Championship.',
       url: 'https://alexdecarvalho.com.br/ilhadozouk/noticias/',
       source: 'Ilha do Zouk',
       date: '2022-12-05',
@@ -410,7 +410,7 @@ export const ARTIST = {
   site: {
     baseUrl: 'https://djzeneyer.com',
     defaultDescription:
-      'Official website of DJ Zen Eyer, Brazilian Zouk DJ and music producer from Rio de Janeiro, member of Mensa International and winner of Best DJ Performance and Best Remix at the 2022 Brazilian Zouk DJ World Championship.',
+      'Official website of DJ Zen Eyer, Brazilian Zouk DJ and music producer from Rio de Janeiro, member of Mensa International and winner of Best DJ Performance and Best Remix at the 2022 International Zouk DJ Championship.',
     media: {
       photosUrl: 'https://photos.djzeneyer.com',
       epkPdf: '/dj-zen-eyer-presskit.pdf',

@@ -408,7 +408,7 @@ const NewsPage: React.FC = () => {
                   <Link to={generatePath(newsDetailRoute, { slug: featuredPost.slug })}>
                     <div className="relative aspect-[16/9] w-full overflow-hidden rounded-3xl border border-border/10 shadow-2xl">
                       <img
-                        src={safeUrl(featuredPost.featured_image_src_full || featuredPost.featured_image_src || featuredPost._embedded?.['wp:featuredmedia']?.[0]?.source_url || '/images/hero-background.webp')}
+                        src={safeUrl(featuredPost.featured_image_src_full || featuredPost.featured_image_src || featuredPost._embedded?.['wp:featuredmedia']?.[0]?.source_url, '/images/hero-background.webp')}
                         alt={stripHtml(featuredPost?.title?.rendered || '')}
                         className="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105"
                         loading="eager"
@@ -467,7 +467,7 @@ const NewsPage: React.FC = () => {
                   >
                     <Link to={generatePath(newsDetailRoute, { slug: post.slug })} className="block h-56 overflow-hidden relative">
                       <img
-                        src={safeUrl(post.featured_image_src || post._embedded?.['wp:featuredmedia']?.[0]?.source_url || '/images/hero-background.webp')}
+                        src={safeUrl(post.featured_image_src || post._embedded?.['wp:featuredmedia']?.[0]?.source_url, '/images/hero-background.webp')}
                         alt={stripHtml(post?.title?.rendered || '')}
                         className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                         loading="lazy"

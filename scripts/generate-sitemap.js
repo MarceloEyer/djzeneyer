@@ -278,6 +278,8 @@ async function fetchPostsFromZenSeoSitemap() {
       return [];
     }
 
+    // Only native posts have a frontend renderer. `flyers` and `remixes`
+    // permalinks currently return 404, so they must stay out of the sitemap.
     const normalized = posts
       .map(post => normalizePost(post, post?.lang || 'en'))
       .filter(post => post.type === 'post' && post.slug && !post.noindex);

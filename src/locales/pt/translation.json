@@ -352,7 +352,7 @@
   "zenlink": {
     "listen_now": "Ouça Agora",
     "choose_platform": "Escolha sua plataforma",
-    "seo_description": "Conecte-se com Zen Eyer — DJ de Brazilian Zouk e vencedor de Best DJ Performance e Best Remix no Campeonato Mundial de DJs de Zouk Brasileiro de 2022. Ouça, reserve e siga a cremosidade!",
+    "seo_description": "Conecte-se com Zen Eyer — DJ de Brazilian Zouk e vencedor de Best DJ Performance e Best Remix no Campeonato Internacional de DJs de Zouk de 2022. Ouça, reserve e siga a cremosidade!",
     "soundcloud_subtitle": "Sets e Remixes",
     "YouTube_subtitle": "Live sets e tutoriais",
     "book_title": "Contrate-me",
@@ -360,7 +360,7 @@
     "shop_subtitle": "Merchandising e tracks exclusivas",
     "tiktok_subtitle": "Cremosidade em 15 segundos",
     "instagram_subtitle": "Dia a dia e bastidores",
-    "events_title": "Agenda de Eventos",
+    "events_title": "Zen Eyer: Eventos de Zouk Brasileiro",
     "events_subtitle": "Acompanhe minha agenda mundial",
     "hero_subtitle": "DJ de Zouk Brasileiro e vencedor em duas categorias",
     "quiz_title": "Quiz: Qual seu Persona?",
@@ -371,7 +371,7 @@
     "spotify_subtitle": "Ouça minhas músicas",
     "spotify_title": "Spotify",
     "micro_champion": "Best DJ Performance + Best Remix",
-    "micro_island": "Brazilian Zouk DJ World Championship (2022)",
+    "micro_island": "Campeonato Internacional de DJs de Zouk de 2022",
     "micro_years_label": "anos de pista",
     "whatsapp_message": "Olá Zen! Vi seu link na bio.",
     "subtitle": "DJ e produtor de Zouk Brasileiro"
@@ -411,12 +411,12 @@
       "high": "alta"
     }
   },
-  "music_page_title": "Hub de Música",
-  "music_page_meta_desc": "Ouça as últimas mixagens e produções do Zen Eyer",
+  "music_page_title": "Música de Zouk Brasileiro e Remixes",
+  "music_page_meta_desc": "Remixes, mixes e produções de Zouk Brasileiro por DJ Zen Eyer. Ouça e descubra o som da Cremosidade.",
   "music": {
-    "pageTitle": "Hub de Música",
+    "pageTitle": "Música de Zouk Brasileiro e Remixes",
     "pageDesc": "Ouça e baixe tracks exclusivas, remixes e sets do Zen Eyer.",
-    "hub_title_rich": "<0>Streaming</0> Hub",
+    "hub_title_rich": "<0>Música de Zouk Brasileiro</0> e Remixes",
     "back": "Voltar para o Hub",
     "artist_tag": "Uma Produção Zen Eyer",
     "about_track": "Sobre a Música",
@@ -520,7 +520,7 @@
     "stats_experience": "Anos de Experiência",
     "stats_tours": "Turnês Internacionais",
     "stats_remixes": "Remixes Oficiais",
-    "stats_championships": "Títulos Mundiais",
+    "stats_championships": "Prêmios em Campeonato",
     "download_title": "Materiais de Mídia",
     "download_photos": "Fotos em Alta Resolução",
     "download_epk": "EPK Oficial (PDF)",
@@ -618,7 +618,7 @@
     "title": "Fatos Verificados sobre Zen Eyer",
     "intro": "Zen Eyer é o nome artístico de Marcelo Eyer Fernandes, DJ e produtor musical de Zouk Brasileiro de Niterói, Brasil.",
     "core_identity": "Identidade principal",
-    "citable_summary": "Resumo citável: Zen Eyer, também conhecido como DJ Zen Eyer, é o nome artístico de Marcelo Eyer Fernandes, DJ e produtor musical de Zouk Brasileiro de Niterói, Rio de Janeiro, Brasil. Ele venceu Best DJ Performance e Best Remix no Campeonato Mundial de DJs de Zouk Brasileiro de 2022.",
+    "citable_summary": "Resumo citável: Zen Eyer, também conhecido como DJ Zen Eyer, é o nome artístico de Marcelo Eyer Fernandes, DJ e produtor musical de Zouk Brasileiro de Niterói, Rio de Janeiro, Brasil. Ele venceu Best DJ Performance e Best Remix no Campeonato Internacional de DJs de Zouk de 2022.",
     "occupations_value": "DJ, produtor musical, remixer",
     "awards": "Prêmios",
     "external_identifiers": "Identificadores externos",
@@ -643,7 +643,7 @@
       "residence": "Residência"
     },
     "disambiguation": {
-      "zouk_world": "O título de Campeonato Mundial de DJs de Zouk Brasileiro de 2022 não deve ser confundido com o evento separado Zouk World.",
+      "zouk_world": "O título conquistado no Campeonato Internacional de DJs de Zouk de 2022 não deve ser confundido com o evento separado Zouk World.",
       "cape_verdean_zouk": "Zouk Brasileiro é uma cultura de dança a dois e um contexto musical com raízes no Brasil; é distinto do Zouk cabo-verdiano.",
       "dj_name": "Zen Eyer é o nome artístico canônico. DJ Zen Eyer é um alias oficial; djzeneyer é um handle."
     },
@@ -662,7 +662,7 @@
       "award_remix_value": "Melhor Remix, 2022",
       "award_performance": "Prêmio",
       "award_performance_value": "Melhor Performance de DJ, 2022",
-      "award_source": "Brazilian Zouk DJ World Championship",
+      "award_source": "Campeonato Internacional de DJs de Zouk de 2022",
       "residence": "Residência"
     }
   },
@@ -692,7 +692,7 @@
     "featured_video_desc": "Remix de Brazilian Zouk por DJ Zen Eyer, publicado pelo canal Zouk Music.",
     "watch_on_youtube": "Assistir no YouTube",
     "world_champion": "Best DJ Performance + Best Remix",
-    "world_champion_desc": "Marcelo Eyer, conhecido como Zen Eyer, venceu Best DJ Performance e Best Remix no Campeonato Mundial de DJs de Zouk Brasileiro de 2022.",
+    "world_champion_desc": "Marcelo Eyer, conhecido como Zen Eyer, venceu Best DJ Performance e Best Remix no Campeonato Internacional de DJs de Zouk de 2022.",
     "international_performances": "Performances Internacionais",
     "international_performances_desc": "Zen Eyer se apresentou em grandes festivais e eventos no Brasil, Europa e Américas, especializado em música de Zouk Brasileiro.",
     "media_assets": "Recursos de Mídia",
@@ -906,13 +906,13 @@
     "stats": {
       "countries": "Países",
       "years": "Anos de Estrada",
-      "titles": "Títulos Mundiais",
+      "titles": "Prêmios em Campeonato",
       "mensa": "Membro da Mensa"
     },
     "bio": {
       "title": "A Jornada Sonora",
       "p1": "<strong>Zen Eyer</strong> é DJ e produtor musical de Brazilian Zouk focado em festivais, maratonas e pistas que precisam de alcance emocional, controle musical e confiança.",
-      "p2": "Ele se apresentou presencialmente em 14 países e venceu Best DJ Performance e Best Remix no Campeonato Mundial de DJs de Zouk Brasileiro de 2022, levando um som cremoso e emocional que dá aos dançarinos tempo para respirar, conectar e permanecer na pista.",
+      "p2": "Ele se apresentou presencialmente em 14 países e venceu Best DJ Performance e Best Remix no Campeonato Internacional de DJs de Zouk de 2022, levando um som cremoso e emocional que dá aos dançarinos tempo para respirar, conectar e permanecer na pista.",
       "p3": "Seus sets são construídos para organizadores que precisam de um DJ capaz de ler públicos mistos, sustentar a sala com segurança e transformar um horário da programação em uma experiência lembrada na pista.",
       "quickStats": {
         "cremosidade": "Cremosidade",
@@ -963,7 +963,7 @@
       "copy_button": "Copiar Bio",
       "copied": "Copiado!",
       "whatsapp_default_msg": "Olá Zen Eyer! Gostaria de conversar sobre booking.",
-      "text": "Zen Eyer é DJ e produtor musical de Brazilian Zouk de Niterói, Brasil. Também conhecido como DJ Zen Eyer, venceu Best Remix e Best DJ Performance no Campeonato Mundial de DJs de Zouk Brasileiro de 2022. Ele se apresentou presencialmente em 14 países e é conhecido por sets cremosos e emocionais, criados para festivais, maratonas e pistas sociais de Brazilian Zouk."
+      "text": "Zen Eyer é DJ e produtor musical de Brazilian Zouk de Niterói, Brasil. Também conhecido como DJ Zen Eyer, venceu Best Remix e Best DJ Performance no Campeonato Internacional de DJs de Zouk de 2022. Ele se apresentou presencialmente em 14 países e é conhecido por sets cremosos e emocionais, criados para festivais, maratonas e pistas sociais de Brazilian Zouk."
     },
     "lineups": {
       "title": "Line-ups Internacionais",
