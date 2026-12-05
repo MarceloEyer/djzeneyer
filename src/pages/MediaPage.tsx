@@ -187,9 +187,10 @@ const MediaPage: React.FC = () => {
       title: t('media_page.press_kit_pdf'),
       description: t('media_page.press_kit_pdf_desc'),
       icon: Download,
-      available: false
+      available: true,
+      url: currentLang === 'pt' ? ARTIST.site.media.epkPdfPt : ARTIST.site.media.epkPdfEn
     }
-  ], [t]);
+  ], [t, currentLang]);
 
   return (
     <>

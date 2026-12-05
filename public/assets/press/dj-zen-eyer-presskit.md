@@ -32,7 +32,7 @@ Zen Eyer is a dance-floor-first Brazilian Zouk DJ. His sets are built around lon
 - LA Zouk Marathon - United States
 - Polish Zouk Festival / Katowice - Poland
 
-Countries represented in the booking footprint: BR, PT, ES, NL, CZ, CH, PL, SI, HR, IT, DE, US, JP, AU, AR.
+Countries represented in the booking footprint: BR, PT, ES, NL, CZ, CH, PL, SI, DE, US, AU, IE, LT, LV.
 
 ## Music and Media
 

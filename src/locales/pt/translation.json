@@ -513,7 +513,7 @@
   },
   "press": {
     "page_title": "Press Kit",
-    "page_meta_desc": "Press kit oficial do Zen Eyer. Baixe fotos em alta resolução, bio e rider técnico.",
+    "page_meta_desc": "Press kit oficial do Zen Eyer. Baixe fotos em alta resolução, bio e o press kit.",
     "bio_title": "O Artista",
     "bio_subtitle": "DJ de Zouk Brasileiro & Curador Musical",
     "stats_title": "Estatísticas Rápidas",
@@ -528,9 +528,7 @@
     "gallery_title": "Jornada Visual",
     "contact_title": "Booking & Contato",
     "contact_subtitle": "Leve a Experiência Zen para o seu evento.",
-    "contact_cta": "Contato Management",
-    "fact_sheet": "Rider Técnico",
-    "fact_sheet_desc": "Todos os requisitos técnicos para uma performance impecável."
+    "contact_cta": "Contato Management"
   },
   "shop": {
     "artist_badge": "Zen Eyer",
