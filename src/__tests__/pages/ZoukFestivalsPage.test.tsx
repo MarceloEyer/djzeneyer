@@ -106,8 +106,11 @@ describe('ZoukFestivalsPage', () => {
   it('renders all ARTIST.festivals as cards (upcoming + past combined)', () => {
     renderPage();
     const links = screen.getAllByRole('link');
-    // Each festival produces one <a> card
-    expect(links.length).toBe(ARTIST.festivals.length);
+    // Each festival with a site produces one <a> card; ended events (no url) are not links
+    expect(links.length).toBe(ARTIST.festivals.filter((f) => f.url).length);
+    for (const festival of ARTIST.festivals) {
+      expect(screen.getByText(festival.name)).toBeDefined();
+    }
   });
 
   it('categorizes ARTIST.festivals correctly — past and upcoming add up to total', () => {

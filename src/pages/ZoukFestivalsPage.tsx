@@ -34,30 +34,44 @@ interface FestivalCardProps {
   opensInNewTab: string;
 }
 
-const FestivalCard: React.FC<FestivalCardProps> = React.memo(({ festival, year, opensInNewTab }) => (
-  <a
-    href={safeUrl(festival.url, '/')}
-    target="_blank"
-    rel="noopener noreferrer"
-    aria-label={`${festival.name} (${opensInNewTab})`}
-    className="group flex items-center gap-4 rounded-2xl border border-border/10 bg-surface/35 p-5 transition-colors hover:border-primary/35"
-  >
-    <span className="flex-shrink-0 text-4xl" role="img" aria-label={festival.country}>
-      {festival.flag}
-    </span>
-    <div className="min-w-0 flex-1">
-      <p className="truncate font-display font-bold text-text transition-colors group-hover:text-primary">
-        {festival.name}
-      </p>
-      <p className="flex items-center gap-1 text-sm text-text/50">
-        <MapPin size={12} />
-        {festival.country}
-        {year && <span className="ml-1">· {year}</span>}
-      </p>
-    </div>
-    <ExternalLink size={16} className="flex-shrink-0 text-text/30 transition-colors group-hover:text-primary" />
-  </a>
-));
+const FestivalCard: React.FC<FestivalCardProps> = React.memo(({ festival, year, opensInNewTab }) => {
+  const className = 'group flex items-center gap-4 rounded-2xl border border-border/10 bg-surface/35 p-5 transition-colors';
+  const content = (
+    <>
+      <span className="flex-shrink-0 text-4xl" role="img" aria-label={festival.country}>
+        {festival.flag}
+      </span>
+      <div className="min-w-0 flex-1">
+        <p className="truncate font-display font-bold text-text transition-colors group-hover:text-primary">
+          {festival.name}
+        </p>
+        <p className="flex items-center gap-1 text-sm text-text/50">
+          <MapPin size={12} />
+          {festival.country}
+          {year && <span className="ml-1">· {year}</span>}
+        </p>
+      </div>
+    </>
+  );
+
+  // Eventos encerrados não têm site: renderiza o card sem link.
+  if (!festival.url) {
+    return <div className={className}>{content}</div>;
+  }
+
+  return (
+    <a
+      href={safeUrl(festival.url, '/')}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`${festival.name} (${opensInNewTab})`}
+      className={`${className} hover:border-primary/35`}
+    >
+      {content}
+      <ExternalLink size={16} className="flex-shrink-0 text-text/30 transition-colors group-hover:text-primary" />
+    </a>
+  );
+});
 
 const ZoukFestivalsPage: React.FC = () => {
   const { t, i18n } = useTranslation();
