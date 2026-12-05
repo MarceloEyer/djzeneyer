@@ -1,6 +1,6 @@
 {
   "site_desc": "Site oficial de Zen Eyer, DJ e produtor musical de Zouk Brasileiro, também conhecido como DJ Zen Eyer.",
-  "page_title": "Zen Eyer | DJ e Produtor de Zouk Brasileiro",
+  "page_title": "DJ de Zouk Brasileiro | Zen Eyer",
   "page_meta_desc": "Zen Eyer, vencedor de Melhor Remix e Melhor Performance DJ no Campeonato Mundial de DJs de Zouk Brasileiro de 2022. Contrate para eventos internacionais.",
   "headline": "Experiencie o <1>Zen</1> no Zouk Brasileiro",
   "subheadline": "A pressa é inimiga da cremosidade. Mergulhe no som de Zen Eyer.",
@@ -59,8 +59,22 @@
     "desc": "Quer levar o som da Tribo Zen para a sua cidade? Mande uma mensagem.",
     "cta": "ENTRAR EM CONTATO"
   },
+  "dj_faq": {
+    "title": "DJ de Zouk Brasileiro: perguntas frequentes",
+    "q1": "O que faz um DJ de Zouk Brasileiro?",
+    "a1": "Seleciona e mixa músicas para quem dança Zouk Brasileiro em bailes, festivais e congressos, conduzindo a energia da pista e dando espaço para a conexão entre os pares.",
+    "q2": "Que dança é o Zouk Brasileiro?",
+    "a2": "É uma dança a dois que se desenvolveu no Brasil a partir das raízes da Lambada, com movimentos fluidos, improvisação e muita musicalidade.",
+    "q3": "Qual a diferença entre Zouk e Bachata?",
+    "a3": "São danças a dois de origens diferentes. A Bachata nasceu na República Dominicana e tem um passo básico bem marcado. O Zouk Brasileiro nasceu no Brasil, vem da Lambada e privilegia a fluidez e o movimento contínuo.",
+    "q4": "Um DJ é um produtor musical?",
+    "a4": "Não necessariamente. O DJ seleciona e mixa músicas; o produtor cria faixas e remixes. Zen Eyer faz as duas coisas.",
+    "q5": "Como contratar um DJ de Zouk para um evento?",
+    "a5": "Envie a data, a cidade e o tipo de evento pela página de contato para bookings.",
+    "cta": "Falar sobre bookings"
+  },
   "seo": {
-    "title": "Zen Eyer | DJ e Produtor de Zouk Brasileiro",
+    "title": "DJ de Zouk Brasileiro | Zen Eyer",
     "description": "Zen Eyer, DJ e produtor musical focado no Zouk Brasileiro.",
     "keywords": "Zen Eyer, Brazilian Zouk DJ, Zouk Brasileiro, Best DJ Performance, Best Remix, Brazilian Zouk music, dance festival DJ, Zouk producer",
     "lead_answer": "Zen Eyer é DJ e produtor musical especializado em Zouk Brasileiro, vencedor de Best DJ Performance e Best Remix no Campeonato Mundial de DJs de Zouk Brasileiro de 2022."
