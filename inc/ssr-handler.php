@@ -98,39 +98,3 @@ function djz_serve_ssr()
 // Hook no WordPress antes de qualquer output
 add_action('template_redirect', 'djz_serve_ssr', 1);
 
-/**
- * DEBUGGING: Adicione ao final da URL: ?debug_ssr=1
- */
-if (isset($_GET['debug_ssr'])) {
-    add_action('wp_footer', function () {
-        echo "\n<!-- SSR Debug Info:\n";
-        echo "Is Bot: " . (djz_is_bot() ? 'YES' : 'NO') . "\n";
-        echo "User Agent: " . htmlspecialchars($_SERVER['HTTP_USER_AGENT'] ?? 'None') . "\n";
-        echo "Request URI: " . htmlspecialchars($_SERVER['REQUEST_URI'] ?? 'None') . "\n";
-        $path = parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH);
-        $clean_path = trim($path, '/');
-        echo "Path: " . htmlspecialchars($path) . "\n";
-
-        $theme_path = get_stylesheet_directory();
-        $clean_path_debug = '';
-        $previous_debug   = '';
-        while ($clean_path_debug !== $previous_debug) {
-            $previous_debug   = $clean_path_debug;
-            $clean_path_debug = str_replace(['..', './', '../'], '', $path ?? '');
-            $clean_path_debug = preg_replace('/[^a-zA-Z0-9\/\-_]/', '', $clean_path_debug);
-        }
-        $clean_path_debug = trim($clean_path_debug, '/');
-        if (empty($clean_path_debug)) {
-            $ssr_file = $theme_path . '/dist/index.html';
-        } else {
-            $ssr_file = $theme_path . '/dist/' . $clean_path_debug . '/index.html';
-        }
-        $dist_dir_dbg  = realpath($theme_path . '/dist');
-        $real_file_dbg = realpath($ssr_file);
-        $safe_path     = ($dist_dir_dbg && $real_file_dbg && strpos($real_file_dbg, $dist_dir_dbg . DIRECTORY_SEPARATOR) === 0)
-                         ? $real_file_dbg : '(blocked — path outside dist)';
-        echo "SSR File: " . htmlspecialchars($safe_path) . "\n";
-        echo "SSR Exists: " . ($safe_path !== '(blocked — path outside dist)' && file_exists($safe_path) ? 'YES' : 'NO') . "\n";
-        echo "-->\n";
-    });
-}
