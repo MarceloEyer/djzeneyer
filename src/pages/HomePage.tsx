@@ -423,7 +423,7 @@ const HomePage: React.FC = () => {
               </span>
             </div>
             <Link to={routes.festivals} className="mt-8 inline-flex items-center gap-2 text-primary font-semibold hover:text-primary/80 transition-colors">
-              {th('festivals.directory_link')}
+              {th('festivals_directory_link')}
               <ExternalLink size={16} aria-hidden="true" />
             </Link>
           </div>
