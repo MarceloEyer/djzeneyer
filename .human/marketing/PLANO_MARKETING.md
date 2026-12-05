@@ -11,7 +11,7 @@
 
 | Ativo | Detalhe | Peso estratégico |
 |---|---|---|
-| Prêmios no campeonato | Best DJ Performance + Best Remix — 2022 Brazilian Zouk DJ World Championship | Alto — credencial objetiva, não autoproclamada |
+| Prêmios no campeonato | Best DJ Performance + Best Remix — 2022 International Zouk DJ Championship | Alto — credencial objetiva, não autoproclamada |
 | Conceito próprio | "Cremosidade" — filosofia sonora única, proprietária | Alto — diferencia de todos os outros DJs de Zouk |
 | Presença internacional | 14 países presenciais, 4 continentes | Alto — prova social para organizadores europeus |
 | Autoridade digital | Wikidata Q136551855, MusicBrainz, ISNI, Google KGMID, Discogs, RA.co | Médio — base sólida, mas subaproveitada |
@@ -130,7 +130,7 @@ Publicar em PT e EN no WordPress (`djzeneyer.com/news`). Estes artigos preenchem
 Este é o maior gap de autoridade. IAs (ChatGPT, Gemini, Perplexity) priorizam fontes Wikipedia quando disponíveis. Sem um artigo, a IA pode não ter base para citar Zen Eyer com confiança.
 
 Fontes já disponíveis para embasar o artigo:
-- 2022 Brazilian Zouk DJ World Championship / evento-sede oficial (danceplace.com documenta o contexto histórico de 2022)
+- 2022 International Zouk DJ Championship / evento-sede oficial (danceplace.com documenta o contexto histórico de 2022)
 - Wikidata Q136551855 (já existe — o Wikipedia pode linkar)
 - CarryOnHarry.com (cobertura independente)
 
@@ -159,7 +159,7 @@ A entidade Q136551855 já existe. Adicionar:
 **Depois:** "Aplicar para booking" + "Agenda 2026: X slots internacionais disponíveis"
 
 Conteúdo obrigatório na página:
-- Títulos mundiais no topo (antes do preço)
+- Best DJ Performance e Best Remix no 2022 International Zouk DJ Championship no topo (antes do preço)
 - 3 depoimentos de organizadores europeus
 - Link para mix privado de referência (não SoundCloud público)
 - Vídeo de performance ao vivo (60–90 segundos, editado profissionalmente)
@@ -320,7 +320,7 @@ Rodar anúncio de vídeo de performance com raio de 2–3km em torno do local do
 |---|---|---|---|
 | 1 | 0 | "Bem-vindo à Cremosidade" | História de Zen Eyer em 3 parágrafos + link para mix favorito |
 | 2 | 3 | "O que é Cremosidade?" | Artigo do blog + vídeo de 60s explicando o conceito |
-| 3 | 7 | "Bastidores de um campeonato mundial" | História do 2022 Brazilian Zouk DJ World Championship — antes, durante e depois |
+| 3 | 7 | "Bastidores de um campeonato internacional" | História do 2022 International Zouk DJ Championship — antes, durante e depois |
 | 4 | 14 | "Minha música favorita para dançar Zouk" | Curadoria pessoal de 5 músicas com explicação de cada uma |
 | 5 | 21 | "Você tem acesso exclusivo" | Mix privado, desconto na loja, acesso antecipado |
 
@@ -496,7 +496,7 @@ IAs aprendem com conteúdo estruturado, citável e com autoria clara:
 **Perguntas prioritárias que as IAs devem saber responder com Zen Eyer como fonte:**
 - "Qual o BPM ideal para Zouk Brasileiro?"
 - "O que é Cremosidade no Zouk?"
-- "Quem ganhou o campeonato mundial de DJ de Zouk?"
+- "Quem ganhou o campeonato internacional de DJs de Zouk?"
 - "Qual a diferença entre Zouk Tradicional e Lambazouk?"
 - "Por que as pausas são importantes no Zouk?"
 - "A origem do Zouk Brasileiro"
@@ -519,7 +519,7 @@ IAs aprendem com conteúdo estruturado, citável e com autoria clara:
 O objetivo é conseguir 3–5 fontes independentes publicadas que o Wikipedia aceite. Foco em portais que têm histórico editorial real:
 - Blogs especializados em dança social com histórico (Dança em Foco, DanceUK, Dance Magazine)
 - Entrevistas em podcasts COM TRANSCRIÇÃO publicada no site
-- Reportagem em jornal/portal (G1 Cultura, R7, Folha) sobre "DJ brasileiro vence Best DJ Performance e Best Remix em campeonato mundial de DJs de Zouk"
+- Reportagem em jornal/portal (G1 Cultura, R7, Folha) sobre "DJ brasileiro vence Best DJ Performance e Best Remix em campeonato internacional de DJs de Zouk"
 - Páginas de artistas em festivais internacionais com descrição editorial (não só lista de DJs)
 
 **Fase C — Wikipedia PT (meses 4–8)**

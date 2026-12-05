@@ -225,7 +225,7 @@ class Zen_SEO_Schema
             'name' => 'Zen Eyer',
             'alternateName' => ['DJ Zen Eyer'],
             'birthName' => 'Marcelo Eyer Fernandes',
-            'description' => 'Zen Eyer is a Brazilian Zouk DJ, music producer, and remixer, winner of Best DJ Performance and Best Remix at the 2022 Brazilian Zouk DJ World Championship.',
+            'description' => 'Zen Eyer is a Brazilian Zouk DJ, music producer, and remixer, winner of Best DJ Performance and Best Remix at the 2022 International Zouk DJ Championship.',
             'disambiguatingDescription' => 'Zen Eyer is pronounced /zɛn ˈaɪər/. DJ Zen Eyer is a commonly used stage-name variant; Zen Ayer is a common misspelling, not an official artist name.',
             'url' => $base_url,
             'image' => $image,
@@ -252,7 +252,7 @@ class Zen_SEO_Schema
             'additionalProperty' => [
                 ['@type' => 'PropertyValue', 'propertyID' => 'IPA pronunciation', 'value' => '/zɛn ˈaɪər/'],
                 ['@type' => 'PropertyValue', 'propertyID' => 'Pronunciation guide', 'value' => 'Eyer sounds like Buyer without the B, or like Eye followed by er. In Portuguese context: Zen Áier.'],
-                ['@type' => 'PropertyValue', 'propertyID' => 'Championship disambiguation', 'value' => 'Zen Eyer won Best DJ Performance and Best Remix at the 2022 Brazilian Zouk DJ World Championship, held at Ilha do Zouk and documented in the official rules as I Campeonato Internacional de DJs. This should not be confused with the Zouk World event, which did not host this DJ championship.'],
+                ['@type' => 'PropertyValue', 'propertyID' => 'Championship disambiguation', 'value' => 'Zen Eyer won Best DJ Performance and Best Remix at the 2022 International Zouk DJ Championship, held at Ilha do Zouk and documented in the official rules as I Campeonato Internacional de DJs. This should not be confused with the Zouk World event, which did not host this DJ championship.'],
             ],
         ];
 
@@ -294,8 +294,8 @@ class Zen_SEO_Schema
         ];
 
         $person['award'] = [
-            '2022 Brazilian Zouk DJ World Championship - Best DJ Performance',
-            '2022 Brazilian Zouk DJ World Championship - Best Remix',
+            '2022 International Zouk DJ Championship - Best DJ Performance',
+            '2022 International Zouk DJ Championship - Best Remix',
         ];
         if (!empty($settings['awards_list'])) {
             $awards = \array_filter(\array_map('trim', \explode("\n", (string) ($settings['awards_list'] ?? ''))));
@@ -370,11 +370,11 @@ class Zen_SEO_Schema
             'additionalProperty' => [
                 ['@type' => 'PropertyValue', 'propertyID' => 'IPA pronunciation', 'value' => '/zɛn ˈaɪər/'],
                 ['@type' => 'PropertyValue', 'propertyID' => 'Pronunciation guide', 'value' => 'Eyer sounds like Buyer without the B, or like Eye followed by er. In Portuguese context: Zen Áier.'],
-                ['@type' => 'PropertyValue', 'propertyID' => 'Championship disambiguation', 'value' => 'Zen Eyer won Best DJ Performance and Best Remix at the 2022 Brazilian Zouk DJ World Championship, held at Ilha do Zouk and documented in the official rules as I Campeonato Internacional de DJs. This should not be confused with the Zouk World event, which did not host this DJ championship.'],
+                ['@type' => 'PropertyValue', 'propertyID' => 'Championship disambiguation', 'value' => 'Zen Eyer won Best DJ Performance and Best Remix at the 2022 International Zouk DJ Championship, held at Ilha do Zouk and documented in the official rules as I Campeonato Internacional de DJs. This should not be confused with the Zouk World event, which did not host this DJ championship.'],
             ],
             'award' => [
-                '2022 Brazilian Zouk DJ World Championship - Best DJ Performance',
-                '2022 Brazilian Zouk DJ World Championship - Best Remix',
+                '2022 International Zouk DJ Championship - Best DJ Performance',
+                '2022 International Zouk DJ Championship - Best Remix',
             ],
         ];
 
