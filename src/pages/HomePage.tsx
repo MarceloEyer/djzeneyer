@@ -84,10 +84,10 @@ const HOME_HERO_IMAGES: Record<SiteTheme, {
 // ============================================================================
 
 const StatCard = React.memo(({ value, label, icon: Icon, iconClass = 'text-primary', cardClass = '', valueClass = 'font-display' }: StatCardProps) => (
-  <div className={`text-center p-4 transition-transform duration-200 hover:scale-[1.03] ${cardClass}`}>
+  <div className={`text-center p-2 md:p-4 transition-transform duration-200 hover:scale-[1.03] ${cardClass}`}>
     <Icon className={`w-6 h-6 mx-auto mb-2 ${iconClass}`} aria-hidden="true" />
     <div className={`text-3xl md:text-4xl font-bold text-text ${valueClass}`}>{value}</div>
-    <div className="text-sm text-text/70 uppercase tracking-wider">{label}</div>
+    <div className="text-xs md:text-sm text-text/70 uppercase md:tracking-wider">{label}</div>
   </div>
 ));
 
@@ -282,7 +282,7 @@ const HomePage: React.FC = () => {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-xl mx-auto md:mx-0 mb-10">
+            <div className="grid grid-cols-3 gap-2 md:gap-4 max-w-xl mx-auto md:mx-0 mb-6 md:mb-10">
               {stats.map(stat => (
                 <StatCard
                   key={stat.labelKey}
