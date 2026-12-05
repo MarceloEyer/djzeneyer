@@ -142,6 +142,7 @@ const HomePage: React.FC = () => {
     music: getLocalizedRoute('music', currentLang),
     news: getLocalizedRoute('news', currentLang),
     zentribe: getLocalizedRoute('zentribe', currentLang),
+    festivals: getLocalizedRoute('zouk-festivals', currentLang),
   }), [currentLang]);
 
   // --- SCHEMA STATIC DATA (Rich Snippets) ---
@@ -421,6 +422,10 @@ const HomePage: React.FC = () => {
                 <span>+{th('festivals.many_more')}</span>
               </span>
             </div>
+            <Link to={routes.festivals} className="mt-8 inline-flex items-center gap-2 text-primary font-semibold hover:text-primary/80 transition-colors">
+              {th('festivals_directory_link')}
+              <ExternalLink size={16} aria-hidden="true" />
+            </Link>
           </div>
         </div>
       </section>
