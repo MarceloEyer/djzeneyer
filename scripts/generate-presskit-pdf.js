@@ -25,13 +25,12 @@ const shared = {
     ['CH', 'Switzerland'],
     ['PL', 'Poland'],
     ['SI', 'Slovenia'],
-    ['HR', 'Croatia'],
-    ['IT', 'Italy'],
     ['DE', 'Germany'],
     ['US', 'United States'],
-    ['JP', 'Japan'],
     ['AU', 'Australia'],
-    ['AR', 'Argentina'],
+    ['IE', 'Ireland'],
+    ['LT', 'Lithuania'],
+    ['LV', 'Latvia'],
   ],
 };
 
@@ -48,7 +47,7 @@ const documents = {
     heroMeta: 'Rio de Janeiro / Niteroi, Brazil - available worldwide',
     stats: [
       ['2', 'awards at the 2022 International Zouk DJ Championship'],
-      ['15+', 'countries played'],
+      ['14', 'countries played'],
       ['4', 'continents'],
       ['2015', 'active as Zen Eyer since'],
     ],
@@ -104,7 +103,7 @@ const documents = {
     heroMeta: 'Rio de Janeiro / Niteroi, Brasil - disponibilidade internacional',
     stats: [
       ['2', 'premios no Campeonato Internacional de DJs de Zouk de 2022'],
-      ['15+', 'paises onde tocou'],
+      ['14', 'paises onde tocou'],
       ['4', 'continentes'],
       ['2015', 'ativo como Zen Eyer desde'],
     ],
