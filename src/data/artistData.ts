@@ -104,7 +104,7 @@ export const ARTIST = {
       name: 'Zouk Day Congress',
       country: 'Brazil',
       flag: '🇧🇷',
-      url: 'https://zoukday.com.br/',
+      url: 'https://www.zoukday.com.br/',
       date: '2024-05-15',
     },
     {
