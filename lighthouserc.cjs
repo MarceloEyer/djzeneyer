@@ -51,10 +51,10 @@ module.exports = {
         'categories:seo': ['error', { minScore: 0.8 }],
         // Production gates: fail only on user-impacting thresholds, not on
         // Lighthouse's lab-only optimization opportunities.
-        'first-contentful-paint': ['error', { maxNumericValue: 3000 }],
-        'largest-contentful-paint': ['error', { maxNumericValue: 4000 }],
-        'cumulative-layout-shift': ['error', { maxNumericValue: 0.25 }],
-        'total-blocking-time': ['error', { maxNumericValue: 300 }],
+        'first-contentful-paint': ['error', { maxNumericValue: 3000, aggregationMethod: 'pessimistic' }],
+        'largest-contentful-paint': ['error', { maxNumericValue: 4000, aggregationMethod: 'pessimistic' }],
+        'cumulative-layout-shift': ['error', { maxNumericValue: 0.25, aggregationMethod: 'pessimistic' }],
+        'total-blocking-time': ['error', { maxNumericValue: 300, aggregationMethod: 'pessimistic' }],
         'document-title': ['error', { minScore: 1 }],
         'html-has-lang': ['error', { minScore: 1 }],
         'meta-description': ['error', { minScore: 1 }],
@@ -75,7 +75,7 @@ module.exports = {
         'uses-responsive-images': ['warn', { minScore: 1 }],
         // These are useful follow-up signals, but failing them would make the
         // gate noisy even when Core Web Vitals remain healthy.
-        'unused-css-rules': 'off',
+        'unused-css-rules': ['warn', { maxLength: 0 }],
         'modern-image-formats': ['warn', { maxLength: 0 }],
         'bf-cache': ['warn', { minScore: 0.9 }],
         'cls-culprits-insight': ['warn', { minScore: 1 }],
