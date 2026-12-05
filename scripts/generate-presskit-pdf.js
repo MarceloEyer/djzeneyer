@@ -7,16 +7,6 @@ const __dirname = path.dirname(__filename);
 const root = path.resolve(__dirname, '..');
 const outputDir = path.join(root, 'public', 'assets', 'press');
 
-const img = (relativePath) => pathToFileURL(path.join(root, 'public', relativePath)).href;
-
-const assets = {
-  hero: img('images/artist/dj-zen-eyer-performing-live.jpg'),
-  deck: img('images/artist/dj-zen-eyer-smiling-at-deck.jpg'),
-  trophy: img('images/artist/dj-zen-eyer-world-champion-celebration.jpg'),
-  portrait: img('images/artist/dj-zen-eyer-official-hero.jpg'),
-  club: img('images/artist/dj-zen-eyer-club-performance.jpg'),
-};
-
 const shared = {
   website: 'djzeneyer.com',
   bookingEmail: 'booking@djzeneyer.com',
