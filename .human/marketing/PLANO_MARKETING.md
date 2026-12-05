@@ -159,7 +159,7 @@ A entidade Q136551855 já existe. Adicionar:
 **Depois:** "Aplicar para booking" + "Agenda 2026: X slots internacionais disponíveis"
 
 Conteúdo obrigatório na página:
-- Títulos mundiais no topo (antes do preço)
+- Best DJ Performance e Best Remix no 2022 International Zouk DJ Championship no topo (antes do preço)
 - 3 depoimentos de organizadores europeus
 - Link para mix privado de referência (não SoundCloud público)
 - Vídeo de performance ao vivo (60–90 segundos, editado profissionalmente)
