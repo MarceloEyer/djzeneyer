@@ -207,8 +207,10 @@ function buildSummary(lhrs) {
 }
 
 const summary = buildSummary(loadReports());
-console.log(summary);
 
 if (process.env.GITHUB_STEP_SUMMARY) {
   fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${summary}\n`);
+  console.log('Lighthouse summary written to the GitHub Actions Summary tab.');
+} else {
+  console.log(summary);
 }
