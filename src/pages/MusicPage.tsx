@@ -27,18 +27,18 @@ const SpotifyIcon = () => (
 // --- Framer Motion variants (module scope) ---
 const SPOTIFY_VARIANTS = {
   // Keep prerendered content visible while adding a subtle entrance motion.
-  hidden: { opacity: 1, scale: 0.985 },
-  visible: { opacity: 1, scale: 1, transition: { duration: 0.3 } },
+  hidden: { opacity: 1, scale: 0.95 },
+  visible: { opacity: 1, scale: 1, transition: { duration: 0.5 } },
 };
 
 const SECONDARY_ITEM_VARIANTS = {
-  hidden: { opacity: 1, y: 8 },
-  visible: (i: number) => ({ opacity: 1, y: 0, transition: { delay: i * 0.06 + 0.12, duration: 0.25 } }),
+  hidden: { opacity: 1, y: 10 },
+  visible: (i: number) => ({ opacity: 1, y: 0, transition: { delay: i * 0.1 + 0.3 } }),
 };
 
 const CARD_VARIANTS = (delay: number) => ({
-  hidden: { opacity: 1, y: 14 },
-  visible: { opacity: 1, y: 0, transition: { delay: delay * 0.4, duration: 0.3 } },
+  hidden: { opacity: 1, y: 20 },
+  visible: { opacity: 1, y: 0, transition: { delay } },
 });
 
 // --- Static platform data (module scope) ---
@@ -170,7 +170,7 @@ const MusicPage: React.FC = () => {
 
           <div className="text-center mb-10 sm:mb-16">
             <motion.div
-              initial={enableEntryMotion ? { opacity: 1, y: 8 } : false}
+              initial={enableEntryMotion ? { opacity: 1, y: 12 } : false}
               animate={enableEntryMotion ? { opacity: 1, y: 0 } : undefined}
               className="mb-4 sm:mb-6"
             >
@@ -183,7 +183,7 @@ const MusicPage: React.FC = () => {
             <motion.p
               initial={enableEntryMotion ? { opacity: 1, y: 4 } : false}
               animate={enableEntryMotion ? { opacity: 1, y: 0 } : undefined}
-              transition={enableEntryMotion ? { delay: 0.08, duration: 0.25 } : undefined}
+              transition={enableEntryMotion ? { delay: 0.15 } : undefined}
               className="mx-auto max-w-2xl text-base leading-relaxed text-text/75 sm:text-xl sm:text-text/60"
             >
               {t('music.hub_subtitle')}
