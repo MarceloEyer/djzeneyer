@@ -18,5 +18,6 @@ describe('route fallback height', () => {
 
   it('uses the compact fallback for regular pages', () => {
     expect(getRouteFallbackHeight('/about-dj-zen-eyer/')).toBe('min-h-[60vh]');
+    expect(getRouteFallbackHeight('/zouk-musicality-guide/')).toBe('min-h-[60vh]');
   });
 });
