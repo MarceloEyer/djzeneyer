@@ -33,7 +33,9 @@ export const getRouteFallbackHeight = (pathname: string) => {
   }
 
   if (MUSIC_FALLBACK_PATHS.some((path) => pathname.startsWith(path))) {
-    return 'min-h-[60vh] sm:min-h-[1600px]';
+    // MusicPage is a long lazy-loaded listing. Reserve its mobile height too;
+    // a short fallback makes the footer jump when the route chunk resolves.
+    return 'min-h-[2200px] sm:min-h-[1600px]';
   }
 
   if (LISTING_FALLBACK_PATHS.some((path) => pathname.startsWith(path))) {
