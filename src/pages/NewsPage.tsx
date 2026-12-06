@@ -390,10 +390,6 @@ const NewsPage: React.FC = () => {
           {loading ? (
             <div className="animate-pulse space-y-8" aria-busy="true" aria-label={t('common.loading')}>
               <div className="aspect-[16/9] bg-text/5 rounded-2xl w-full" />
-              {/* Mantém o título visível durante o carregamento (LCP mobile). */}
-              <h2 className="text-2xl sm:text-4xl md:text-5xl font-display font-black text-center mb-10 sm:mb-16 text-text uppercase tracking-tight">
-                <Trans i18nKey="news.latest_stories_title" components={{ 1: <span className="text-primary" /> }} />
-              </h2>
               <div className="grid md:grid-cols-3 gap-8">
                 <div className="h-[420px] bg-text/5 rounded-xl" />
                 <div className="h-[420px] bg-text/5 rounded-xl" />
