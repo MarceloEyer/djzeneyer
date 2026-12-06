@@ -303,8 +303,12 @@ class Zen_SEO_REST_API
     {
         $settings = Zen_SEO_Helpers::get_global_settings();
 
-        // Public by design (feeds the schema/SEO SSOT in the SPA). Add a filter so
-        // fields can be withheld without editing the plugin.
+        // Public endpoint: expose only the fields the SPA reads (real_name, default_og_image).
+        // Any new or sensitive option stays private unless explicitly added here.
+        $public_keys = ['real_name', 'default_og_image'];
+        $settings = \array_intersect_key($settings, \array_flip($public_keys));
+
+        // Extension point to add or withhold fields without editing the plugin.
         $settings = \apply_filters('zen_seo_public_settings', $settings);
 
         return \rest_ensure_response([
