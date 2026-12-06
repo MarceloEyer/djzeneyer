@@ -205,7 +205,7 @@ const MusicPage: React.FC = () => {
                   <SpotifyIcon />
                 </div>
                 <div className="flex min-w-0 flex-col text-left">
-                  <span className="break-words text-lg sm:text-2xl md:text-4xl font-black font-display uppercase tracking-[0.12em] sm:tracking-[0.2em] text-[#0f6b32]">
+                  <span className="break-words text-lg sm:text-2xl md:text-4xl font-black font-display uppercase tracking-[0.12em] sm:tracking-[0.2em] text-[#0f6b32] [[data-theme='zen-night']_&]:text-[#1DB954]">
                     {SPOTIFY_PLATFORM.name}
                   </span>
                   <span className="text-xs sm:text-sm md:text-base font-bold uppercase tracking-[0.18em] sm:tracking-[0.3em] text-text mt-1 opacity-95 transition-opacity group-hover:opacity-100">
