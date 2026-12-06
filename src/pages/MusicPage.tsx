@@ -182,7 +182,7 @@ const MusicPage: React.FC = () => {
             </motion.div>
             <motion.p
               initial={enableEntryMotion ? { opacity: 1, y: 4 } : false}
-              animate={enableEntryMotion ? { opacity: 1 } : undefined}
+              animate={enableEntryMotion ? { opacity: 1, y: 0 } : undefined}
               transition={enableEntryMotion ? { delay: 0.08, duration: 0.25 } : undefined}
               className="mx-auto max-w-2xl text-base leading-relaxed text-text/75 sm:text-xl sm:text-text/60"
             >
