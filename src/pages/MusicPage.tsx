@@ -205,7 +205,7 @@ const MusicPage: React.FC = () => {
                   <SpotifyIcon />
                 </div>
                 <div className="flex min-w-0 flex-col text-left">
-                  <span className="break-words text-lg sm:text-2xl md:text-4xl font-black font-display uppercase tracking-[0.12em] sm:tracking-[0.2em] text-[#1DB954]">
+                  <span className="break-words text-lg sm:text-2xl md:text-4xl font-black font-display uppercase tracking-[0.12em] sm:tracking-[0.2em] text-[#0f6b32] [[data-theme='zen-night']_&]:text-[#1DB954]">
                     {SPOTIFY_PLATFORM.name}
                   </span>
                   <span className="text-xs sm:text-sm md:text-base font-bold uppercase tracking-[0.18em] sm:tracking-[0.3em] text-text mt-1 opacity-95 transition-opacity group-hover:opacity-100">
@@ -257,7 +257,7 @@ const MusicPage: React.FC = () => {
               <p className="text-text/75 sm:text-text/60 mb-8 max-w-xs">{t('music.steal_desc')}</p>
               <button
                 onClick={() => handleTrackInteraction('download_hub', 0, 'https://download.djzeneyer.com')}
-                className="inline-flex items-center gap-2 bg-error hover:bg-error/80 text-text font-black px-8 py-3 rounded-full transition-all hover:scale-105 active:scale-95 shadow-lg shadow-error/20"
+                className="inline-flex items-center gap-2 bg-error hover:bg-error/80 text-white font-black px-8 py-3 rounded-full transition-all hover:scale-105 active:scale-95 shadow-lg shadow-error/20"
               >
                 {t('music.steal_cta')} <ExternalLink size={16} />
               </button>
