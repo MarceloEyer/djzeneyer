@@ -79,7 +79,11 @@ if (!llmsFull.includes('This championship should not be confused with the separa
 }
 
 const routesConfig = JSON.parse(read('src/config/routes-slugs.json'));
-const htaccess = read('public/.htaccess');
+// The live root .htaccess is owned by Hostinger/LiteSpeed and is intentionally
+// not versioned. Keep the legacy-redirect check when a local copy is available,
+// but do not make CI depend on a server-managed file.
+const htaccessPath = path.join(ROOT, 'public/.htaccess');
+const htaccess = fs.existsSync(htaccessPath) ? fs.readFileSync(htaccessPath, 'utf8') : null;
 const matureIndexableRouteKeys = ['zouk-festivals'];
 for (const routeKey of matureIndexableRouteKeys) {
   const route = routesConfig.routes.find((entry) => entry.key === routeKey);
@@ -142,12 +146,14 @@ const retiredRedirectTargets = [
   'eventos-zouk',
 ];
 
-for (const target of retiredRedirectTargets) {
-  const legacyRedirectPattern = new RegExp(`\\[R=301,L(?:,NC)?\\].*${target}|${target}.*\\[R=301,L(?:,NC)?\\]`);
-  if (legacyRedirectPattern.test(htaccess)) {
-    failures.push(
-      `public/.htaccess: retired legacy URL strategy should not reintroduce 301 redirects to ${target}; return 410 for retired aliases and keep sitemap/canonical on the primary slug.`
-    );
+if (htaccess) {
+  for (const target of retiredRedirectTargets) {
+    const legacyRedirectPattern = new RegExp(`\\[R=301,L(?:,NC)?\\].*${target}|${target}.*\\[R=301,L(?:,NC)?\\]`);
+    if (legacyRedirectPattern.test(htaccess)) {
+      failures.push(
+        `public/.htaccess: retired legacy URL strategy should not reintroduce 301 redirects to ${target}; return 410 for retired aliases and keep sitemap/canonical on the primary slug.`
+      );
+    }
   }
 }
 
