@@ -15,6 +15,7 @@ import { mockRawEvent, mockEventsEnvelope, mockPosts, REST_BASE } from '../../te
 vi.mock('../../config/routes', () => ({
   getLocalizedRoute: () => '/events/:id',
   normalizeLanguage: (lang: string) => (lang.startsWith('pt') ? 'pt' : 'en'),
+  ensureTrailingSlash: (path: string) => (path.endsWith('/') ? path : `${path}/`),
 }));
 
 // ── fetchEventsFn ─────────────────────────────────────────────────────────────

@@ -302,7 +302,7 @@ function buildCanonicalPath(event, lang = 'en') {
   const eventDate = safeText(event.starts_at).slice(0, 10);
   const titlePart = slugify(event.title || `${event.location?.venue || 'event'} ${event.location?.city || ''}`);
   const base = lang === 'pt' ? EVENTS_ROUTE_PT : EVENTS_ROUTE_EN;
-  return `${base}/${eventDate}-${titlePart}-${event.event_id}`;
+  return `${base}/${eventDate}-${titlePart}-${event.event_id}/`;
 }
 
 function localizeCanonicalPath(event, lang = 'en') {
