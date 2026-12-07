@@ -108,6 +108,18 @@ jobs:
       - name: Performance budget check
         run: npm run perf:budget
 
+      - name: Generate build asset report
+        run: npm run build:report-assets
+
+      - name: Upload build asset report
+        if: always()
+        uses: actions/upload-artifact@cf430e030bbdd5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: build-assets-${{ github.run_id }}
+          path: dist/build-assets-report.json
+          if-no-files-found: warn
+          retention-days: 14
+
       - name: Validate build artifacts
         shell: bash
         run: |
