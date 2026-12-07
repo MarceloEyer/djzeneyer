@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronRight, Home } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { getLocalizedRoute, normalizeLanguage } from '../config/routes';
+import { getCanonicalLocalizedRoute, normalizeLanguage } from '../config/routes';
 
 export interface BreadcrumbItem {
   label: string;
@@ -26,7 +26,7 @@ const BreadcrumbInner: React.FC<BreadcrumbProps> = ({ items, className = '' }) =
       <ol className="flex flex-wrap items-center justify-start gap-2 text-xs text-text sm:text-sm">
         <li>
           <Link
-            to={getLocalizedRoute('home', currentLang)}
+            to={getCanonicalLocalizedRoute('home', currentLang)}
             className="inline-flex items-center gap-1.5 py-1 font-medium tracking-wide transition-colors hover:text-primary"
           >
             <Home size={14} className="text-primary" aria-hidden="true" />

@@ -2,13 +2,13 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { HeadlessSEO } from '../components/HeadlessSEO';
 import { ARTIST } from '../data/artistData';
-import { getLocalizedRoute, normalizeLanguage } from '../config/routes';
+import { getCanonicalLocalizedRoute, normalizeLanguage } from '../config/routes';
 import { Breadcrumb } from '../components/Breadcrumb';
 
 const ArtistCollaborationsPage: React.FC = () => {
   const { t, i18n } = useTranslation();
   const currentLang = normalizeLanguage(i18n.language);
-  const pageUrl = `${ARTIST.site.baseUrl}${getLocalizedRoute('artist-collaborations', currentLang)}`;
+  const pageUrl = `${ARTIST.site.baseUrl}${getCanonicalLocalizedRoute('artist-collaborations', currentLang)}`;
 
   return (
     <>

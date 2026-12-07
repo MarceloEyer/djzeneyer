@@ -5,7 +5,7 @@ import { motion } from 'framer-motion';
 import { Star, Award, Zap, TrendingUp } from 'lucide-react';
 import { useGamiPressContext } from '../../contexts/GamiPressContext';
 import { Link } from 'react-router-dom';
-import { getLocalizedRoute, normalizeLanguage } from '../../config/routes';
+import { getCanonicalLocalizedRoute, getLocalizedRoute, normalizeLanguage } from '../../config/routes';
 import { safeUrl } from '../../utils/sanitize';
 
 // ─── Framer Motion — module-level constants ───────────────────────────────────
@@ -149,7 +149,7 @@ const GamificationWidget: React.FC = () => {
 
       {/* Quick Action */}
       <Link
-        to={getLocalizedRoute('events', currentLang)}
+          to={getCanonicalLocalizedRoute('events', currentLang)}
         className="mt-4 w-full btn btn-primary flex items-center justify-center gap-2"
       >
         <TrendingUp size={18} />
