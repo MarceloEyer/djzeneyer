@@ -142,10 +142,7 @@ jobs:
       - name: 📄 Deploy public assets
         uses: burnett01/rsync-deployments@b8733f9f81fe2d9c29b756e57cd373429be7bae2 # 9
         with:
-          # LiteSpeed/WordPress owns the live .htaccess. Keep the repository copy
-          # for validation and documentation, but never overwrite server-managed
-          # cache rules during a frontend deploy.
-          switches: -avz --ignore-missing-args --exclude='.htaccess'
+          switches: -avz --ignore-missing-args
           path: public/
           remote_path: ${{ env.REMOTE_ROOT }}/
           remote_host: ${{ env.SSH_HOST }}
