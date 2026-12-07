@@ -61,7 +61,7 @@ test('prerender hashes inline scripts with whitespace in the closing tag', () =>
 test('AI-Crawl cache rule keeps password and session cookies out of the cache', () => {
   assertAiCrawlCacheRuleSafety(buildAiCrawlCacheRule());
   for (const cookie of ['wp-postpass_', 'wordpress_logged_in_', 'wordpress_sec_', 'woocommerce_']) {
-    assert.match(AI_CRAWL_CACHE_EXPRESSION, new RegExp(cookie.replaceAll('-', '\-')));
+    assert.ok(AI_CRAWL_CACHE_EXPRESSION.includes(`not http.cookie contains "${cookie}"`), cookie);
   }
 });
 
