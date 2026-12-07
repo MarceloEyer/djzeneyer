@@ -1,6 +1,9 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
+  AI_CRAWL_CACHE_EXPRESSION,
+  assertAiCrawlCacheRuleSafety,
+  buildAiCrawlCacheRule,
   PUBLIC_HTML_CACHE_EXPRESSION,
   assertCacheRuleSafety,
   buildPublicHtmlCacheRule,
@@ -53,4 +56,18 @@ test('prerender hashes inline scripts with whitespace in the closing tag', () =>
 
   assert.match(result, /'sha256-[A-Za-z0-9+/=]+'/);
   assert.doesNotMatch(result, /sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=/);
+});
+
+test('AI-Crawl cache rule keeps password and session cookies out of the cache', () => {
+  assertAiCrawlCacheRuleSafety(buildAiCrawlCacheRule());
+  for (const cookie of ['wp-postpass_', 'wordpress_logged_in_', 'wordpress_sec_', 'woocommerce_']) {
+    assert.ok(AI_CRAWL_CACHE_EXPRESSION.includes(`not http.cookie contains "${cookie}"`), cookie);
+  }
+});
+
+test('AI-Crawl cache rule never caches /wp-json and ignores query strings explicitly', () => {
+  const rule = buildAiCrawlCacheRule();
+  assert.match(rule.expression, /wp-json/);
+  assert.match(rule.expression, /rest_route=/);
+  assert.deepEqual(rule.action_parameters.cache_key.custom_key.query_string.exclude, { all: true });
 });
