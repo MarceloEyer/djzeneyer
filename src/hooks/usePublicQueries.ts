@@ -206,8 +206,9 @@ const getPrerenderEvents = (lang?: string) => getPrerenderData<ZenBitEventListIt
 const getPrerenderNews = (lang?: string) => getPrerenderData<WPPost[]>(lang, 'news');
 
 export function extractLastPathSegment(path: string): string {
-  const lastSlash = path.lastIndexOf('/');
-  return lastSlash === -1 ? path : path.substring(lastSlash + 1);
+  const normalizedPath = path.replace(/\/+$/, '');
+  const lastSlash = normalizedPath.lastIndexOf('/');
+  return lastSlash === -1 ? normalizedPath : normalizedPath.substring(lastSlash + 1);
 }
 
 const withProcessedEvents = (events: ZenBitEventListItem[], lang?: string): ZenBitEventListItem[] => {
