@@ -35,6 +35,13 @@ const ensureAbsoluteUrl = (u: string, baseUrl: string): string => {
   return `${cleanBase}/${cleanPath}`;
 };
 
+const ensureCanonicalTrailingSlash = (u: string): string => {
+  const match = u.match(/^([^?#]*)([?#].*)?$/);
+  if (!match) return u;
+  const path = match[1];
+  return `${path.endsWith('/') ? path : `${path}/`}${match[2] || ''}`;
+};
+
 export function buildDynamicGraph(opts: BuildDynamicGraphOpts): Record<string, unknown>[] {
   const { baseUrl, pathname, finalUrl, faqs, events, artistIdentity, artistSite, finalImage, video } = opts;
   const graph: Record<string, unknown>[] = [];
@@ -98,7 +105,8 @@ export function buildDynamicGraph(opts: BuildDynamicGraphOpts): Record<string, u
         getPlainTitle(event.title) ||
         (typeof event.name === 'string' ? stripHtml(event.name) : '') ||
         'Zouk Event';
-      const canonicalUrl = (event.canonical_url as string) || (event.url as string) || undefined;
+      const canonicalUrlRaw = (event.canonical_url as string) || (event.url as string) || undefined;
+      const canonicalUrl = canonicalUrlRaw ? ensureCanonicalTrailingSlash(canonicalUrlRaw) : undefined;
       const endDateRaw = (event.ends_at as string) || (event.end_date as string);
 
       const parsedStartDate = Date.parse(startDate);

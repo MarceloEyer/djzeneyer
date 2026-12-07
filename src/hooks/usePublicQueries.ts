@@ -7,7 +7,7 @@ import { generatePath } from 'react-router-dom';
 import { z } from 'zod';
 import { buildApiUrl } from '../config/api';
 import { QUERY_KEYS, STALE_TIME } from '../config/queryClient';
-import { getLocalizedRoute, type Language } from '../config/routes';
+import { ensureTrailingSlash, getLocalizedRoute, type Language } from '../config/routes';
 import type { ZenGameLeaderboard } from '../types/gamification';
 import {
   ZenGameLeaderboardSchema,
@@ -206,8 +206,9 @@ const getPrerenderEvents = (lang?: string) => getPrerenderData<ZenBitEventListIt
 const getPrerenderNews = (lang?: string) => getPrerenderData<WPPost[]>(lang, 'news');
 
 export function extractLastPathSegment(path: string): string {
-  const lastSlash = path.lastIndexOf('/');
-  return lastSlash === -1 ? path : path.substring(lastSlash + 1);
+  const normalizedPath = path.replace(/\/+$/, '');
+  const lastSlash = normalizedPath.lastIndexOf('/');
+  return lastSlash === -1 ? normalizedPath : normalizedPath.substring(lastSlash + 1);
 }
 
 const withProcessedEvents = (events: ZenBitEventListItem[], lang?: string): ZenBitEventListItem[] => {
@@ -224,7 +225,7 @@ const withProcessedEvents = (events: ZenBitEventListItem[], lang?: string): ZenB
         _processed: {
           eventDate,
           day: eventDate.getDate(),
-          detailHref: generatePath(eventsDetailRoute, { id: identifier }),
+          detailHref: ensureTrailingSlash(generatePath(eventsDetailRoute, { id: identifier })),
         },
       };
     })

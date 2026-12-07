@@ -43,7 +43,7 @@ describe('extractLastPathSegment', () => {
     expect(extractLastPathSegment('festival-123')).toBe('festival-123');
   });
 
-  it('returns an empty segment for trailing slash paths', () => {
-    expect(extractLastPathSegment('/pt/eventos-zouk/')).toBe('');
+  it('ignores a trailing slash before extracting the segment', () => {
+    expect(extractLastPathSegment('/pt/eventos-zouk/')).toBe('eventos-zouk');
   });
 });
