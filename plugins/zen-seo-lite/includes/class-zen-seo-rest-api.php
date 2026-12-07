@@ -304,9 +304,16 @@ class Zen_SEO_REST_API
         $settings = Zen_SEO_Helpers::get_global_settings();
 
         // Public endpoint: expose only the fields the SPA reads (real_name, default_og_image).
+        // The admin stores the image as default_image; the SPA reads it as default_og_image.
         // Any new or sensitive option stays private unless explicitly added here.
-        $public_keys = ['real_name', 'default_og_image'];
-        $settings = \array_intersect_key($settings, \array_flip($public_keys));
+        $public = [];
+        if (isset($settings['real_name'])) {
+            $public['real_name'] = $settings['real_name'];
+        }
+        if (!empty($settings['default_image'])) {
+            $public['default_og_image'] = $settings['default_image'];
+        }
+        $settings = $public;
 
         // Extension point to add or withhold fields without editing the plugin.
         $settings = \apply_filters('zen_seo_public_settings', $settings);
