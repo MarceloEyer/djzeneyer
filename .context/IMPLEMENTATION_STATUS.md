@@ -24,10 +24,10 @@ Quando uma pendencia virar regra permanente, promover para o arquivo owner corre
 
 ### Mudanças operacionais recentes — 2026-12-07
 
-- PR #1004 canonicalizou links dinâmicos de eventos para trailing slash, completando a correção de navegação pública iniciada nos helpers de rotas.
+- PR #1004 canonicalizou os links dinâmicos de navegação de eventos para trailing slash, completando a correção de navegação pública iniciada nos helpers de rotas. O `canonical_url` produzido pelo normalizador de eventos e usado no sitemap ainda deve ser tratado separadamente; não assumir que esse campo já termina com `/`.
 - PR #1006 removeu o `public/.htaccess` raiz do repositório. O arquivo é gerenciado pelo Hostinger/LiteSpeed e não deve ser sobrescrito pelo deploy do frontend; `public/.well-known/.htaccess` continua versionado por ser um recurso específico do diretório público.
 - PR #1007 adicionou Trusted Types em modo `Content-Security-Policy-Report-Only`. A configuração coleta violações no console sem bloquear o funcionamento do site.
-- PR #1005 passou a gerenciar no repositório a regra Cloudflare `AI-Crawl: cache public HTML ignoring query strings`. A regra exclui cookies privados, caminhos administrativos/privados, `/wp-json` e a variante REST `?rest_route=` antes de ignorar parâmetros de rastreamento.
+- PR #1005 passou a gerenciar no repositório a regra Cloudflare `AI-Crawl: cache public HTML ignoring query strings`. A regra pode alcançar recursos GET/HEAD como `sitemap-events.xml`; exclui os caminhos exatamente listados no script, cookies privados, `/wp-json` e a variante REST `?rest_route=` antes de remover todas as query strings da chave de cache.
 - Os PRs acima foram revisados e mesclados na `main`. O estado atual deve ser confirmado no código e nos workflows, não por este resumo.
 
 ### Performance e cache
