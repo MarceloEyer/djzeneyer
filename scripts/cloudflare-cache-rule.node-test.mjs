@@ -17,6 +17,7 @@ test('public HTML cache rule preserves private and personalized boundaries', () 
     '/my-account',
     '/minha-conta',
     'wordpress_logged_in_',
+    'wp-postpass_',
     'woocommerce_',
     'wp_woocommerce_session_',
   ]) {
@@ -27,6 +28,7 @@ test('public HTML cache rule preserves private and personalized boundaries', () 
 test('cache rule respects origin TTL and enables cache deception armor', () => {
   const rule = buildPublicHtmlCacheRule();
   assert.equal(rule.action_parameters.edge_ttl.mode, 'respect_origin');
+  assert.equal(rule.action_parameters.browser_ttl.mode, 'respect_origin');
   assert.equal(rule.action_parameters.cache_key.cache_deception_armor, true);
 });
 
