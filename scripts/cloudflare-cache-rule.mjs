@@ -90,3 +90,81 @@ export const assertCacheRuleSafety = (rule) => {
 
   return true;
 };
+
+// Regra complementar: cacheia HTML público ignorando query strings (utm, tracking,
+// parâmetros de bots). Existia só no painel; agora é gerenciada pelo repo.
+// Diferente da regra principal, ela aceita query strings e por isso usa
+// edge_ttl do origin com teto de 1 dia. Os cookies privados precisam bater com
+// PRIVATE_COOKIES, senão páginas protegidas por senha podem ser servidas a todos.
+export const AI_CRAWL_CACHE_RULE_DESCRIPTION = 'AI-Crawl: cache public HTML ignoring query strings';
+
+const AI_CRAWL_PRIVATE_PATHS = [
+  '/wp-admin',
+  '/wp-login.php',
+  '/wp-json',
+  '/cart',
+  '/checkout',
+  '/my-account',
+  '/tickets-checkout',
+  '/dashboard',
+  '/pt/minha-conta',
+  '/pt/painel',
+];
+
+const AI_CRAWL_PRIVATE_COOKIES = [
+  'wordpress_logged_in_',
+  'wordpress_sec_',
+  'wp-postpass_',
+  'comment_author_',
+  'woocommerce_',
+];
+
+export const AI_CRAWL_CACHE_EXPRESSION = [
+  '(http.host eq "djzeneyer.com")',
+  '(http.request.method in {"GET" "HEAD"})',
+  ...AI_CRAWL_PRIVATE_PATHS.map((path) => `not starts_with(http.request.uri.path, "${path}")`),
+  ...AI_CRAWL_PRIVATE_COOKIES.map((cookie) => `not http.cookie contains "${cookie}"`),
+].join(' and ');
+
+export const buildAiCrawlCacheRule = () => ({
+  action: 'set_cache_settings',
+  action_parameters: {
+    cache: true,
+    edge_ttl: {
+      mode: 'override_origin',
+      default: 86400,
+    },
+    browser_ttl: {
+      mode: 'respect_origin',
+    },
+    cache_key: {
+      ignore_query_strings_order: true,
+      custom_key: {
+        query_string: {
+          exclude: { all: true },
+        },
+      },
+    },
+  },
+  expression: AI_CRAWL_CACHE_EXPRESSION,
+  description: AI_CRAWL_CACHE_RULE_DESCRIPTION,
+  enabled: true,
+});
+
+export const assertAiCrawlCacheRuleSafety = (rule) => {
+  const expression = rule?.expression ?? '';
+  for (const cookie of ['wordpress_logged_in_', 'wp-postpass_', 'woocommerce_', 'wordpress_sec_']) {
+    if (!expression.includes(`not http.cookie contains "${cookie}"`)) {
+      throw new Error(`Unsafe AI-Crawl cache rule: missing cookie guard ${cookie}`);
+    }
+  }
+  if (!expression.includes('not starts_with(http.request.uri.path, "/wp-json")')) {
+    throw new Error('Unsafe AI-Crawl cache rule: /wp-json must not be cached');
+  }
+  return true;
+};
+
+export const MANAGED_CACHE_RULES = [
+  { description: CACHE_RULE_DESCRIPTION, build: buildPublicHtmlCacheRule, assert: assertCacheRuleSafety },
+  { description: AI_CRAWL_CACHE_RULE_DESCRIPTION, build: buildAiCrawlCacheRule, assert: assertAiCrawlCacheRuleSafety },
+];

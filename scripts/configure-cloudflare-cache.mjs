@@ -1,9 +1,5 @@
 import { pathToFileURL } from 'node:url';
-import {
-  CACHE_RULE_DESCRIPTION,
-  assertCacheRuleSafety,
-  buildPublicHtmlCacheRule,
-} from './cloudflare-cache-rule.mjs';
+import { MANAGED_CACHE_RULES } from './cloudflare-cache-rule.mjs';
 
 const API_BASE = 'https://api.cloudflare.com/client/v4';
 const PHASE = 'http_request_cache_settings';
@@ -34,18 +30,23 @@ const cloudflareRequest = async (path, token, init = {}) => {
   return payload.result;
 };
 
+// Gerencia todas as regras listadas em MANAGED_CACHE_RULES dentro do mesmo ruleset.
+// Cada regra é localizada pela descrição: existe -> PATCH, não existe -> POST.
 export const configureCloudflareCache = async ({
   mode,
   zoneId,
   token,
   log = console.log,
 }) => {
-  const rule = buildPublicHtmlCacheRule();
-  assertCacheRuleSafety(rule);
+  const rules = MANAGED_CACHE_RULES.map(({ description, build, assert }) => {
+    const rule = build();
+    assert(rule);
+    return { description, rule, assert };
+  });
 
   if (mode === 'dry-run') {
-    log(JSON.stringify(rule, null, 2));
-    return { status: 'dry-run', rule };
+    for (const { rule } of rules) log(JSON.stringify(rule, null, 2));
+    return { status: 'dry-run', rules: rules.map((r) => r.rule) };
   }
 
   if (!zoneId || !token) {
@@ -62,15 +63,19 @@ export const configureCloudflareCache = async ({
     if (error.status !== 404 || mode === 'check') throw error;
   }
 
-  const existingRule = entrypoint?.rules?.find(
-    (candidate) => candidate.description === CACHE_RULE_DESCRIPTION,
-  );
+  const findRule = (description) =>
+    entrypoint?.rules?.find((candidate) => candidate.description === description);
 
   if (mode === 'check') {
-    if (!existingRule) throw new Error('Managed public HTML cache rule is not installed');
-    assertCacheRuleSafety(existingRule);
-    log(`Cloudflare cache rule verified: ${existingRule.id}`);
-    return { status: 'verified', rule: existingRule };
+    const verified = [];
+    for (const { description, assert } of rules) {
+      const existing = findRule(description);
+      if (!existing) throw new Error(`Managed cache rule is not installed: ${description}`);
+      assert(existing);
+      log(`Cloudflare cache rule verified: ${existing.id} (${description})`);
+      verified.push(existing);
+    }
+    return { status: 'verified', rules: verified };
   }
 
   if (!entrypoint) {
@@ -81,30 +86,35 @@ export const configureCloudflareCache = async ({
         description: 'Project-managed Cloudflare cache rules',
         kind: 'zone',
         phase: PHASE,
-        rules: [rule],
+        rules: rules.map((r) => r.rule),
       }),
     });
     log(`Cloudflare cache ruleset created: ${created.id}`);
-    return { status: 'created', rule: created.rules?.[0] };
+    return { status: 'created', rules: created.rules ?? [] };
   }
 
-  if (existingRule) {
-    const updated = await cloudflareRequest(
-      `/zones/${zoneId}/rulesets/${entrypoint.id}/rules/${existingRule.id}`,
-      token,
-      { method: 'PATCH', body: JSON.stringify(rule) },
-    );
-    log(`Cloudflare cache rule updated: ${updated.id}`);
-    return { status: 'updated', rule: updated };
+  const results = [];
+  for (const { description, rule } of rules) {
+    const existing = findRule(description);
+    if (existing) {
+      const updated = await cloudflareRequest(
+        `/zones/${zoneId}/rulesets/${entrypoint.id}/rules/${existing.id}`,
+        token,
+        { method: 'PATCH', body: JSON.stringify(rule) },
+      );
+      log(`Cloudflare cache rule updated: ${updated.id} (${description})`);
+      results.push(updated);
+    } else {
+      const created = await cloudflareRequest(
+        `/zones/${zoneId}/rulesets/${entrypoint.id}/rules`,
+        token,
+        { method: 'POST', body: JSON.stringify(rule) },
+      );
+      log(`Cloudflare cache rule created: ${created.id} (${description})`);
+      results.push(created);
+    }
   }
-
-  const created = await cloudflareRequest(
-    `/zones/${zoneId}/rulesets/${entrypoint.id}/rules`,
-    token,
-    { method: 'POST', body: JSON.stringify(rule) },
-  );
-  log(`Cloudflare cache rule created: ${created.id}`);
-  return { status: 'created', rule: created };
+  return { status: 'applied', rules: results };
 };
 
 const isMain = process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;
