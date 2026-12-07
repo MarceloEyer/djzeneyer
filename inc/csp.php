@@ -71,6 +71,12 @@ add_action('send_headers', function() {
 
     header('Content-Security-Policy: ' . $policy);
 
+    // Trusted Types em modo somente-relatório: não bloqueia nada, apenas registra
+    // violações no console do navegador. Serve para medir o trabalho antes de
+    // ativar a versão que bloqueia. Remover este header quando a versão de bloqueio
+    // estiver pronta e validada.
+    header("Content-Security-Policy-Report-Only: require-trusted-types-for 'script'; trusted-types default");
+
 
     // Cross-Origin-Opener-Policy é definido em public/.htaccess (unsafe-none, exigido pelo
     // login Google via popup). Não enviar outro valor aqui para evitar cabeçalhos conflitantes.
