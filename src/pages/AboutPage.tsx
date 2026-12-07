@@ -20,7 +20,7 @@ import { useTranslation, Trans } from 'react-i18next';
 import { ARTIST } from '../data/artistData';
 import { ARTIST_SCHEMA_BASE, MUSICGROUP_SCHEMA } from '../data/artist.schema';
 import { useBranding } from '../contexts/BrandingContext';
-import { getLocalizedRoute, normalizeLanguage } from '../config/routes';
+import { getCanonicalLocalizedRoute, normalizeLanguage } from '../config/routes';
 import { safeUrl, sanitizeHtml } from '../utils/sanitize';
 import { getDateTimeFormatter } from '../utils/date';
 
@@ -91,7 +91,7 @@ const AboutPage: React.FC = () => {
   const prefersReducedMotion = useReducedMotion();
   const currentLang = useMemo(() => normalizeLanguage(i18n.language), [i18n.language]);
   const currentLocale = currentLang === 'pt' ? 'pt-BR' : 'en-US';
-  const currentPath = `/${getLocalizedRoute('about', currentLang).replace(/^\//, '')}`;
+  const currentPath = `/${getCanonicalLocalizedRoute('about', currentLang).replace(/^\//, '')}`;
   const currentUrl = `${artist.site.baseUrl}${currentPath}`;
   const birthDate = useMemo(() => new Date(`${ARTIST.identity.birthDate}T00:00:00`), []);
   const birthDateFormatter = useMemo(
@@ -121,7 +121,7 @@ const AboutPage: React.FC = () => {
         breadcrumb: {
           '@type': 'BreadcrumbList',
           itemListElement: [
-            { '@type': 'ListItem', position: 1, name: 'Home', item: `${artist.site.baseUrl}${getLocalizedRoute('home', currentLang)}` },
+            { '@type': 'ListItem', position: 1, name: 'Home', item: `${artist.site.baseUrl}${getCanonicalLocalizedRoute('home', currentLang)}` },
             { '@type': 'ListItem', position: 2, name: t('about.seo.name'), item: currentUrl },
           ],
         },

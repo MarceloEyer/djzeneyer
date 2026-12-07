@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { Music2, MessageCircle, SendHorizontal, Heart } from 'lucide-react';
 import { FacebookIcon, InstagramIcon, YouTubeIcon } from '../icons/BrandIcons';
 import { ARTIST, CURRENT_YEAR } from '../../data/artistData';
-import { getCanonicalLocalizedRoute, getLocalizedRoute, normalizeLanguage } from '../../config/routes';
+import { getCanonicalLocalizedRoute, normalizeLanguage } from '../../config/routes';
 import { subscribeToNewsletter } from '../../services/newsletterService';
 import { safeUrl } from '../../utils/sanitize';
 
@@ -23,7 +23,7 @@ const Footer: React.FC = () => {
 
   // This avoids recalculating static footer hrefs on every render cycle.
   const routes = useMemo(() => ({
-    home: getLocalizedRoute('', currentLang),
+    home: getCanonicalLocalizedRoute('', currentLang),
     support: getCanonicalLocalizedRoute('support', currentLang),
     events: getCanonicalLocalizedRoute('events', currentLang),
     music: getCanonicalLocalizedRoute('music', currentLang),
