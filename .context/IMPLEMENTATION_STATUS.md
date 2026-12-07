@@ -1,7 +1,7 @@
 # Implementation Status & TODO Map
 
-Version: 1.1.0
-Last reviewed: 2026-06-02
+Version: 1.2.0
+Last reviewed: 2026-12-07
 
 > ⚠️ **Arquivo operacional e temporário.** Resume implementações recentes e TODOs derivados de PRs. Não é SSOT permanente — sempre validar contra o código real. Itens resolvidos devem ser removidos; regras permanentes devem ser promovidas para `.context/OPERATIONS.md`, `.agents/GUIDELINES.md` ou `LEARNINGS.md`.
 
@@ -21,6 +21,14 @@ Ele nao substitui:
 Quando uma pendencia virar regra permanente, promover para o arquivo owner correto. Quando um item for resolvido, marcar como done ou remover em uma revisao posterior.
 
 ## Recursos implementados recentemente
+
+### Mudanças operacionais recentes — 2026-12-07
+
+- PR #1004 canonicalizou links dinâmicos de eventos para trailing slash, completando a correção de navegação pública iniciada nos helpers de rotas.
+- PR #1006 removeu o `public/.htaccess` raiz do repositório. O arquivo é gerenciado pelo Hostinger/LiteSpeed e não deve ser sobrescrito pelo deploy do frontend; `public/.well-known/.htaccess` continua versionado por ser um recurso específico do diretório público.
+- PR #1007 adicionou Trusted Types em modo `Content-Security-Policy-Report-Only`. A configuração coleta violações no console sem bloquear o funcionamento do site.
+- PR #1005 passou a gerenciar no repositório a regra Cloudflare `AI-Crawl: cache public HTML ignoring query strings`. A regra exclui cookies privados, caminhos administrativos/privados, `/wp-json` e a variante REST `?rest_route=` antes de ignorar parâmetros de rastreamento.
+- Os PRs acima foram revisados e mesclados na `main`. O estado atual deve ser confirmado no código e nos workflows, não por este resumo.
 
 ### Performance e cache
 
@@ -116,6 +124,15 @@ Quando uma pendencia virar regra permanente, promover para o arquivo owner corre
 - `.human/SESSION_HANDOFF_2026-05-30.md` criado com documentacao completa de cada mudanca e seu racionocinio.
 
 ## Pendencias / TODOs recomendados
+
+### Concluído nesta rodada
+
+- [x] Remover o `.htaccess` raiz do frontend versionado para que o LiteSpeed/Hostinger permaneça como proprietário da configuração.
+- [x] Canonicalizar links públicos dinâmicos e de navegação com trailing slash.
+- [x] Versionar a regra AI-Crawl sem abrir cache para sessões, senhas ou `rest_route=`.
+- [x] Adicionar Trusted Types em modo somente-relatório.
+
+WebP e teste visual de blur permanecem fora desta rodada por decisão do mantenedor e não devem ser tratados como pendências nesta conversa.
 
 ### P1 — saneamento documental e contexto
 
