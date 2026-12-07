@@ -390,7 +390,7 @@ export const getLanguagePrefix = (lang: Language): string => {
  */
 export const buildFullPath = (path: string, lang: Language): string => {
   const prefix = getLanguagePrefix(lang);
-  if (!path) return prefix; // Index route
+  if (!path) return prefix === '/' ? '/' : `${prefix}/`; // Canonical index route
 
   // Accept already-prefixed paths as well as route slugs. This keeps helpers
   // used by prerender/canonical generation from producing /pt/pt/... URLs.
