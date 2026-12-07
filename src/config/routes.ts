@@ -530,6 +530,17 @@ export const getLocalizedRoute = (keyOrPath: string, lang: Language): string => 
 };
 
 /**
+ * Obtém a URL canônica de uma página pública.
+ * Rotas dinâmicas permanecem como templates para que generatePath possa
+ * preencher o parâmetro antes da barra final ser aplicada.
+ */
+export const getCanonicalLocalizedRoute = (keyOrPath: string, lang: Language): string => {
+  const route = getLocalizedRoute(keyOrPath, lang);
+  if (route === '/' || route.endsWith('/') || route.includes('/:')) return route;
+  return `${route}/`;
+};
+
+/**
  * Obtém todas as rotas configuradas para um idioma
  */
 export const getRoutesForLanguage = (lang: Language) => {

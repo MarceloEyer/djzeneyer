@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { Music2, MessageCircle, SendHorizontal, Heart } from 'lucide-react';
 import { FacebookIcon, InstagramIcon, YouTubeIcon } from '../icons/BrandIcons';
 import { ARTIST, CURRENT_YEAR } from '../../data/artistData';
-import { getLocalizedRoute, normalizeLanguage } from '../../config/routes';
+import { getCanonicalLocalizedRoute, getLocalizedRoute, normalizeLanguage } from '../../config/routes';
 import { subscribeToNewsletter } from '../../services/newsletterService';
 import { safeUrl } from '../../utils/sanitize';
 
@@ -24,19 +24,19 @@ const Footer: React.FC = () => {
   // This avoids recalculating static footer hrefs on every render cycle.
   const routes = useMemo(() => ({
     home: getLocalizedRoute('', currentLang),
-    support: getLocalizedRoute('support', currentLang),
-    events: getLocalizedRoute('events', currentLang),
-    music: getLocalizedRoute('music', currentLang),
-    shop: getLocalizedRoute('shop', currentLang),
-    zentribe: getLocalizedRoute('zentribe', currentLang),
-    booking: getLocalizedRoute('booking', currentLang),
-    about: getLocalizedRoute('about', currentLang),
-    news: getLocalizedRoute('news', currentLang),
-    faq: getLocalizedRoute('faq', currentLang),
-    encyclopedia: getLocalizedRoute('encyclopedia', currentLang),
-    media: getLocalizedRoute('media', currentLang),
-    privacy: getLocalizedRoute('privacy', currentLang),
-    terms: getLocalizedRoute('terms', currentLang),
+    support: getCanonicalLocalizedRoute('support', currentLang),
+    events: getCanonicalLocalizedRoute('events', currentLang),
+    music: getCanonicalLocalizedRoute('music', currentLang),
+    shop: getCanonicalLocalizedRoute('shop', currentLang),
+    zentribe: getCanonicalLocalizedRoute('zentribe', currentLang),
+    booking: getCanonicalLocalizedRoute('booking', currentLang),
+    about: getCanonicalLocalizedRoute('about', currentLang),
+    news: getCanonicalLocalizedRoute('news', currentLang),
+    faq: getCanonicalLocalizedRoute('faq', currentLang),
+    encyclopedia: getCanonicalLocalizedRoute('encyclopedia', currentLang),
+    media: getCanonicalLocalizedRoute('media', currentLang),
+    privacy: getCanonicalLocalizedRoute('privacy', currentLang),
+    terms: getCanonicalLocalizedRoute('terms', currentLang),
   }), [currentLang]);
 
   const handleNewsletterSubmit = async (e: React.FormEvent) => {

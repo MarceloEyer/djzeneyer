@@ -19,7 +19,7 @@ import {
 import { useUser } from '../../contexts/UserContext';
 import UserMenu from '../common/UserMenu';
 import { usePrefetchOnHover } from '../../hooks/usePrefetchOnHover';
-import { getLocalizedRoute, normalizeLanguage } from '../../config/routes';
+import { getCanonicalLocalizedRoute, getLocalizedRoute, normalizeLanguage } from '../../config/routes';
 import { STATIC_MENU } from '../../config/menu';
 import { MenuItem, LanguageSelector } from './Navbar/NavbarComponents';
 import type { MenuItemData } from './Navbar/NavbarComponents';
@@ -105,7 +105,7 @@ const Navbar: React.FC<NavbarProps> = React.memo(({ onLoginClick }) => {
 
     const processedMenuItems = useMemo((): MenuItemData[] =>
         STATIC_MENU.map(item => {
-            const safeUrl = getLocalizedRoute(item.routeKey, currentLang);
+            const safeUrl = getCanonicalLocalizedRoute(item.routeKey, currentLang);
             return {
                 ID: item.id,
                 title: t(item.navKey),
