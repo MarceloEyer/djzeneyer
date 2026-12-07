@@ -7,7 +7,7 @@ import { generatePath } from 'react-router-dom';
 import { z } from 'zod';
 import { buildApiUrl } from '../config/api';
 import { QUERY_KEYS, STALE_TIME } from '../config/queryClient';
-import { getLocalizedRoute, type Language } from '../config/routes';
+import { ensureTrailingSlash, getLocalizedRoute, type Language } from '../config/routes';
 import type { ZenGameLeaderboard } from '../types/gamification';
 import {
   ZenGameLeaderboardSchema,
@@ -224,7 +224,7 @@ const withProcessedEvents = (events: ZenBitEventListItem[], lang?: string): ZenB
         _processed: {
           eventDate,
           day: eventDate.getDate(),
-          detailHref: generatePath(eventsDetailRoute, { id: identifier }),
+          detailHref: ensureTrailingSlash(generatePath(eventsDetailRoute, { id: identifier })),
         },
       };
     })

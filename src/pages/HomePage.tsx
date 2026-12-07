@@ -14,7 +14,7 @@ import { ARTIST } from '../data/artistData';
 import { ARTIST_SCHEMA_BASE, MUSICGROUP_SCHEMA } from '../data/artist.schema';
 import { useZenSeoSettings } from '../hooks/useQueries';
 import { useBranding } from '../contexts/BrandingContext';
-import { getLocalizedRoute, normalizeLanguage } from '../config/routes';
+import { getCanonicalLocalizedRoute, normalizeLanguage } from '../config/routes';
 import { safeUrl, sanitizeHtml } from '../utils/sanitize';
 import { useCurrentTheme } from '../hooks/useCurrentTheme';
 import type { SiteTheme } from '../utils/theme';
@@ -140,12 +140,12 @@ const HomePage: React.FC = () => {
 
   // ⚡ Bolt: Memoize localized routes to avoid O(N) recalculations on every render
   const routes = useMemo(() => ({
-    booking: getLocalizedRoute('booking', currentLang),
-    events: getLocalizedRoute('events', currentLang),
-    music: getLocalizedRoute('music', currentLang),
-    news: getLocalizedRoute('news', currentLang),
-    zentribe: getLocalizedRoute('zentribe', currentLang),
-    festivals: getLocalizedRoute('zouk-festivals', currentLang),
+    booking: getCanonicalLocalizedRoute('booking', currentLang),
+    events: getCanonicalLocalizedRoute('events', currentLang),
+    music: getCanonicalLocalizedRoute('music', currentLang),
+    news: getCanonicalLocalizedRoute('news', currentLang),
+    zentribe: getCanonicalLocalizedRoute('zentribe', currentLang),
+    festivals: getCanonicalLocalizedRoute('zouk-festivals', currentLang),
   }), [currentLang]);
 
   // --- SCHEMA STATIC DATA (Rich Snippets) ---

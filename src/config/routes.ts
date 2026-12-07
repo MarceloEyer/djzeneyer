@@ -540,6 +540,9 @@ export const getCanonicalLocalizedRoute = (keyOrPath: string, lang: Language): s
   return `${route}/`;
 };
 
+export const ensureTrailingSlash = (path: string): string =>
+  path === '/' || path.endsWith('/') ? path : `${path}/`;
+
 /**
  * Obtém todas as rotas configuradas para um idioma
  */
