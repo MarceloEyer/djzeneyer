@@ -18,6 +18,8 @@ Este arquivo consolida decisões operacionais que antes estavam apenas em memór
 - `/wp-json/`, `/feed/` e `/api/` podem e devem ser cacheados. Não adicionar regras NOCACHE para essas rotas.
 - Conteúdo público pode levar horas para propagar. Cache agressivo é uma escolha consciente para desempenho e SEO.
 - Os blocos `# BEGIN LSCACHE` / `# END LSCACHE` e `# BEGIN NON_LSCACHE` / `# END NON_LSCACHE` do `.htaccess` pertencem ao LiteSpeed WP Cache. Não editar manualmente.
+- Cache de borda: a regra `Zen Eyer public HTML edge cache` no Cloudflare é gerenciada por `scripts/cloudflare-cache-rule.mjs`. Rodar o workflow `Cloudflare Edge Cache` em modo `check` antes de qualquer `apply`, para não criar regra duplicada.
+- Secret `CLOUDFLARE_API_TOKEN` no GitHub precisa ser atualizado sempre que o token for rotacionado. Um `403` no workflow indica token revogado ou sem permissão de Cache Rules.
 - HSTS é gerenciado pelo Cloudflare. Não definir `Strict-Transport-Security` no `.htaccess`.
 - CSP é gerada por `inc/csp.php`. Nunca adicionar `Header unset Content-Security-Policy` ou `Header always unset Content-Security-Policy` no `.htaccess`.
 
