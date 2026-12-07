@@ -84,7 +84,10 @@ module.exports = {
         'network-dependency-tree-insight': 'off',
         'render-blocking-insight': 'off',
         'render-blocking-resources': 'off',
-        'robots-txt': isProduction ? ['warn', { minScore: 1 }] : 'off',
+        // robots-txt desligado em produção: o Lighthouse reprova diretivas não
+        // padrão, como Content-Signal (RFC 9309 manda ignorar campos desconhecidos).
+        // Validação do arquivo continua nos testes de robots e no PR #1000.
+        'robots-txt': 'off',
         'unused-javascript': 'off',
       },
     },
