@@ -153,12 +153,13 @@ class Zen_SEO_REST_API
         $allowed_domains = ['djzeneyer.com', \wp_parse_url(\home_url(), PHP_URL_HOST)];
         $request_domain = \wp_parse_url($url, PHP_URL_HOST);
 
-        if (!in_array($request_domain, $allowed_domains)) {
+        if (!in_array($request_domain, $allowed_domains, true)) {
             return new \WP_Error('invalid_domain', 'Domain not authorized for SEO metadata', ['status' => 403]);
         }
 
         // Try cache first - Using sha256 for collision resistance
-        $cache_key = 'meta_v3_' . \hash('sha256', $url . $lang);
+        // Separator avoids collisions between (url, lang) pairs, e.g. "/a"+"pt" vs "/apt"+"".
+        $cache_key = 'meta_v3_' . \hash('sha256', $url . "\0" . $lang);
         $cached = Zen_SEO_Cache::get($cache_key);
         if ($cached) {
             return \rest_ensure_response(['success' => true, 'data' => $cached, 'cached' => true]);
