@@ -105,11 +105,11 @@ jobs:
         env:
           NODE_ENV: production
 
-      - name: Performance budget check
-        run: npm run perf:budget
-
       - name: Generate build asset report
         run: npm run build:report-assets
+
+      - name: Performance budget check
+        run: npm run perf:budget
 
       - name: Upload build asset report
         if: always()
