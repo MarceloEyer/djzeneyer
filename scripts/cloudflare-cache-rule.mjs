@@ -122,6 +122,7 @@ const AI_CRAWL_PRIVATE_COOKIES = [
 export const AI_CRAWL_CACHE_EXPRESSION = [
   '(http.host eq "djzeneyer.com")',
   '(http.request.method in {"GET" "HEAD"})',
+  '(not http.request.uri.query contains "rest_route=")',
   ...AI_CRAWL_PRIVATE_PATHS.map((path) => `not starts_with(http.request.uri.path, "${path}")`),
   ...AI_CRAWL_PRIVATE_COOKIES.map((cookie) => `not http.cookie contains "${cookie}"`),
 ].join(' and ');
@@ -160,6 +161,9 @@ export const assertAiCrawlCacheRuleSafety = (rule) => {
   }
   if (!expression.includes('not starts_with(http.request.uri.path, "/wp-json")')) {
     throw new Error('Unsafe AI-Crawl cache rule: /wp-json must not be cached');
+  }
+  if (!expression.includes('not http.request.uri.query contains "rest_route="')) {
+    throw new Error('Unsafe AI-Crawl cache rule: rest_route requests must not be cached');
   }
   return true;
 };

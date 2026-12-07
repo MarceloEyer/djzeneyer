@@ -68,5 +68,6 @@ test('AI-Crawl cache rule keeps password and session cookies out of the cache', 
 test('AI-Crawl cache rule never caches /wp-json and ignores query strings explicitly', () => {
   const rule = buildAiCrawlCacheRule();
   assert.match(rule.expression, /wp-json/);
+  assert.match(rule.expression, /rest_route=/);
   assert.deepEqual(rule.action_parameters.cache_key.custom_key.query_string.exclude, { all: true });
 });
