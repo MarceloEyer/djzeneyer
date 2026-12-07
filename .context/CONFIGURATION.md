@@ -166,7 +166,7 @@ Additional cache behavior currently in place:
 - Object cache uses the Memcached service provided by Hostinger. Connectivity was confirmed through the LiteSpeed connection test. Re-check if the Hostinger plan or the server changes.
 - Cookie exclusions also include `wp-postpass_` (password-protected content).
 - QUIC.cloud CDN is bypassed (user bypass ON). Cloudflare is the CDN in front of the site.
-- Cloudflare edge HTML cache is managed by `scripts/cloudflare-cache-rule.mjs` as rule `Zen Eyer public HTML edge cache`. It excludes query strings and the private cookies, and uses `respect_origin` for edge and browser TTL. Verify it with the `Cloudflare Edge Cache` workflow in `check` mode before any `apply`.
+- Cloudflare edge HTML cache is managed by `scripts/cloudflare-cache-rule.mjs` as rule `Zen Eyer public HTML edge cache`. It excludes query strings and the private cookies, and uses `respect_origin` for edge and browser TTL. Verify it with the `Cloudflare Edge Cache` workflow in `check` mode before any `apply`; `check` validates the expected safety boundaries but is not a complete parity audit of every live rule field, so manually confirm the `wp-postpass_` exclusion and TTL values before applying changes.
 
 Note:
 
