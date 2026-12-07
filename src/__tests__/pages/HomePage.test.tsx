@@ -19,6 +19,7 @@ vi.mock('react-i18next', () => ({
 vi.mock('../../config/routes', () => ({
   normalizeLanguage: (lang: string) => (lang.startsWith('pt') ? 'pt' : 'en'),
   getLocalizedRoute: (key: string) => `/${key}`,
+  getCanonicalLocalizedRoute: (key: string) => `/${key}`,
 }));
 
 vi.mock('framer-motion', () => {
