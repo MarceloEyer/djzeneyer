@@ -70,6 +70,7 @@ export const assertCacheRuleSafety = (rule) => {
     'not starts_with(http.request.uri.path, "/checkout")',
     'not starts_with(http.request.uri.path, "/my-account")',
     'not http.cookie contains "wordpress_logged_in_"',
+    'not http.cookie contains "wp-postpass_"',
     'not http.cookie contains "woocommerce_"',
   ];
 
@@ -77,6 +78,14 @@ export const assertCacheRuleSafety = (rule) => {
     if (!expression.includes(fragment)) {
       throw new Error(`Unsafe Cloudflare cache rule: missing ${fragment}`);
     }
+  }
+
+  const parameters = rule?.action_parameters ?? {};
+  if (parameters.edge_ttl?.mode !== 'respect_origin') {
+    throw new Error('Unsafe Cloudflare cache rule: edge TTL must respect origin');
+  }
+  if (parameters.browser_ttl?.mode !== 'respect_origin') {
+    throw new Error('Unsafe Cloudflare cache rule: browser TTL must respect origin');
   }
 
   return true;
