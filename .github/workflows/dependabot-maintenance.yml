@@ -1,0 +1,49 @@
+name: Dependabot maintenance
+
+on:
+  push:
+    branches: [main]
+  pull_request_target:
+    types: [opened, reopened, synchronize, ready_for_review]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  refresh-dependabot-branches:
+    name: Refresh Dependabot branches
+    runs-on: ubuntu-latest
+    steps:
+      - name: Rebase open Dependabot pull requests
+        uses: actions/github-script@v8
+        with:
+          script: |
+            const pulls = await github.paginate(github.rest.pulls.list, {
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: 'open',
+              base: 'main',
+              per_page: 100,
+            });
+
+            for (const pull of pulls) {
+              if (pull.user?.login !== 'dependabot[bot]' || pull.draft) continue;
+
+              try {
+                await github.rest.pulls.updateBranch({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  pull_number: pull.number,
+                  expected_head_sha: pull.head.sha,
+                  update_method: 'rebase',
+                });
+                core.info(`Updated Dependabot PR #${pull.number}`);
+              } catch (error) {
+                if (error.status === 422) {
+                  core.info(`Skipped PR #${pull.number}: branch is already current or updating`);
+                  continue;
+                }
+                throw error;
+              }
+            }
