@@ -1,0 +1,65 @@
+name: Dependabot maintenance
+
+on:
+  push:
+    branches: [main]
+  pull_request_target:
+    types: [opened, reopened, synchronize, ready_for_review]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  refresh-dependabot-branches:
+    name: Refresh Dependabot branches
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create GitHub App token
+        id: app-token
+        uses: actions/create-github-app-token@v2
+        with:
+          app-id: ${{ vars.DEPENDABOT_AUTOMATION_APP_ID }}
+          private-key: ${{ secrets.DEPENDABOT_AUTOMATION_PRIVATE_KEY }}
+
+      - name: Rebase open Dependabot pull requests
+        uses: actions/github-script@v8
+        env:
+          GH_APP_TOKEN: ${{ steps.app-token.outputs.token }}
+        with:
+          github-token: ${{ steps.app-token.outputs.token }}
+          script: |
+            const pulls = await github.paginate(github.rest.pulls.list, {
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: 'open',
+              base: 'main',
+              per_page: 100,
+            });
+
+            for (const pull of pulls) {
+              if (pull.user?.login !== 'dependabot[bot]' || pull.draft) continue;
+
+              try {
+                await github.graphql(`
+                  mutation UpdateDependabotBranch($input: UpdatePullRequestBranchInput!) {
+                    updatePullRequestBranch(input: $input) {
+                      pullRequest { number headRefOid }
+                    }
+                  }
+                `, {
+                  input: {
+                    pullRequestId: pull.node_id,
+                    expectedHeadOid: pull.head.sha,
+                    updateMethod: 'REBASE',
+                  },
+                });
+                core.info(`Updated Dependabot PR #${pull.number}`);
+              } catch (error) {
+                if (error.status === 422) {
+                  core.info(`Skipped PR #${pull.number}: branch is already current or updating`);
+                  continue;
+                }
+                throw error;
+              }
+            }

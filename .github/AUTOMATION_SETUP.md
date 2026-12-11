@@ -15,6 +15,8 @@ This repository should prefer GitHub-hosted automation over local agent executio
 - GitHub Actions quality gate, tests, deploys, CodeQL, Snyk, Dependabot, Lighthouse Audit, and Maintenance Audit.
 - CodeRabbit status checks are present on PRs.
 - Dependabot groups npm patch/minor updates and checks Composer/GitHub Actions weekly.
+- `dependabot-maintenance.yml` automatically refreshes open Dependabot branches after `main` changes, so required checks are recalculated against the current base.
+- The workflow requires repository variable `DEPENDABOT_AUTOMATION_APP_ID` and secret `DEPENDABOT_AUTOMATION_PRIVATE_KEY` for a GitHub App with `Contents: read/write` and `Pull requests: read/write`. A GitHub App token is required so the branch update emits the normal `synchronize` event and starts fresh checks.
 
 ## Recommended third-party services
 
