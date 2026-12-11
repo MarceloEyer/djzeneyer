@@ -879,9 +879,9 @@
   },
   "not_found": {
       "kicker": "Perdido na pista",
-      "title": "Esse link saiu do ritmo",
+      "title": "O beat caiu — esta página também",
       "description": "A página que você está procurando não existe.",
-      "text": "A página que você procurava pode ter sido remixada, renomeada ou movida para outra frequência. Escolha um novo caminho e a música continua.",
+      "text": "Esta página pode ter sido remixada, renomeada ou movida para outra frequência. Escolha uma nova faixa e continue a música.",
       "home": "Início",
       "music": "Música",
       "events": "Eventos",

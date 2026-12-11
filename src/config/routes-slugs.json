@@ -60,8 +60,16 @@
         },
         {
             "key": "zenlink",
-            "en": "zenlink",
-            "pt": "links-zen",
+            "en": "links",
+            "pt": "links",
+            "aliases": {
+                "en": [
+                    "zenlink"
+                ],
+                "pt": [
+                    "links-zen"
+                ]
+            },
             "noindex": true,
             "excludeFromSitemap": true
         },

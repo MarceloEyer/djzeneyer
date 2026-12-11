@@ -52,8 +52,12 @@
     "pt": "/pt/apoie-dj-zen-eyer"
   },
   "zenlink": {
-    "en": "/zenlink",
-    "pt": "/pt/links-zen"
+    "en": "/links",
+    "pt": "/pt/links",
+    "aliases": {
+      "en": ["/zenlink"],
+      "pt": ["/pt/links-zen"]
+    }
   },
   "tickets": {
     "en": "/tickets",

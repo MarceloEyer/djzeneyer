@@ -882,9 +882,9 @@
   },
   "not_found": {
       "kicker": "Lost on the dance floor",
-      "title": "This link slipped off the beat",
+      "title": "The beat dropped — this page did too",
       "description": "The page you are looking for does not exist.",
-      "text": "The page you were looking for may have been remixed, renamed, or moved to another frequency. Choose a fresh path and the music keeps going.",
+      "text": "This page may have been remixed, renamed, or moved to another frequency. Pick a new track and keep the music going.",
       "home": "Home",
       "music": "Music",
       "events": "Events",
