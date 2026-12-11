@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Calendar, Home, Link as LinkIcon, Music } from 'lucide-react';
+import { ArrowRight, Calendar, Disc3, Home, Link as LinkIcon, Music } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { getLocalizedRoute, normalizeLanguage } from '../config/routes';
 import { HeadlessSEO } from '../components/HeadlessSEO';
@@ -41,10 +41,15 @@ const NotFoundPage: React.FC = () => {
           <div className="container relative z-10 mx-auto">
             <div className="mx-auto grid max-w-5xl items-center gap-10 lg:grid-cols-[0.9fr_1.1fr]">
               <div className="mx-auto flex aspect-square w-full max-w-[280px] items-center justify-center rounded-[2rem] border border-primary/25 bg-surface/35 p-6 shadow-2xl shadow-primary/10 backdrop-blur-sm sm:max-w-[340px]">
-                <div className="relative flex h-full w-full items-center justify-center rounded-[1.5rem] bg-text/[0.03]">
+                <div className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-[1.5rem] bg-text/[0.03]">
                   <div className="absolute inset-6 rounded-full border border-dashed border-primary/40" aria-hidden="true" />
-                  <div className="absolute h-24 w-24 rounded-full border-8 border-primary/30 sm:h-32 sm:w-32" aria-hidden="true" />
-                  <Music className="h-20 w-20 text-primary sm:h-24 sm:w-24" aria-hidden="true" />
+                  <div className="absolute h-24 w-24 animate-[spin_14s_linear_infinite] rounded-full border-8 border-primary/30 sm:h-32 sm:w-32" aria-hidden="true" />
+                  <Disc3 className="relative z-10 h-20 w-20 text-primary sm:h-24 sm:w-24" aria-hidden="true" />
+                  <div className="absolute bottom-7 left-1/2 flex h-8 -translate-x-1/2 items-end gap-1" aria-hidden="true">
+                    {[3, 6, 10, 5, 8, 4, 7].map((height, index) => (
+                      <span key={index} className="w-1.5 rounded-full bg-secondary/80" style={{ height: `${height * 4}px` }} />
+                    ))}
+                  </div>
                   <span className="absolute bottom-7 right-7 rounded-full border border-border/20 bg-background/90 px-3 py-1 font-mono text-sm font-bold text-text/70">
                     404
                   </span>
