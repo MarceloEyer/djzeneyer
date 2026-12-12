@@ -4,6 +4,7 @@
  * Plugin URI:  https://djzeneyer.com
  * Description: Proxy Bandsintown com cache SWR, canonical paths, JSON-LD MusicEvent e admin health para arquitetura headless.
  * Version:     3.1.0
+ * Tested up to: 7.2
  * Author:      Zen Eyer
  * Author URI:  https://djzeneyer.com
  * License:     GPL v2 or later

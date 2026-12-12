@@ -2,7 +2,7 @@
 Contributors: eyerm, djzeneyer
 Tags: gamipress, gamification, woocommerce, headless, react, api
 Requires at least: 7.1.1
-Tested up to: 6.4
+Tested up to: 7.2
 Requires PHP: 8.5
 Stable tag: 1.4.0
 License: GPLv2 or later
