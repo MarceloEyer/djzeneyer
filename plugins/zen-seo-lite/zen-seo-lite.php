@@ -9,6 +9,7 @@
  * Text Domain: zen-seo
  * Domain Path: /languages
  * Requires at least: 7.1.1
+ * Tested up to: 7.2
  * Requires PHP: 8.5
  * License: GPL v2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html

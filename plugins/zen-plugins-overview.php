@@ -4,6 +4,7 @@
  * Plugin URI:  https://djzeneyer.com
  * Description: Mission Control for DJ Zen Eyer's Headless Architecture. Unified dashboard with status, endpoints and quick links for all Zen plugins.
  * Version: 3.0.0
+ * Tested up to: 7.2
  * Author: DJ Zen Eyer
  * Author URI: https://djzeneyer.com
  */

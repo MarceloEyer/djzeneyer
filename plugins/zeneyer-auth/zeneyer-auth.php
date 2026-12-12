@@ -5,6 +5,7 @@
  * Description:       Enterprise-grade JWT Authentication for Headless WordPress + React. Secure, fast, and production-ready. Includes Anti-Bot Security Shield.
  * Version:           2.4.2
  * Requires at least: 7.1.1
+ * Tested up to:     7.2
  * Requires PHP:      8.5
  * Author:            DJ Zen Eyer
  * Author URI:        https://djzeneyer.com

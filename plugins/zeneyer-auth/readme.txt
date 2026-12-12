@@ -2,7 +2,7 @@
 Contributors: eyerm, djzeneyer
 Tags: authentication, jwt, headless, react, security, oauth, google
 Requires at least: 7.1.1
-Tested up to: 6.4
+Tested up to: 7.2
 Requires PHP: 8.5
 Stable tag: 2.4.2
 License: GPLv2 or later
