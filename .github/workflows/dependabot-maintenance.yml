@@ -13,6 +13,9 @@ permissions:
 jobs:
   refresh-dependabot-branches:
     name: Refresh Dependabot branches
+    # This workflow uses a GitHub App token and is only meaningful for
+    # Dependabot pull requests. Do not start it for ordinary pushes or PRs.
+    if: ${{ github.actor == 'dependabot[bot]' }}
     runs-on: ubuntu-latest
     steps:
       - name: Create GitHub App token

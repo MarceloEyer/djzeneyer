@@ -71,6 +71,12 @@ Valem para código, documentação e arquitetura de agentes. Nenhuma exceção s
 
 ## 🐘 PHP & WordPress
 
+### Requisitos mínimos versus versão testada
+
+- `Requires at least` é a menor versão do WordPress que o plugin afirma suportar. Só deve ser aumentado quando houver incompatibilidade real e comprovada com a versão anterior.
+- `Tested up to` é a maior versão contra a qual o plugin foi testado. Pode ser atualizado quando a compatibilidade for validada, sem elevar artificialmente o requisito mínimo.
+- A versão atualmente instalada no servidor não determina, por si só, o requisito mínimo do plugin.
+
 1. **GamiPress SSOT:**
    - `gamipress_get_rank_types()` retorna um array associativo onde a chave é o slug.
    - **LEI:** Sempre use `array_values()` antes de acessar o índice `[0]` ou use `reset()`. Acesso direto por `[0]` causará erro fatal se a chave não for numérica.

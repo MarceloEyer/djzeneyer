@@ -30,6 +30,12 @@ A função `safeUrl(url)` retorna `'#'` (que é truthy).
 - **ERRADO:** `safeUrl(url) || '/fallback.svg'`
 - **CORRETO:** `safeUrl(url, '/fallback.svg')` para imagens; `safeUrl(url, '/')` para links.
 
+### 1.1 Requisitos e testes de compatibilidade
+
+- `Requires at least` é a menor versão do WordPress que o plugin afirma suportar. Só deve ser aumentado quando houver incompatibilidade real e comprovada com a versão anterior.
+- `Tested up to` é a maior versão contra a qual o plugin foi testado. Pode ser atualizado quando a compatibilidade for validada, sem elevar artificialmente o requisito mínimo.
+- A versão atualmente instalada no servidor não determina, por si só, o requisito mínimo do plugin.
+
 ### 2. Guards de Rota & Autenticação
 
 - Use sempre `loadingInitial` (não `loading`) do `UserContext` para proteger rotas privadas.
