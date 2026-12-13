@@ -16,9 +16,9 @@ Nenhum problema bloqueante de compatibilidade foi encontrado. O código não usa
 | C2 | Pedidos usam `wc_get_orders()` (compatível com HPOS). | `zengame/includes/Core/class-zengame-engine.php`, `zeneyer-auth/includes/API/class-rest-routes.php` | Nenhuma. |
 | C3 | Não há criação de reembolso via REST nem uso de `woocommerce/mcp`. | — | Nenhuma. |
 | C4 | Cabeçalho `Requires at least: 7.1.1` em 6 plugins. Não há código que exija 7.2, então por regra do projeto o valor fica como está. | 6 plugins | Nenhuma. |
-| C5 | Cabeçalho `Requires PHP` diverge: plugins declaram **8.5**; `composer.json` exige **>=8.3** (`platform: 8.3.0`). O job de testes PHP do CI usa PHP 8.3 (`.github/workflows/quality-gate.yml:81`). | plugins vs `composer.json` vs CI | Não alterar `composer.json` isoladamente: a mudança quebra o job do CI (`composer install` na linha 96). Primeiro atualizar o CI para 8.5, depois o `composer.json`. |
+| C5 | O código PHP, o `composer.json`, o `composer.lock` e o job de qualidade estão alinhados com PHP 8.5: `composer.json` exige **>=8.5**, `platform: 8.5.0` e `.github/workflows/quality-gate.yml` usa PHP 8.5. | plugins, Composer e CI | Manter alinhados em futuras atualizações; não elevar o requisito sem validação correspondente no CI. |
 | C6 | `zen-bit` e `zen-plugins-overview` não têm `Requires at least` nem `Requires PHP`. | `zen-bit.php`, `zen-plugins-overview.php` | Adicionar cabeçalhos. |
-| C7 | Nenhum plugin tem `Tested up to`. | todos | Adicionar `Tested up to: 7.2`. |
+| C7 | No snapshot original da auditoria, os cabeçalhos não declaravam `Tested up to`. A atualização correspondente está sendo tratada separadamente no PR #1019. | plugins | Manter `Tested up to: 7.2` somente onde a versão foi realmente testada; não alterar `Requires at least` sem incompatibilidade comprovada. |
 | C8 | Versão do tema inconsistente: `functions.php` diz `15.0.3`, `header.php` diz `3.1.0`. | `functions.php`, `header.php` | Unificar em uma versão. |
 
 ## 3. Revisão de segurança (prioridade média)
@@ -31,7 +31,7 @@ Rotas que merecem revisão primeiro:
 - `plugins/zen-bit/zen-bit.php` (linhas 102 a 139): 4 rotas públicas.
 - `plugins/zen-seo-lite/includes/class-zen-seo-rest-api.php` (linhas 107 a 128): 4 rotas públicas de SEO. Provavelmente legítimas, confirmar que não expõem dados internos.
 
-Para cada rota: decidir se é leitura pública intencional. Se não for, exigir verificação de identidade e de permissão adequada (capability ou usuário autenticado). Nonce sozinho não serve para controle de acesso; use-o só como proteção adicional, quando aplicável.
+Para cada rota: decidir se é leitura pública intencional. Toda rota não pública precisa exigir identidade e autorização adequada (capability ou usuário autenticado). Nonce sozinho não serve para controle de acesso; use-o só como proteção adicional contra CSRF, quando aplicável.
 
 **S2. Não rodei análise estática completa.** Os números acima vêm de contagem por texto, não de um scanner. Antes de mudar, a linha de base deve sair do CI ou do workflow de auditoria de manutenção do GitHub, não de execução local.
 
