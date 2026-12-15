@@ -25,6 +25,10 @@ console.log(`📡 Internal API Endpoint: ${INTERNAL_API_EVENTS}`);
 
 // 1. Carregar Rotas (SSOT — src/config/routes-slugs.json)
 let routesList = [];
+// Rotas reconhecidas pelo shell SPA no servidor. Isso inclui rotas privadas:
+// elas não devem ser prerenderizadas nem entrar no sitemap, mas precisam chegar
+// ao React com HTTP 200 depois do login.
+let spaRoutesList = [];
 // Rota → path que o canonical da página deve apontar, quando diferente da própria rota.
 const EXPECTED_CANONICAL_OVERRIDES = new Map();
 const ROUTES_DATA_PATH = join(__dirname, '..', 'src', 'config', 'routes-slugs.json');
@@ -34,10 +38,17 @@ try {
   if (existsSync(ROUTES_DATA_PATH)) {
     const data = JSON.parse(readFileSync(ROUTES_DATA_PATH, 'utf8'));
     data.routes.forEach(r => {
-      // Ignora rotas privadas e dinâmicas; o prerender só cobre páginas públicas estáticas
-      if (!r.excludeFromPrerender && !r.en.includes(':') && !r.pt.includes(':')) {
-        routesList.push(r.en === '' ? '/' : `/${r.en}`);
-        routesList.push(r.pt === '' ? '/pt' : `/pt/${r.pt}`);
+      // Rotas dinâmicas não podem ser reconhecidas sem um slug concreto.
+      if (r.en.includes(':') || r.pt.includes(':')) return;
+
+      const enPath = r.en === '' ? '/' : `/${r.en}`;
+      const ptPath = r.pt === '' ? '/pt' : `/pt/${r.pt}`;
+      spaRoutesList.push(enPath, ptPath);
+
+      // O prerender continua limitado às rotas públicas estáticas. Rotas
+      // privadas (dashboard, conta, checkout etc.) usam apenas o shell SPA.
+      if (!r.excludeFromPrerender) {
+        routesList.push(enPath, ptPath);
       }
     });
     const encyclopediaRoute = data.routes.find(r => r.key === 'encyclopedia');
@@ -674,7 +685,7 @@ async function prerender() {
 
     writeFileSync(
       join(CONFIG.distDir, 'spa-routes.json'),
-      JSON.stringify({ routes: CONFIG.routes }, null, 2),
+      JSON.stringify({ routes: Array.from(new Set([...spaRoutesList, ...CONFIG.routes])) }, null, 2),
       'utf8'
     );
 
