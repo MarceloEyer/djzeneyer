@@ -87,23 +87,34 @@ class Google_Provider {
      * @return array|WP_Error
      */
     private static function validate_google_token($id_token, $client_id) {
-        $response = wp_remote_get(
-            'https://oauth2.googleapis.com/tokeninfo?id_token=' . urlencode($id_token),
-            [
-                'timeout' => 10,
-                'sslverify' => true,
-            ]
-        );
-        
-        if (is_wp_error($response)) {
-            return new WP_Error(
-                'google_connection_error',
-                __('Failed to connect to Google', 'zeneyer-auth'),
-                ['status' => 502]
-            );
+        // Verify the signature locally against Google's public keys (no per-login HTTP call,
+        // and the token never travels in a URL).
+        $keys = self::get_google_jwks();
+        if (is_wp_error($keys)) {
+            return $keys;
+        }
+
+        try {
+            $payload = \Firebase\JWT\JWT::decode($id_token, $keys);
+        } catch (\Throwable $e) {
+            // Google rotates its signing keys: refresh the cached set once and retry.
+            $keys = self::get_google_jwks(true);
+            if (is_wp_error($keys)) {
+                return $keys;
+            }
+
+            try {
+                $payload = \Firebase\JWT\JWT::decode($id_token, $keys);
+            } catch (\Throwable $retry_error) {
+                return new WP_Error(
+                    'google_invalid_token',
+                    __('Invalid or expired Google token', 'zeneyer-auth'),
+                    ['status' => 401]
+                );
+            }
         }
         
-        $body = json_decode(wp_remote_retrieve_body($response), true);
+        $body = (array) $payload;
         
         if (isset($body['error']) || empty($body['email'])) {
             return new WP_Error(
@@ -145,6 +156,55 @@ class Google_Provider {
         return $body;
     }
     
+    /**
+     * Fetch Google's public signing keys (JWKS), cached for 6 hours.
+     *
+     * @param bool $force Ignore the cache and fetch again (used after a key rotation).
+     * @return array<string, \Firebase\JWT\Key>|WP_Error
+     */
+    private static function get_google_jwks($force = false) {
+        $jwks = $force ? false : get_transient('zeneyer_google_jwks');
+
+        if (!is_array($jwks) || empty($jwks['keys'])) {
+            $response = wp_remote_get(
+                'https://www.googleapis.com/oauth2/v3/certs',
+                [
+                    'timeout' => 10,
+                    'sslverify' => true,
+                ]
+            );
+
+            if (is_wp_error($response) || 200 !== (int) wp_remote_retrieve_response_code($response)) {
+                return new WP_Error(
+                    'google_connection_error',
+                    __('Failed to connect to Google', 'zeneyer-auth'),
+                    ['status' => 502]
+                );
+            }
+
+            $jwks = json_decode(wp_remote_retrieve_body($response), true);
+            if (!is_array($jwks) || empty($jwks['keys'])) {
+                return new WP_Error(
+                    'google_connection_error',
+                    __('Failed to connect to Google', 'zeneyer-auth'),
+                    ['status' => 502]
+                );
+            }
+
+            set_transient('zeneyer_google_jwks', $jwks, 6 * HOUR_IN_SECONDS);
+        }
+
+        try {
+            return \Firebase\JWT\JWK::parseKeySet($jwks);
+        } catch (\Throwable $e) {
+            return new WP_Error(
+                'google_connection_error',
+                __('Failed to connect to Google', 'zeneyer-auth'),
+                ['status' => 502]
+            );
+        }
+    }
+
     /**
      * Find or create WordPress user
      *

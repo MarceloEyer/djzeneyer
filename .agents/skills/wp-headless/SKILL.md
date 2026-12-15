@@ -26,6 +26,7 @@ For djzeneyer.com specifically:
 
 - WordPress REST API + React 19 + Vite 8 SPA.
 - Public routes are pre-rendered at build time, then hydrated by React.
+- Private routes are not prerendered or indexed, but must still be listed in `dist/spa-routes.json` so WordPress serves the React shell with HTTP 200. `excludeFromPrerender` and `excludeFromSitemap` do not mean the server should return 404; authentication and `noindex` remain frontend concerns.
 - The frontend is not Next.js, not Astro, not SSR, and not ISR.
 - REST API is the correct default. WPGraphQL adds complexity without clear benefit for current data volume.
 

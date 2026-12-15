@@ -116,6 +116,7 @@ Padronização obrigatória:
 - **`llms-full.txt`:** Arquivo deve ser UTF-8 limpo. Validar com `python3 -c "open('public/llms-full.txt').read()"` após edições.
 - **robots.txt AhrefsBot:** `Allow: /` deve vir ANTES dos `Disallow` específicos no mesmo bloco (RFC 9309).
 - **Sitemap:** Rotas privadas devem ter `excludeFromSitemap: true` em `src/config/routes-slugs.json`. Nunca editar o XML manualmente.
+- **Rotas privadas na SPA:** `excludeFromPrerender: true` não pode significar rota desconhecida pelo servidor. O `dist/spa-routes.json`, gerado por `scripts/prerender.js`, deve reconhecer rotas privadas como `/dashboard/` e `/pt/painel/` para entregar o shell React com HTTP 200; elas continuam `noindex`, fora do sitemap e sem HTML prerenderizado. Um 404 nessas rotas é bug de roteamento, não motivo para indexá-las.
 - **URL canônica em páginas:** Nunca hardcodar paths como `/about`. Usar `getLocalizedRoute('about', currentLang)`.
 - **Class components:** Não podem usar `useTranslation()` — usar `withTranslation()` HOC.
 - **Jules PRs duplicados:** Jules tende a criar PRs duplicados. Verificar antes de mergear.
