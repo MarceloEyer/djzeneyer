@@ -106,6 +106,7 @@ Essa divisao evita over-fetch, reduz HTML inutil em paginas sem eventos, preserv
 - Texto visivel usa i18n.
 - Rotas publicas usam `HeadlessSEO`.
 - Rotas privadas usam `noindex`.
+- Rotas privadas não são prerenderizadas, mas entram no manifesto de rotas do shell SPA (`dist/spa-routes.json`) para não retornarem 404 antes de o React aplicar o guard de autenticação. `excludeFromPrerender` e `excludeFromSitemap` não significam “rota desconhecida pelo servidor”.
 - HPOS implica `wc_get_orders()`, nunca SQL em `wp_posts`.
 - `Person` e `MusicGroup` coexistem no grafo como entidades distintas.
 - `q4` e `q5` em FAQ so aparecem quando a chave existe no locale.

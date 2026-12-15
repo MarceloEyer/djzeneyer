@@ -30,6 +30,12 @@ A função `safeUrl(url)` retorna `'#'` (que é truthy).
 - **ERRADO:** `safeUrl(url) || '/fallback.svg'`
 - **CORRETO:** `safeUrl(url, '/fallback.svg')` para imagens; `safeUrl(url, '/')` para links.
 
+### 1.1 Requisitos e testes de compatibilidade
+
+- `Requires at least` é a menor versão do WordPress que o plugin afirma suportar. Só deve ser aumentado quando houver incompatibilidade real e comprovada com a versão anterior.
+- `Tested up to` é a maior versão contra a qual o plugin foi testado. Pode ser atualizado quando a compatibilidade for validada, sem elevar artificialmente o requisito mínimo.
+- A versão atualmente instalada no servidor não determina, por si, o requisito mínimo do plugin.
+
 ### 2. Guards de Rota & Autenticação
 
 - Use sempre `loadingInitial` (não `loading`) do `UserContext` para proteger rotas privadas.
@@ -110,6 +116,7 @@ Padronização obrigatória:
 - **`llms-full.txt`:** Arquivo deve ser UTF-8 limpo. Validar com `python3 -c "open('public/llms-full.txt').read()"` após edições.
 - **robots.txt AhrefsBot:** `Allow: /` deve vir ANTES dos `Disallow` específicos no mesmo bloco (RFC 9309).
 - **Sitemap:** Rotas privadas devem ter `excludeFromSitemap: true` em `src/config/routes-slugs.json`. Nunca editar o XML manualmente.
+- **Rotas privadas na SPA:** `excludeFromPrerender: true` não pode significar rota desconhecida pelo servidor. O `dist/spa-routes.json`, gerado por `scripts/prerender.js`, deve reconhecer rotas privadas como `/dashboard/` e `/pt/painel/` para entregar o shell React com HTTP 200; elas continuam `noindex`, fora do sitemap e sem HTML prerenderizado. Um 404 nessas rotas é bug de roteamento, não motivo para indexá-las.
 - **URL canônica em páginas:** Nunca hardcodar paths como `/about`. Usar `getLocalizedRoute('about', currentLang)`.
 - **Class components:** Não podem usar `useTranslation()` — usar `withTranslation()` HOC.
 - **Jules PRs duplicados:** Jules tende a criar PRs duplicados. Verificar antes de mergear.
