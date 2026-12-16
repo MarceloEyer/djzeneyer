@@ -23,7 +23,7 @@ jobs:
           private-key: ${{ secrets.DEPENDABOT_AUTOMATION_PRIVATE_KEY }}
 
       - name: Rebase open Dependabot pull requests
-        uses: actions/github-script@v8
+        uses: actions/github-script@v9
         env:
           GH_APP_TOKEN: ${{ steps.app-token.outputs.token }}
         with:
