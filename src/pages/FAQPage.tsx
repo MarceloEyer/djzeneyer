@@ -96,6 +96,7 @@ const FAQPage: React.FC = () => {
         answer: t(`faq.categories.${cat}.${qKey}.a`)
       }))
   })), [t, i18n]);
+  const faqTitle = useMemo(() => t('faq.title').replace(/<\/?\d+>/g, ''), [t]);
 
   // SSR/Prerender context
   const currentUrl = useMemo(
@@ -117,7 +118,7 @@ const FAQPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-background text-text pt-24 pb-20">
       <HeadlessSEO
-        title={t('faq.title')}
+        title={faqTitle}
         description={t('faq.subtitle')}
         url={safeUrl(currentUrl, ARTIST.site.baseUrl)}
         faqs={faqList}
@@ -126,7 +127,7 @@ const FAQPage: React.FC = () => {
       />
 
       <div className="container mx-auto px-4">
-        <Breadcrumb items={[{ label: t('faq.title') }]} className="mb-8" />
+        <Breadcrumb items={[{ label: faqTitle }]} className="mb-8" />
 
         {/* Header */}
         <motion.div
