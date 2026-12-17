@@ -40,7 +40,11 @@ jobs:
             for (const pull of pulls) {
               // Keep draft and explicitly opted-out PRs under human control.
               const optedOut = pull.labels?.some(({ name }) => name === 'automation:manual');
-              if (pull.draft || optedOut) continue;
+              const sameRepository = pull.head?.repo?.full_name === `${context.repo.owner}/${context.repo.repo}`;
+              if (pull.draft || optedOut || !sameRepository) {
+                core.info(`Skipped PR #${pull.number}: draft, manual, or fork branch`);
+                continue;
+              }
 
               try {
                 await github.graphql(`
@@ -58,10 +62,10 @@ jobs:
                 });
                 core.info(`Updated PR #${pull.number}`);
               } catch (error) {
-                if (error.status === 422) {
-                  core.info(`Skipped PR #${pull.number}: branch is already current or updating`);
+                if (error.status === 422 || error.status === 403 || error.status === 404) {
+                  core.info(`Skipped PR #${pull.number}: branch cannot be updated automatically`);
                   continue;
                 }
-                throw error;
+                core.warning(`Could not update PR #${pull.number}: ${error.message}`);
               }
             }
