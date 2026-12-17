@@ -15,8 +15,8 @@ This repository should prefer GitHub-hosted automation over local agent executio
 - GitHub Actions quality gate, tests, deploys, CodeQL, Snyk, Dependabot, Lighthouse Audit, and Maintenance Audit.
 - CodeRabbit status checks are present on PRs.
 - Dependabot groups npm patch/minor updates and checks Composer/GitHub Actions weekly.
-- `dependabot-maintenance.yml` automatically refreshes open Dependabot branches after `main` changes, so required checks are recalculated against the current base.
-- The workflow requires repository variable `DEPENDABOT_AUTOMATION_APP_ID` and secret `DEPENDABOT_AUTOMATION_PRIVATE_KEY` for a GitHub App with `Contents: read/write` and `Pull requests: read/write`. A GitHub App token is required so the branch update emits the normal `synchronize` event and starts fresh checks.
+- `dependabot-maintenance.yml` automatically refreshes all non-draft open PR branches after `main` changes or a PR update, so required checks are recalculated against the current base. Add the `automation:manual` label when a PR must not be rebased automatically.
+- The workflow requires repository variable `DEPENDABOT_AUTOMATION_APP_ID` and secret `DEPENDABOT_AUTOMATION_PRIVATE_KEY` for a GitHub App with `Contents: read/write`, `Pull requests: read/write`, and `Workflows: write`. A GitHub App token is required so the branch update emits the normal `synchronize` event and starts fresh checks. If the app lacks `Workflows: write`, PRs that modify `.github/workflows/` still require a manual branch update.
 
 ## Recommended third-party services
 
@@ -49,6 +49,8 @@ This repository should prefer GitHub-hosted automation over local agent executio
    - Go to Settings > Branches > Branch protection rules.
    - Protect `main`.
    - Require status checks for the existing quality/test/security checks.
+   - Prefer non-strict required checks when automatic branch refresh is enabled; this prevents unrelated merges from invalidating every open PR.
+   - Keep CodeRabbit advisory; do not make a free-plan bot review the sole merge gate.
    - Add Lighthouse checks after they are stable.
    - Allow auto-merge.
 

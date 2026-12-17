@@ -1,4 +1,4 @@
-name: Dependabot maintenance
+name: Pull request maintenance
 
 on:
   push:
@@ -11,8 +11,8 @@ permissions:
   pull-requests: write
 
 jobs:
-  refresh-dependabot-branches:
-    name: Refresh Dependabot branches
+  refresh-pull-request-branches:
+    name: Refresh open pull request branches
     runs-on: ubuntu-latest
     steps:
       - name: Create GitHub App token
@@ -22,7 +22,7 @@ jobs:
           app-id: ${{ vars.DEPENDABOT_AUTOMATION_APP_ID }}
           private-key: ${{ secrets.DEPENDABOT_AUTOMATION_PRIVATE_KEY }}
 
-      - name: Rebase open Dependabot pull requests
+      - name: Rebase open pull requests
         uses: actions/github-script@v9
         env:
           GH_APP_TOKEN: ${{ steps.app-token.outputs.token }}
@@ -38,7 +38,9 @@ jobs:
             });
 
             for (const pull of pulls) {
-              if (pull.user?.login !== 'dependabot[bot]' || pull.draft) continue;
+              // Keep draft and explicitly opted-out PRs under human control.
+              const optedOut = pull.labels?.some(({ name }) => name === 'automation:manual');
+              if (pull.draft || optedOut) continue;
 
               try {
                 await github.graphql(`
@@ -54,7 +56,7 @@ jobs:
                     updateMethod: 'REBASE',
                   },
                 });
-                core.info(`Updated Dependabot PR #${pull.number}`);
+                core.info(`Updated PR #${pull.number}`);
               } catch (error) {
                 if (error.status === 422) {
                   core.info(`Skipped PR #${pull.number}: branch is already current or updating`);
