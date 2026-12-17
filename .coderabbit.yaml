@@ -8,7 +8,9 @@ tone_instructions: 'PT-BR. Comente só bugs, regressões, segurança, contratos 
 
 reviews:
   profile: 'chill'
-  request_changes_workflow: true
+  # CodeRabbit is an advisory reviewer. Required GitHub Actions checks remain
+  # the merge-quality gate; a free-plan bot must not block the repository.
+  request_changes_workflow: false
   auto_review:
     enabled: true
     auto_incremental_review: true
