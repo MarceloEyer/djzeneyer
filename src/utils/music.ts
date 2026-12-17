@@ -50,7 +50,9 @@ export function buildDiscographyListItems(
       url: releaseUrl,
       image: release.image,
       genre: release.genre ?? ['Brazilian Zouk', 'Zouk'],
-      byArtist: release.byArtist || { '@id': `${baseUrl}/#musicgroup` },
+      // The catalog entity is always Zen Eyer's MusicGroup. Original
+      // performers remain represented by the release metadata, not here.
+      byArtist: { '@id': `${baseUrl}/#musicgroup` },
     };
 
     if (release.contributor) releaseNode.contributor = release.contributor;
@@ -104,6 +106,10 @@ export function buildDiscographyListItems(
       const t0 = release.tracks[0];
       if (t0.duration) releaseNode.duration = t0.duration;
       if (t0.isrcCode) releaseNode.isrcCode = t0.isrcCode;
+      const trackSameAs = [t0.spotifyUrl, t0.youtubeMusicUrl, t0.youtubeUrl].filter(
+        isReleaseSpecificUrl,
+      );
+      if (trackSameAs.length > 0) releaseNode.sameAs = trackSameAs;
     }
 
     const listenUrl = release.spotifyUrl || release.appleMusicUrl || release.youtubeMusicUrl || release.youtubeUrl || release.soundcloudUrl;
