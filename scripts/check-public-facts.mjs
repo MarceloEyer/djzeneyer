@@ -64,10 +64,10 @@ assertIncludes(
   'Portuguese public copy must use the canonical country count'
 );
 for (const [file, text] of [
-  ['src/locales/en/faq.json', '65 to 82 BPM'],
-  ['src/locales/pt/faq.json', '65 e 82 BPM'],
-  ['src/locales/en/encyclopedia.json', '65 to 82 BPM'],
-  ['src/locales/pt/encyclopedia.json', '65 e 82 BPM'],
+  ['src/locales/en/faq.json', '65 to 85 BPM'],
+  ['src/locales/pt/faq.json', '65 a 85 BPM'],
+  ['src/locales/en/encyclopedia.json', '65 to 85 BPM'],
+  ['src/locales/pt/encyclopedia.json', '65 a 85 BPM'],
 ]) assertIncludes(file, text, 'BPM must match the public-facts SSOT');
 for (const file of ['public/llms.txt', 'public/llms-full.txt']) {
   const content = read(file);
