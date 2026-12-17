@@ -208,6 +208,17 @@ class Rest_Routes
 
         $user = get_userdata($decoded->data->user_id);
 
+        // The token can outlive its user (deleted account): do not read ->roles from false.
+        if (!$user) {
+            return rest_ensure_response([
+                'authenticated' => false,
+                'user' => null,
+                'roles' => [],
+                'message' => 'User not found',
+                'code' => 'user_not_found',
+            ]);
+        }
+
         return rest_ensure_response([
             'authenticated' => true,
             'user' => self::format_user($user),
@@ -354,6 +365,10 @@ class Rest_Routes
         }
 
         $user = get_userdata($decoded->data->user_id);
+
+        if (!$user) {
+            return new WP_Error('user_not_found', 'User not found', ['status' => 401]);
+        }
 
         return rest_ensure_response([
             'success' => true,
