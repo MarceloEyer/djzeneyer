@@ -157,15 +157,14 @@ const ReleaseDetailPage: React.FC = () => {
           inLanguage: releaseLanguageCode,
           byArtist: { '@id': `${ARTIST.site.baseUrl}/#musicgroup` },
           ...(release.originalSong?.artistName ? {
-            performer: {
-              '@type': 'Person',
-              name: release.originalSong.artistName,
-              ...(release.originalSong.artistSameAs?.length ? { sameAs: release.originalSong.artistSameAs } : {}),
-            },
-            composer: {
-              '@type': 'Person',
-              name: release.originalSong.artistName,
-              ...(release.originalSong.artistSameAs?.length ? { sameAs: release.originalSong.artistSameAs } : {}),
+            isBasedOn: {
+              '@type': 'MusicRecording',
+              name: release.originalSong.name,
+              byArtist: release.byArtist || {
+                '@type': 'MusicGroup',
+                name: release.originalSong.artistName,
+                ...(release.originalSong.artistSameAs?.length ? { sameAs: release.originalSong.artistSameAs } : {}),
+              },
             },
           } : {}),
           ...(release.contributor ? { contributor: release.contributor } : {}),

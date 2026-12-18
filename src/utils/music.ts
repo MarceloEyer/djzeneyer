@@ -56,13 +56,18 @@ export function buildDiscographyListItems(
     };
 
     if (release.originalSong?.artistName) {
-      const originalArtist: Record<string, unknown> = {
-        '@type': 'Person',
-        name: release.originalSong.artistName,
+      const originalWork: Record<string, unknown> = {
+        '@type': 'MusicRecording',
+        name: release.originalSong.name,
+        byArtist: release.byArtist || {
+          '@type': 'MusicGroup',
+          name: release.originalSong.artistName,
+          ...(release.originalSong.artistSameAs?.length
+            ? { sameAs: release.originalSong.artistSameAs }
+            : {}),
+        },
       };
-      if (release.originalSong.artistSameAs?.length) originalArtist.sameAs = release.originalSong.artistSameAs;
-      releaseNode.performer = originalArtist;
-      releaseNode.composer = originalArtist;
+      releaseNode.isBasedOn = originalWork;
     }
 
     if (release.contributor) releaseNode.contributor = release.contributor;
@@ -119,7 +124,9 @@ export function buildDiscographyListItems(
       const trackSameAs = [t0.spotifyUrl, t0.youtubeMusicUrl, t0.youtubeUrl].filter(
         isReleaseSpecificUrl,
       );
-      if (trackSameAs.length > 0) releaseNode.sameAs = trackSameAs;
+      if (trackSameAs.length > 0) {
+        releaseNode.sameAs = [...new Set([...(releaseNode.sameAs as string[] | undefined || []), ...trackSameAs])];
+      }
     }
 
     const listenUrl = release.spotifyUrl || release.appleMusicUrl || release.youtubeMusicUrl || release.youtubeUrl || release.soundcloudUrl;
