@@ -3,6 +3,7 @@ name: Pull request maintenance
 on:
   push:
     branches: [main]
+  workflow_dispatch:
   pull_request_target:
     types: [opened, reopened, synchronize, ready_for_review]
 
