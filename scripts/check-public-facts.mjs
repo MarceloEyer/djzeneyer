@@ -75,6 +75,7 @@ for (const [file, text] of [
   ['src/locales/en/translation.json', '54.1K streams'],
   ['src/locales/pt/translation.json', '54,1 mil streams'],
   ['public/llms.txt', '54.1K total streams'],
+  ['public/llms-full.txt', '54.1K total streams'],
   ['public/llms-full.txt', '43.5K streams in Spotify for Artists 2026 retrospective'],
 ]) assertIncludes(file, text, 'Spotify metrics must be dated 2026 public facts');
 for (const file of ['public/llms.txt', 'public/llms-full.txt']) {
