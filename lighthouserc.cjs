@@ -11,6 +11,9 @@ const runCacheKey = [process.env.GITHUB_RUN_ID, process.env.GITHUB_RUN_ATTEMPT]
 const urls = [
   '/',
   '/pt/eventos-zouk/',
+  '/faq/',
+  '/work-with-me/',
+  '/zouk-events/2026-12-18-one-zouk-brazilian-congress-2026-109206275/',
   '/releases/',
   '/zouk-music/',
   `/shop/?lhci=${runCacheKey}`,
