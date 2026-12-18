@@ -522,7 +522,7 @@ const ZoukPersonaQuizPage: React.FC = () => {
                       height="1920"
                     />
                   ) : (
-                    <div className="flex aspect-[9/16] w-full items-center justify-center rounded-[22px] bg-[#fff8ec] text-8xl" aria-hidden="true">
+                    <div className="flex aspect-[9/16] w-full items-center justify-center rounded-[22px] bg-[#fff8ec] text-8xl text-gray-800" aria-hidden="true">
                       {result.emoji}
                     </div>
                   )}
