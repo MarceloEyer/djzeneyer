@@ -69,17 +69,7 @@ for (const [file, text] of [
   ['src/locales/en/encyclopedia.json', '65 to 85 BPM'],
   ['src/locales/pt/encyclopedia.json', '65 a 85 BPM'],
 ]) assertIncludes(file, text, 'BPM must match the public-facts SSOT');
-for (const [file, text] of [
-  ['src/locales/en/faq.json', '54.1K streams'],
-  ['src/locales/pt/faq.json', '54,1 mil streams'],
-  ['src/locales/en/translation.json', '54.1K streams'],
-  ['src/locales/pt/translation.json', '54,1 mil streams'],
-  ['public/llms.txt', '54.1K streams'],
-  ['public/llms-full.txt', '54.1K streams'],
-  ['public/llms-full.txt', '43.5K streams in Spotify for Artists 2026 retrospective'],
-]) assertIncludes(file, text, 'Spotify metrics must be dated 2026 public facts');
-
-const filesToCheck = [
+const spotifyHighlightFiles = [
   'src/locales/en/faq.json',
   'src/locales/pt/faq.json',
   'src/locales/en/translation.json',
@@ -87,10 +77,9 @@ const filesToCheck = [
   'public/llms.txt',
   'public/llms-full.txt',
 ].map((file) => [file, read(file)]);
-for (const [file, content] of filesToCheck) {
-  const contexts = content.match(/.{0,180}(?:54[,.]1K|54,1 mil).{0,180}/gi) || [];
-  if (contexts.some((context) => !/2026/.test(context))) {
-    failures.push(`${file}: Spotify 54.1K metric must include 2026 in the same context`);
+for (const [file, content] of spotifyHighlightFiles) {
+  if (/54[,.]1K|54,1 mil|16[,.]5K|16,5 mil|43[,.]5K/.test(content)) {
+    failures.push(`${file}: Spotify highlight metrics must remain absent`);
   }
 }
 for (const file of ['public/llms.txt', 'public/llms-full.txt']) {
