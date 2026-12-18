@@ -69,6 +69,9 @@ jobs:
       - name: SEO invariant check
         run: npm run seo:check
 
+      - name: SEO and AI production smoke check
+        run: npm run seo:ai:check
+
       - name: Security invariant check
         run: |
           node --test scripts/cloudflare-cache-rule.node-test.mjs
