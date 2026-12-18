@@ -246,6 +246,9 @@ const generateStoryImage = async (content: StoryContent): Promise<Blob | null> =
   ctx.stroke();
   ctx.font = font(400, 225);
   ctx.textBaseline = 'middle';
+  // Dark opaque fill so monochrome glyphs stay visible on the cream disc;
+  // color emoji keep their own colors.
+  ctx.fillStyle = '#1f2937';
   ctx.fillText(content.emoji, cx, 528);
   ctx.textBaseline = 'alphabetic';
 
@@ -553,7 +556,7 @@ const ZoukPersonaQuizPage: React.FC = () => {
                 {/* Full result text below the image. */}
                 <div className={`bg-gradient-to-br ${result.color} p-1 rounded-2xl shadow-2xl`}>
                   <div className="bg-background rounded-xl p-5 sm:p-8 md:p-12 text-center h-full">
-                    <div className={`w-20 h-20 mx-auto mb-6 rounded-full bg-gradient-to-tr ${result.color} flex items-center justify-center text-white drop-shadow-[0_2px_6px_rgba(0,0,0,0.35)] ring-4 ring-white/70`}>
+                    <div className={`w-20 h-20 mx-auto mb-6 rounded-full bg-gradient-to-tr ${result.color} flex items-center justify-center ${result.id === 'lambadeiro' ? 'text-gray-900' : 'text-white'} drop-shadow-[0_2px_6px_rgba(0,0,0,0.35)] ring-4 ring-white/70`}>
                       {result.icon}
                     </div>
 
