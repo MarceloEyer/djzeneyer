@@ -201,10 +201,10 @@ wp-content/
 ```
 .github/
 └── workflows/
-    └── deploy.yml               → Production deploy pipeline
-                                   - Build React (npm run build)
-                                   - rsync para Hostinger
-                                   - Health checks pós-deploy
+    ├── deploy-frontend.yml      → Production frontend deploy pipeline
+    │                              - Build React (npm run build)
+    │                              - rsync para Hostinger
+    └── deploy-backend.yml       → Production backend deploy pipeline
 
 scripts/
 ├── prerender.js                 → SSG via Puppeteer (para SEO)
