@@ -5,6 +5,7 @@
  * Description:       The High-Performance Bridge for GamiPress + Headless React. Optimized SQL queries, advanced caching, and elite game logic.
  * Version:           1.4.0
  * Requires at least: 7.1.1
+ * Tested up to:     7.2
  * Requires PHP:      8.5
  * Author:            DJ Zen Eyer
  * Author URI:        https://djzeneyer.com
