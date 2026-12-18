@@ -55,6 +55,16 @@ export function buildDiscographyListItems(
       byArtist: { '@id': `${baseUrl}/#musicgroup` },
     };
 
+    if (release.originalSong?.artistName) {
+      const originalArtist: Record<string, unknown> = {
+        '@type': 'Person',
+        name: release.originalSong.artistName,
+      };
+      if (release.originalSong.artistSameAs?.length) originalArtist.sameAs = release.originalSong.artistSameAs;
+      releaseNode.performer = originalArtist;
+      releaseNode.composer = originalArtist;
+    }
+
     if (release.contributor) releaseNode.contributor = release.contributor;
     if (release.labelName) releaseNode.recordLabel = release.labelName;
     const identifiers = [
