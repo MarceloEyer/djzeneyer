@@ -11,7 +11,7 @@ Autoridade é por domínio:
 - **`AI_CONTEXT_INDEX.md`**: orientação de leitura e navegação, sem autoridade própria.
 - **Skills**: procedimentos especializados, subordinados aos itens acima.
 
-Leia também `.agents/GUIDELINES.md` para o manual técnico completo e
+Leia também `.context/CANONICAL_FACTS.md` antes de qualquer texto público, dado de divulgação ou fato sobre o artista, e `.agents/GUIDELINES.md` para o manual técnico completo e
 `.context/IDENTITY.md` para branding e pronúncia (`/zɛn ˈaɪər/`).
 
 ---

@@ -31,7 +31,7 @@ Leia apenas os arquivos adicionais necessarios para a tarefa. Nao carregar todos
 ## Regras de Ouro
 
 - Identidade: `Zen Eyer` e o nome principal; `DJ Zen Eyer` e alias; pronuncia canonica `/zɛn ˈaɪər/`; proibido reintroduzir `Zen Ayer` como nome oficial.
-- Codigo real vence documentacao.
+- Estado de execucao: codigo real vence documentacao. Fatos publicos e restricoes de divulgacao seguem `.context/CANONICAL_FACTS.md` (ver `AGENTS.md`).
 - Regras globais ficam em `AGENTS.md`, `.agents/GUIDELINES.md`, `.context/*` ou `LEARNINGS.md`, nao em personas isoladas.
 - Skills sao procedimentos reutilizaveis, nao fontes superiores de verdade.
 - `.human/` e backlog/historico/aceleração humana, nao verdade tecnica superior.
