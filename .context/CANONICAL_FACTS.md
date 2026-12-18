@@ -33,11 +33,10 @@ vez de copiar o fato para um terceiro lugar.
 
 ## Números públicos — decisões vigentes
 
-- **Spotify:** os números da retrospectiva 2026 (54,1K streams,
-  16,5K ouvintes, 43,5K na faixa principal) **não devem ser
-  divulgados** em superfícies públicas (decisão de 2026-12-18: fracos
-  em termos absolutos, ancoram a percepção para baixo). O
-  `check-public-facts` deve continuar barrando o retorno deles.
+- **Spotify:** as métricas do Spotify (retrospectiva 2026) **não são
+  divulgadas** em nenhuma superfície pública, nem em PR, commit ou
+  comentário (o repositório é público). O `check-public-facts` barra o
+  retorno delas.
 - **YouTube via canal Zouk Music:** auditoria interna existe, mas a
   publicação dos números aguarda confirmação do Marcelo. Não publicar
   nem citar em copy pública até ele confirmar a lista de vídeos.
