@@ -6,18 +6,19 @@ Version: 1.1.0
 
 `.agents/skills/` guarda procedimentos reutilizaveis para agentes. Skills ajudam a executar tarefas especificas, mas nao sao fontes superiores de verdade.
 
-A hierarquia continua:
+A autoridade e por dominio, nao uma fila unica:
 
-1. Codigo real.
-2. `AGENTS.md`.
-3. `AI_CONTEXT_INDEX.md`.
-4. `.context/CANONICAL_FACTS.md`.
-5. `.agents/GUIDELINES.md`.
-6. `.context/IDENTITY.md`.
-7. `.context/*.md`.
-8. `LEARNINGS.md`.
-9. `.human/*.md` e `docs/*.md`.
-10. Personas e skills especificas.
+- Comportamento e regras operacionais: `AGENTS.md`.
+- Fatos publicos e restricoes de divulgacao:
+  `.context/CANONICAL_FACTS.md`.
+- Leitura e navegacao: `AI_CONTEXT_INDEX.md`, sem autoridade propria.
+- Procedimentos especializados: estas skills, subordinadas aos itens
+  acima.
+- Estado real do sistema: codigo real em execucao.
+
+`.agents/GUIDELINES.md`, `.context/IDENTITY.md`, demais
+`.context/*.md`, `LEARNINGS.md`, `.human/*.md`, `docs/*.md` e
+personas sao referencias subordinadas ao dominio correspondente.
 
 ## Principio de design
 

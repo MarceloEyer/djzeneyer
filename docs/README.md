@@ -1,9 +1,10 @@
 # docs — índice
 
-Documentação humana do projeto. Contexto de agentes vive em
-`AI_CONTEXT_INDEX.md` + `.context/` + `.agents/`; ações humanas e
-marketing vivem em `.human/`. Fatos canônicos:
-`.context/CANONICAL_FACTS.md`.
+Documentação humana do projeto. Autoridade é por domínio:
+comportamento e operação em `AGENTS.md`; fatos públicos e restrições
+de divulgação em `.context/CANONICAL_FACTS.md`; leitura e navegação
+em `AI_CONTEXT_INDEX.md`; procedimentos especializados nas skills.
+Ações humanas e marketing vivem em `.human/`.
 
 ## Operação e arquitetura
 
