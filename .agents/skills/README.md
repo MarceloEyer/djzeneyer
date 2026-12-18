@@ -9,13 +9,15 @@ Version: 1.1.0
 A hierarquia continua:
 
 1. Codigo real.
-2. `AI_CONTEXT_INDEX.md`.
-3. `.agents/GUIDELINES.md`.
-4. `.context/IDENTITY.md`.
-5. `.context/*.md`.
-6. `LEARNINGS.md`.
-7. `.human/*.md`.
-8. Personas e skills especificas.
+2. `AGENTS.md`.
+3. `AI_CONTEXT_INDEX.md`.
+4. `.context/CANONICAL_FACTS.md`.
+5. `.agents/GUIDELINES.md`.
+6. `.context/IDENTITY.md`.
+7. `.context/*.md`.
+8. `LEARNINGS.md`.
+9. `.human/*.md` e `docs/*.md`.
+10. Personas e skills especificas.
 
 ## Principio de design
 
@@ -55,6 +57,7 @@ O objetivo e reduzir dispersao sem apagar especializacao util.
 | `react-patterns` | Conceitos gerais de composicao React | Secundaria; nao usar para SSR/Server Components |
 | `typescript-pro` | Tipagem TypeScript avancada | Manter, usar quando a tarefa for de tipos/contratos |
 | `tailwind-patterns` | Tailwind v4 e design tokens | Manter |
+| `theme-creator` | Temas sazonais/marca via CSS variables (`src/styles/themes.css`) | Manter; só sob pedido de tema novo |
 | `web-quality-skills` | Performance web do site real | Manter; adaptada para Vite/SSG |
 | `clean-code` | Refatoracao e revisao geral | Manter como checklist geral |
 

@@ -4,9 +4,10 @@ Este é o ponto de entrada principal para todos os agentes de IA. A conformidade
 
 ## 🏛️ Camadas de Contexto
 
-1. Leia `.agents/GUIDELINES.md` para o manual técnico completo.
-2. Leia `.context/IDENTITY.md` para branding e pronúncia (`/zɛn ˈaɪər/`).
-3. Leia `AI_CONTEXT_INDEX.md` para entender a hierarquia de SSOT.
+1. Leia `.context/CANONICAL_FACTS.md` para fatos públicos e guardrails (SSOT factual).
+2. Leia `.agents/GUIDELINES.md` para o manual técnico completo.
+3. Leia `.context/IDENTITY.md` para branding e pronúncia (`/zɛn ˈaɪər/`).
+4. Leia `AI_CONTEXT_INDEX.md` para entender a hierarquia de SSOT.
 
 ---
 
@@ -111,7 +112,7 @@ Padronização obrigatória:
 ## ⚠️ Armadilhas Conhecidas
 
 - **`lucide-react 1.x`:** Ícones Facebook, Instagram, YouTube foram removidos. Usar `src/components/icons/BrandIcons.tsx` (inline SVGs).
-- **Vite base path / assets públicos:** URLs absolutas `/images/...` só chegam ao webroot quando `public/images/` é copiada pelo CI. Conferir `Prepare public assets` em `.github/workflows/deploy.yml`.
+- **Vite base path / assets públicos:** URLs absolutas `/images/...` só chegam ao webroot quando `public/images/` é copiada pelo CI. Conferir o passo `Deploy public assets` em `.github/workflows/deploy-frontend.yml`.
 - **Zod v4 + PHP `false` returns:** `z.union([z.string(), z.literal(false)])` quebra em `null`/`undefined`. Padrão correto: `z.string().catch('')`.
 - **`llms-full.txt`:** Arquivo deve ser UTF-8 limpo. Validar com `python3 -c "open('public/llms-full.txt').read()"` após edições.
 - **robots.txt AhrefsBot:** `Allow: /` deve vir ANTES dos `Disallow` específicos no mesmo bloco (RFC 9309).
@@ -164,9 +165,10 @@ Para a lógica completa com exemplos e anti-padrões, consulte `.context/IDENTIT
 
 ## 📂 Organização
 
-- **`.agents/`**: Personas e Skills especializadas.
-- **`.context/`**: Conhecimento técnico de domínio.
-- **`.human/`**: Backlog para o Orquestrador Humano.
+- **`.agents/`**: Personas e Skills especializadas (índice em `.agents/skills/README.md`).
+- **`.context/`**: Conhecimento técnico de domínio; fatos em `CANONICAL_FACTS.md`.
+- **`.human/`**: Ações humanas e marketing (índice em `.human/README.md`).
+- **`docs/`**: Documentação humana (índice em `docs/README.md`).
 - **`LEARNINGS.md`**: Anti-erros e lições aprendidas.
 
 *Assinado: Zen Eyer — Orquestrador Humano*

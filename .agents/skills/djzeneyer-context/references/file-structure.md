@@ -201,7 +201,8 @@ wp-content/
 ```
 .github/
 └── workflows/
-    └── deploy.yml               → Production deploy pipeline
+    ├── deploy-frontend.yml      → Production frontend deploy pipeline
+    └── deploy-backend.yml       → Production backend deploy pipeline
                                    - Build React (npm run build)
                                    - rsync para Hostinger
                                    - Health checks pós-deploy

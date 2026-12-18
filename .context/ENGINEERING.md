@@ -61,4 +61,4 @@ Este documento define os princípios de desenvolvimento e as restrições operac
 - **Deploy SPA:** Preservar assets Vite hashados antigos em `dist/assets` durante a troca `dist-next` → `dist`; abas abertas podem pedir chunks lazy da build anterior.
 - **ESLint ignores obrigatórios:** `.claude`, `.agents`, `.bolt`, `.gemini`, `.jules`, `.devcontainer`.
 - **`fetch-depth: 2`** no CI — nunca `0`.
-- **Vite base path:** Assets de `public/` ficam em `/wp-content/themes/zentheme/dist/`. Para servir da raiz, usar `public/images/` (deployado para webroot pelo CI). Não assumir que qualquer arquivo solto em `public/` vai para a raiz; verificar `Prepare public assets` em `.github/workflows/deploy.yml`.
+- **Vite base path:** Assets de `public/` ficam em `/wp-content/themes/zentheme/dist/`. Para servir da raiz, usar `public/images/` (deployado para webroot pelo CI). Não assumir que qualquer arquivo solto em `public/` vai para a raiz; verificar o passo `Deploy public assets` em `.github/workflows/deploy-frontend.yml`.
