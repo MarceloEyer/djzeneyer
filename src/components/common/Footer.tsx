@@ -109,7 +109,7 @@ const Footer: React.FC = () => {
 
           {/* 2. Quick Links */}
           <div>
-            <h3 className="text-lg font-display font-semibold mb-4 text-text">{t('footer_quick_links')}</h3>
+            <h2 className="text-lg font-display font-semibold mb-4 text-text">{t('footer_quick_links')}</h2>
             <ul className="space-y-2.5">
               <li><Link to={routes.events} className="text-text/75 hover:text-primary transition-colors">{t('nav.events')}</Link></li>
               <li><Link to={routes.music} className="text-text/75 hover:text-primary transition-colors">{t('nav.music')}</Link></li>
@@ -121,7 +121,7 @@ const Footer: React.FC = () => {
 
           {/* 3. Discover More */}
           <div>
-            <h3 className="text-lg font-display font-semibold mb-4 text-text">{t('footer_discover_more')}</h3>
+            <h2 className="text-lg font-display font-semibold mb-4 text-text">{t('footer_discover_more')}</h2>
             <ul className="space-y-2.5">
               <li><Link to={routes.about} className="text-text/75 hover:text-primary transition-colors">{t('nav.about')}</Link></li>
               <li><Link to={routes.news} className="text-text/75 hover:text-primary transition-colors">{t('news.label')}</Link></li>
@@ -133,7 +133,7 @@ const Footer: React.FC = () => {
 
           {/* 4. Newsletter */}
           <div className="lg:col-span-1">
-            <h3 className="text-lg font-display font-semibold mb-4 text-text">{t('footer_join_newsletter')}</h3>
+            <h2 className="text-lg font-display font-semibold mb-4 text-text">{t('footer_join_newsletter')}</h2>
             <form onSubmit={handleNewsletterSubmit} className="space-y-3">
               <input
                 type="email"
