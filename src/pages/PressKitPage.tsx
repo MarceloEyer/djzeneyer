@@ -289,7 +289,7 @@ const PressKitPage: React.FC = () => {
                     <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black to-transparent" />
                     <div className="absolute bottom-6 left-6 right-6">
                       <span className="text-xs font-bold uppercase tracking-widest text-[#6F8F4E]">{t('presskit.bio.photo_label', { year: ARTIST.titles.year })}</span>
-                      <h3 className="text-2xl font-bold">{t('presskit.bio.role')}</h3>
+                      <div className="text-2xl font-bold">{t('presskit.bio.role')}</div>
                     </div>
                   </motion.div>
                 </div>
