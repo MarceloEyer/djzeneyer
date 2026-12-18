@@ -4,10 +4,15 @@ Este é o ponto de entrada principal para todos os agentes de IA. A conformidade
 
 ## 🏛️ Camadas de Contexto
 
-1. Leia `.context/CANONICAL_FACTS.md` para fatos públicos e guardrails (SSOT factual).
-2. Leia `.agents/GUIDELINES.md` para o manual técnico completo.
-3. Leia `.context/IDENTITY.md` para branding e pronúncia (`/zɛn ˈaɪər/`).
-4. Leia `AI_CONTEXT_INDEX.md` para entender a hierarquia de SSOT.
+Autoridade é por domínio:
+
+- **Este arquivo (`AGENTS.md`)**: comportamento e regras operacionais.
+- **`.context/CANONICAL_FACTS.md`**: fatos públicos e restrições de divulgação.
+- **`AI_CONTEXT_INDEX.md`**: orientação de leitura e navegação, sem autoridade própria.
+- **Skills**: procedimentos especializados, subordinados aos itens acima.
+
+Leia também `.agents/GUIDELINES.md` para o manual técnico completo e
+`.context/IDENTITY.md` para branding e pronúncia (`/zɛn ˈaɪər/`).
 
 ---
 

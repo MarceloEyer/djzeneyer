@@ -4,39 +4,35 @@ Este é o **Mapa Mestre** de contexto do repositório. Todos os agentes de IA de
 
 ## 🏛️ Arquitetura de Camadas (Hierarchy)
 
-A precedência de informação segue esta ordem (do topo para a base):
+Não há uma fila única de precedência: a autoridade é por domínio.
 
-1. **Código Real** (Verdade absoluta em tempo de execução)
-2. **`AGENTS.md`** (Regras operacionais obrigatórias de todos os agentes)
-3. **Este arquivo (`AI_CONTEXT_INDEX.md`)** (Mapa mestre)
-4. **`.context/CANONICAL_FACTS.md`** (Fatos públicos e guardrails — SSOT factual)
-5. **`.agents/GUIDELINES.md`** (Leis técnicas e de comportamento)
-6. **`.context/IDENTITY.md`** (Autoridade de marca e branding)
-7. **`.context/*.md`** (Conhecimento técnico de domínio)
-8. **`LEARNINGS.md`** (Memória operacional e anti-erros)
-9. **`.human/`** (Ações humanas e marketing — índice em `.human/README.md`)
-10. **`docs/`** (Documentação humana — índice em `docs/README.md`)
+| Domínio | Autoridade |
+|---|---|
+| Comportamento e regras operacionais | `AGENTS.md` |
+| Fatos públicos e restrições de divulgação | `.context/CANONICAL_FACTS.md` |
+| Leitura e navegação | Este arquivo (`AI_CONTEXT_INDEX.md`), sem autoridade própria |
+| Procedimentos especializados | Skills em `.agents/skills/`, subordinadas aos itens acima |
+| Estado real do sistema | Código real em execução |
+
+Demais referências, sempre subordinadas ao domínio correspondente:
+`.agents/GUIDELINES.md` (manual técnico), `.context/IDENTITY.md`
+(marca e branding), `.context/*.md` (domínio técnico),
+`LEARNINGS.md` (anti-erros), `.human/` (ações humanas e marketing) e
+`docs/` (documentação humana).
 
 ```mermaid
 graph TD
-    CODE["📦 Código Real\n(src/, plugins/, inc/)"]
-    IDX["🗺️ AI_CONTEXT_INDEX.md\n(este arquivo)"]
-    GL["⚖️ .agents/GUIDELINES.md\n(leis técnicas)"]
-    ID["🎭 .context/IDENTITY.md\n(marca e branding)"]
-    CTX["📚 .context/*.md\n(domínio técnico)"]
-    LRN["🧠 LEARNINGS.md\n(anti-erros)"]
-    HUM["🙋 .human/TASK_LIST.md\n(backlog humano)"]
-    PERSONAS["🤖 .agents/personas/\n(Claude, Gemini, Jules)"]
-    SKILLS["🔧 .agents/skills/\n(procedimentos especializados)"]
+    AGENTS["AGENTS.md\ncomportamento e operação"]
+    FACTS[".context/CANONICAL_FACTS.md\nfatos públicos e divulgação"]
+    IDX["AI_CONTEXT_INDEX.md\nleitura e navegação"]
+    SKILLS[".agents/skills/\nprocedimentos especializados"]
+    CODE["Código real\nestado do sistema"]
 
-    CODE -->|"vence tudo"| IDX
-    IDX --> GL
-    GL --> ID
-    ID --> CTX
-    CTX --> LRN
-    LRN --> HUM
-    IDX -.->|"carregadas sob demanda"| PERSONAS
+    IDX -.->|"aponta para"| AGENTS
+    IDX -.->|"aponta para"| FACTS
     IDX -.->|"carregadas sob demanda"| SKILLS
+    SKILLS -->|"subordinadas a"| AGENTS
+    SKILLS -->|"subordinadas a"| FACTS
 ```
 
 ---

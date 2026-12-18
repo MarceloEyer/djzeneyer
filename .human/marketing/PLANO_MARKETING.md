@@ -1,5 +1,6 @@
 # Plano de Marketing Internacional — DJ Zen Eyer
 > Versão 2.1 — Maio 2026
+> Vigência: referência estratégica datada, não instrução automática. Confirmar com o Marcelo antes de executar itens deste plano; fatos públicos e restrições de divulgação seguem `.context/CANONICAL_FACTS.md`.
 > Arquivo consolidado. Inclui: estratégia de fases, autoridade em IA, Knowledge Panel, GEO, SEO, AEO, VSO, serviços recomendados, e ações manuais.
 > Filosofia: amplificar o que já existe. Não inventar nova identidade.
 

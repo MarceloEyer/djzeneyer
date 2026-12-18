@@ -8,8 +8,14 @@ histórico datado. Fatos públicos canônicos vivem em
 
 - `TASK_LIST.md` — backlog principal de ações humanas.
 - `MARKETING_OVERVIEW.md` — visão de marketing/SEO/voz.
-- `marketing/PLANO_MARKETING.md` — plano de marketing internacional.
-- `marketing/ESTRATEGIA_CREMO_FAMA_2026.md` — estratégia Cremosidade.
+- `marketing/PLANO_MARKETING.md` — plano de marketing internacional
+  datado de maio/2026 (versão 2.1): referência estratégica, não
+  instrução automática; confirmar vigência com o Marcelo antes de
+  executar itens dele.
+- `marketing/ESTRATEGIA_CREMO_FAMA_2026.md` — estratégia Cremosidade
+  datada de maio/2026 (versão 1.0): referência estratégica, não
+  instrução automática; confirmar vigência com o Marcelo antes de
+  executar itens dela.
 - `ZEN_EYER_ZOUK_AUTHORITY_ACTION_PLAN.md` — plano de autoridade zouk.
 - `ZOUK_AUTHORITY_HUMAN_ACTIONS.md` — ações humanas de autoridade
   (revisar data; última atualização registrada: 2026-05-17).

@@ -1,10 +1,20 @@
 # Fatos canônicos — Zen Eyer (SSOT factual)
 
-Última revisão: 2026-12-18. Fonte única dos fatos públicos e guardrails
-que todos os agentes, skills, documentos de marketing e ações humanas
-devem respeitar. Em conflito com qualquer outro arquivo de instrução,
-este arquivo e o código real vencem; corrija o arquivo divergente em
-vez de copiar o fato para um terceiro lugar.
+Última revisão: 2026-12-18. Fonte única dos fatos públicos e das
+restrições de divulgação que todos os agentes, skills, documentos de
+marketing e ações humanas devem respeitar.
+
+Autoridade é por domínio, não uma fila única:
+
+- `AGENTS.md` manda em comportamento e regras operacionais.
+- Este arquivo manda em fatos públicos e restrições de divulgação.
+- `AI_CONTEXT_INDEX.md` só orienta leitura e navegação.
+- Skills descrevem procedimentos especializados e não redefinem
+  comportamento global nem fatos.
+
+Em conflito dentro do seu domínio, este arquivo vence; corrija o
+arquivo divergente em vez de copiar o fato para um terceiro lugar.
+Para comportamento operacional, siga `AGENTS.md`.
 
 ## Identidade
 

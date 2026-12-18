@@ -1,6 +1,7 @@
 # 🚀 Estratégia Cremosidade Global — O plano para tornar Zen Eyer inevitável
 
 > **Versão:** 1.0 — Maio de 2026
+> **Vigência:** referência estratégica datada, não instrução automática. Confirmar com o Marcelo antes de executar itens deste plano; fatos públicos e restrições de divulgação seguem `.context/CANONICAL_FACTS.md`.
 > **Objetivo:** transformar Zen Eyer em uma entidade artística inevitável no Brazilian Zouk internacional, combinando música, narrativa, comunidade, imprensa, IA, festivais e monetização.
 > **Princípio:** fama sustentável não nasce de um viral isolado. Nasce quando cada pessoa que encontra Zen Eyer entende, em menos de 10 segundos, por que ele é diferente — e tem um motivo emocional para compartilhar.
 
