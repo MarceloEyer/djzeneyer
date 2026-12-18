@@ -145,7 +145,8 @@ const EventDetailContent = ({ id, lang }: { id: string; lang: string }) => {
               src={event.image || '/images/default-event-poster.png'} 
               alt={event.title} 
               className="w-full h-full object-cover" 
-              loading="lazy" 
+              loading="eager" 
+              fetchPriority="high"
               width="600" 
               height="800" 
             />

@@ -281,7 +281,8 @@ const PressKitPage: React.FC = () => {
                       src="/images/artist/dj-zen-eyer-smiling-at-deck.jpg"
                       alt="Zen Eyer"
                       className="h-full w-full object-cover grayscale transition-all duration-700 group-hover:grayscale-0"
-                      loading="lazy"
+                      loading="eager"
+                      fetchPriority="high"
                       width="800"
                       height="1000"
                     />
