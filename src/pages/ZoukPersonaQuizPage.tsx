@@ -439,7 +439,6 @@ const ZoukPersonaQuizPage: React.FC = () => {
         url={quizUrl}
         image={`${ARTIST.site.baseUrl}/images/zen-eyer-og-image.png`}
         imageAlt={t('og.image_alt.default')}
-        noindex
       />
 
       <div className="min-h-screen bg-background text-text flex items-start sm:items-center justify-center p-4 relative overflow-hidden font-sans">

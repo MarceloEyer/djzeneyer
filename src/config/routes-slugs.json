@@ -162,10 +162,7 @@
         {
             "key": "quiz",
             "en": "quiz",
-            "pt": "perguntas",
-            "noindex": true,
-            "excludeFromSitemap": true,
-            "excludeFromPrerender": true
+            "pt": "perguntas"
         },
         {
             "key": "reset-password",

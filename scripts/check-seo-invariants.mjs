@@ -84,7 +84,9 @@ const routesConfig = JSON.parse(read('src/config/routes-slugs.json'));
 // but do not make CI depend on a server-managed file.
 const htaccessPath = path.join(ROOT, 'public/.htaccess');
 const htaccess = fs.existsSync(htaccessPath) ? fs.readFileSync(htaccessPath, 'utf8') : null;
-const matureIndexableRouteKeys = ['zouk-festivals'];
+// Quiz is indexable content with its own search demand; /links (zenlink) stays
+// noindex on purpose: it is a thin bridge page and must not compete with home/music.
+const matureIndexableRouteKeys = ['zouk-festivals', 'quiz'];
 for (const routeKey of matureIndexableRouteKeys) {
   const route = routesConfig.routes.find((entry) => entry.key === routeKey);
   if (!route) {
