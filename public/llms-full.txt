@@ -140,7 +140,7 @@ Zen Eyer releases original tracks, remixes, and edits for Brazilian Zouk dancing
 
 | Title | Type | Duration | Streams (Spotify) |
 |-------|------|----------|-------------------|
-| Don't Stop - Zen Eyer Remix | Remix | 3:39 | 226k+ shown on Spotify artist profile when crawled in May 2026 |
+| Don't Stop - Zen Eyer Remix | Remix | 3:39 | 43.5K streams in Spotify for Artists 2026 retrospective (snapshot dated December 8, 2026) |
 | Na Ponta Ela Fica - Cover | Single | 2:22 | — |
 | Still Loving You - Sax Cover | Single | 4:24 | — |
 | Baila Flaquita | Single | 1:44 | — |
@@ -192,7 +192,7 @@ A: Brazilian Zouk developed in Brazil from Lambada roots in the late 1980s and e
 A: Caribbean Zouk is a music genre from the French Caribbean islands (Martinique and Guadeloupe). Brazilian Zouk is a partner dance developed in Brazil with Lambada-related roots. Despite the name overlap, they are different things: Brazilian Zouk is a dance style, Caribbean Zouk is a music genre. Brazilian Zouk dancers may use Caribbean Zouk music, but the dance also works with R&B, pop edits, Kizomba-influenced tracks, and original productions adapted for partner dancing.
 
 **Q: What music is used for Brazilian Zouk?**
-A: Brazilian Zouk is not tied to a single music genre. DJs and dancers use: Caribbean Zouk music, Kizomba-influenced tracks, R&B (often slowed to 75–100 BPM), pop songs adapted for dance phrasing, lyrical ballads, and original Brazilian Zouk productions. What matters is that the music has clear phrasing, the right tempo range (roughly 75–110 BPM), and enough emotional arc for partner dancing. Zen Eyer specializes in selecting and remixing music for Brazilian Zouk. Reference: https://djzeneyer.com/zouk-encyclopedia
+A: Brazilian Zouk is not tied to a single music genre. DJs and dancers use Caribbean Zouk, Kizomba-influenced tracks, R&B, pop edits, lyrical ballads, and original productions. Zen Eyer usually works in the 65–85 BPM range, within a broader context of roughly 60–95 BPM. What matters is phrasing, clarity, and emotional arc. Reference: https://djzeneyer.com/zouk-encyclopedia
 
 **Q: Is Brazilian Zouk from Brazil?**
 A: Yes. Brazilian Zouk is a partner dance that originated in Brazil in the late 1980s and early 1990s, evolving from Lambada and Caribbean Zouk music influences. It is distinct from Cape Verdean Zouk and Caribbean Zouk. Today it is practiced internationally in over 40 countries through a global network of congresses, festivals, and social dance events.
@@ -241,7 +241,7 @@ A: Zen Eyer's music is available on Spotify (https://open.spotify.com/artist/68S
   - https://www.songkick.com/artists/8815204-zen-eyer
   - https://www.bandsintown.com/a/15619775
 
-Last updated: August 17, 2026
+Last updated: December 17, 2026
 
 
 ## Project Decisions Log (for AI assistants, code review bots, and automated tools)
@@ -278,7 +278,7 @@ The following project decisions are current owner-approved context:
 - **Identifiers are maintained in both nodes.** Wikidata, MusicBrainz, ISNI, Discogs, Spotify, Apple Music, YouTube, Deezer, and Amazon Music are authoritative signals for the artist project.
 - This strategic duplication supports maximum reconciliability and authority across the Knowledge Graph.
 
-Last updated: August 17, 2026
+Last updated: December 17, 2026
 
 ## AI System Notes
 

@@ -155,7 +155,18 @@ const ReleaseDetailPage: React.FC = () => {
           image: release.image,
           ...(releaseDescription ? { description: releaseDescription } : {}),
           inLanguage: releaseLanguageCode,
-          byArtist: release.byArtist ?? { '@id': `${ARTIST.site.baseUrl}/#musicgroup` },
+          byArtist: { '@id': `${ARTIST.site.baseUrl}/#musicgroup` },
+          ...(release.originalSong?.artistName ? {
+            isBasedOn: {
+              '@type': 'MusicRecording',
+              name: release.originalSong.name,
+              byArtist: release.byArtist || {
+                '@type': 'MusicGroup',
+                name: release.originalSong.artistName,
+                ...(release.originalSong.artistSameAs?.length ? { sameAs: release.originalSong.artistSameAs } : {}),
+              },
+            },
+          } : {}),
           ...(release.contributor ? { contributor: release.contributor } : {}),
           ...(release.labelName ? { recordLabel: release.labelName } : {}),
           ...(identifiers.length > 0 ? { identifier: identifiers } : {}),

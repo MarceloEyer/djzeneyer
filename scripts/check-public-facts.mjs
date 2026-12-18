@@ -5,6 +5,7 @@ import path from 'node:path';
 
 const ROOT = process.cwd();
 const CANONICAL_COUNTRIES_PLAYED = 14;
+const CANONICAL_AS_OF = '2026-12-17';
 const REQUIRED_FILES = [
   'src/data/artistData.ts',
   'src/locales/en/translation.json',
@@ -24,6 +25,8 @@ const assertIncludes = (relativePath, needle, reason) => {
 };
 
 const artistData = read('src/data/artistData.ts');
+const publicFacts = read('src/data/publicFacts.ts');
+if (!publicFacts.includes(`asOf: '${CANONICAL_AS_OF}'`)) failures.push(`src/data/publicFacts.ts: canonical asOf must be ${CANONICAL_AS_OF}`);
 const countriesMatch = artistData.match(/countriesPlayed:\s*(\d+)/);
 
 if (!countriesMatch) {
@@ -60,6 +63,25 @@ assertIncludes(
   '14 países',
   'Portuguese public copy must use the canonical country count'
 );
+for (const [file, text] of [
+  ['src/locales/en/faq.json', '65 to 85 BPM'],
+  ['src/locales/pt/faq.json', '65 a 85 BPM'],
+  ['src/locales/en/encyclopedia.json', '65 to 85 BPM'],
+  ['src/locales/pt/encyclopedia.json', '65 a 85 BPM'],
+]) assertIncludes(file, text, 'BPM must match the public-facts SSOT');
+for (const [file, text] of [
+  ['src/locales/en/faq.json', '54.1K streams'],
+  ['src/locales/pt/faq.json', '54,1 mil streams'],
+  ['src/locales/en/translation.json', '54.1K streams'],
+  ['src/locales/pt/translation.json', '54,1 mil streams'],
+  ['public/llms.txt', '54.1K total streams'],
+  ['public/llms-full.txt', '43.5K streams in Spotify for Artists 2026 retrospective'],
+]) assertIncludes(file, text, 'Spotify metrics must be dated 2026 public facts');
+for (const file of ['public/llms.txt', 'public/llms-full.txt']) {
+  const content = read(file);
+  if (!content.includes('Last updated: December 17, 2026')) failures.push(`${file}: stale or missing public-facts date`);
+  if (/80[–-]100 BPM|May 2026|August 17, 2026|December 6, 2026/.test(content)) failures.push(`${file}: contains stale/conflicting public fact text`);
+}
 
 if (failures.length > 0) {
   console.error('\nPublic fact drift check failed:\n');

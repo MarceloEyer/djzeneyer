@@ -598,9 +598,9 @@ const ShopPage: React.FC = () => {
           <div className="container mx-auto px-6 py-20 text-center">
             <div className="p-16 rounded-[3rem] bg-text/[0.02] border border-dashed border-border/10 backdrop-blur-sm max-w-4xl mx-auto">
               <Loader2 className="w-12 h-12 text-primary/30 mx-auto mb-6 animate-spin" />
-              <h3 className="text-3xl font-display font-bold mb-4 opacity-70">
+              <h2 className="text-3xl font-display font-bold mb-4 opacity-70">
                 {t('shop.empty_title', 'O Baú está Sendo Preparado')}
-              </h3>
+              </h2>
               <p className="text-text/30 text-lg max-w-lg mx-auto leading-relaxed mb-8">
                 Estamos organizando os novos lançamentos e produtos exclusivos da Zen Tribe. Fique de olho no seu e-mail para o drop!
               </p>

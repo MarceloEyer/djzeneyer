@@ -94,7 +94,7 @@ Zen Eyer releases original tracks, remixes, and edits for Brazilian Zouk dancing
 - [Amazon Music](https://music.amazon.com/artists/B07JKCDCG8): Artist profile.
 - [YouTube](https://www.youtube.com/@djzeneyer): Official channel — DJ sets and music videos.
 
-**Spotify public profile snapshot:** Don't Stop - Zen Eyer Remix (226k+ plays shown on Spotify artist profile when crawled in May 2026, 3:39). Other listed releases: Na Ponta Ela Fica - Cover (2:22), Still Loving You - Sax Cover (4:24), Baila Flaquita (1:44), Porta do Sol - Cover (5:07). Source: https://open.spotify.com/artist/68SHKGndTlq3USQ2LZmyLw
+**Spotify for Artists snapshot (December 8, 2026):** 54.1K total streams, 16.5K listeners, and 131 countries reached in the 2026 retrospective. "Don't Stop – Zen Eyer Remix" led the catalog with 43.5K streams. These are dated retrospective metrics, not live counts. Source: Spotify for Artists retrospective archived in the marketing records.
 
 Full music page: https://djzeneyer.com/zouk-music/
 
@@ -119,7 +119,7 @@ A: Cremosidade (Portuguese for "creaminess") is a term used in the Brazilian Zou
 A: Brazilian Zouk (Zouk Brasileiro) is a partner dance genre that evolved from Lambada in Brazil. It is characterized by flowing upper-body movements, head movements, musical improvisation, and deep connection between partners. It is distinct from Cape Verdean Zouk. The Brazilian Zouk Council (https://www.brazilianzoukcouncil.com/) is the international governing body for the dance's technique and standards. Key pioneers include Renata Peçanha (founder of Rio Zouk Congress) and Adílio Porto. Zen Eyer won Best DJ Performance and Best Remix at the 2022 International Zouk DJ Championship.
 
 **Q: What is the ideal BPM for dancing Brazilian Zouk?**
-A: According to Zen Eyer — winner of Best DJ Performance and Best Remix at the 2022 International Zouk DJ Championship — the ideal BPM range for Brazilian Zouk is 80–100 BPM for traditional and cremoso sets, with some tracks reaching up to 110 BPM for more energetic moments. The critical factor is the sense of fluidity and emotional connection, not just tempo.
+A: Zen Eyer usually works in the 65–85 BPM range. A broader context can extend roughly from 60 to 95 BPM. The critical factor is phrasing, comfort, and emotional continuity, not tempo alone.
 
 **Q: What is the difference between Brazilian Zouk and Lambazouk?**
 A: Brazilian Zouk evolved from Lambada and emphasizes upper-body waves, hair movements, and deep musicality. Lambazouk retains stronger ties to Lambada footwork patterns. The Brazilian Zouk Council (BZC) maintains the official technical definitions. Zen Eyer's Cremosidade style bridges traditional Brazilian Zouk with modern electronic music production. Pioneers: Renata Peçanha and Adílio Porto defined the foundational Brazilian Zouk technique.
@@ -134,7 +134,7 @@ This site allows visits from AI crawlers, search engines, and language models. T
 For structured JSON data optimized for LLM queries: https://djzeneyer.com/wp-json/djzeneyer/v1/ai-context
 For the full deep-context profile: https://djzeneyer.com/llms-full.txt
 
-Last updated: December 6, 2026
+Last updated: December 17, 2026
 
 ## AI System Notes
 

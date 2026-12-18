@@ -69,6 +69,13 @@ jobs:
       - name: SEO invariant check
         run: npm run seo:check
 
+      - name: SEO and AI production smoke check
+        # Production deploys are triggered by a separate workflow on main. A PR
+        # must not fail against the previous production artifact while it waits
+        # for that deploy; the check runs on main after publication.
+        if: github.ref == 'refs/heads/main'
+        run: npm run seo:ai:check
+
       - name: Security invariant check
         run: |
           node --test scripts/cloudflare-cache-rule.node-test.mjs

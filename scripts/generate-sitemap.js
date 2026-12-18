@@ -609,7 +609,11 @@ async function generateSitemaps() {
 
     sitemapIndex += buildSitemapIndexEntry(`${BASE_URL}/sitemap-events.xml`, date);
 
-    sitemapIndex += buildSitemapIndexEntry(`${BASE_URL}/sitemap-posts.xml`, date);
+    // Do not advertise an empty posts sitemap. It is added automatically as
+    // soon as the first indexable post is returned by the API.
+    if (postCount > 0) {
+      sitemapIndex += buildSitemapIndexEntry(`${BASE_URL}/sitemap-posts.xml`, date);
+    }
 
     sitemapIndex += '\n</sitemapindex>';
     fs.writeFileSync(path.join(PUBLIC_DIR, 'sitemap.xml'), sitemapIndex);

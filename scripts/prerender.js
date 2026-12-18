@@ -878,6 +878,10 @@ async function prerender() {
 
             finalHtml = normalizePrerenderAssetUrls(finalHtml);
             finalHtml = dedupePrerenderHead(finalHtml);
+            // Lighthouse requires charset in the first 1024 bytes. Helmet can
+            // move it behind modulepreloads during client-side prerendering.
+            finalHtml = finalHtml.replace(/<meta\s+charset=[^>]*>\s*/gi, '');
+            finalHtml = finalHtml.replace(/<head>/i, '<head>\n<meta charset="utf-8">\n');
             finalHtml = applyPrerenderScriptHashes(finalHtml, route);
             assertNoLocalhostUrls(finalHtml, route);
 

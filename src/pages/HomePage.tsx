@@ -237,8 +237,6 @@ const HomePage: React.FC = () => {
                 src={heroImages.defaultSrc}
                 alt={t('og.image_alt.home')}
                 className={`w-full h-full object-cover object-center ${heroImages.imageClassName}`}
-                width="1920"
-                height="1080"
                 loading="eager"
                 fetchPriority="high"
                 decoding="async"

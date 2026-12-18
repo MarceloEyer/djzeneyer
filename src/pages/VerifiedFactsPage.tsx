@@ -129,6 +129,11 @@ const VerifiedFactsPage: React.FC = () => {
             </dl>
           </section>
 
+          <section className="mb-10 rounded-2xl border border-border/10 bg-surface/35 p-6">
+            <h2 className="mb-3 font-display text-2xl font-black">{t('verified_facts.spotify_snapshot_title')}</h2>
+            <p className="text-sm leading-relaxed text-text/75">{t('verified_facts.spotify_snapshot')}</p>
+          </section>
+
           <section className="mb-10 rounded-2xl border border-primary/20 bg-primary/5 p-6">
             <h2 className="mb-4 font-display text-2xl font-black">{t('verified_facts.disambiguation_title')}</h2>
             <ul className="space-y-3 text-sm leading-relaxed text-text/75">
