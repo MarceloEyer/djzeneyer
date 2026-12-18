@@ -228,16 +228,26 @@ const generateStoryImage = async (content: StoryContent): Promise<Blob | null> =
   ctx.fillStyle = 'rgba(255,255,255,0.85)';
   ctx.fillText(content.kicker.toUpperCase(), cx, 232);
 
-  // Emoji medallion.
+  // Emoji medallion: solid cream disc so light emoji (e.g. the tornado)
+  // stay crisp on every persona gradient instead of washing out.
+  ctx.save();
+  ctx.shadowColor = 'rgba(0,0,0,0.28)';
+  ctx.shadowBlur = 36;
+  ctx.shadowOffsetY = 14;
   ctx.beginPath();
-  ctx.arc(cx, 520, 170, 0, Math.PI * 2);
-  ctx.fillStyle = 'rgba(255,255,255,0.18)';
+  ctx.arc(cx, 520, 175, 0, Math.PI * 2);
+  ctx.fillStyle = '#fff8ec';
   ctx.fill();
-  ctx.lineWidth = 6;
-  ctx.strokeStyle = 'rgba(255,255,255,0.55)';
+  ctx.restore();
+  ctx.beginPath();
+  ctx.arc(cx, 520, 175, 0, Math.PI * 2);
+  ctx.lineWidth = 10;
+  ctx.strokeStyle = '#ffffff';
   ctx.stroke();
-  ctx.font = font(400, 190);
-  ctx.fillText(content.emoji, cx, 592);
+  ctx.font = font(400, 225);
+  ctx.textBaseline = 'middle';
+  ctx.fillText(content.emoji, cx, 528);
+  ctx.textBaseline = 'alphabetic';
 
   // "You are..." + persona title.
   ctx.fillStyle = 'rgba(255,255,255,0.9)';
@@ -509,7 +519,7 @@ const ZoukPersonaQuizPage: React.FC = () => {
                       height="1920"
                     />
                   ) : (
-                    <div className="flex aspect-[9/16] w-full items-center justify-center rounded-[22px] bg-background/80 text-6xl" aria-hidden="true">
+                    <div className="flex aspect-[9/16] w-full items-center justify-center rounded-[22px] bg-[#fff8ec] text-8xl" aria-hidden="true">
                       {result.emoji}
                     </div>
                   )}
@@ -543,7 +553,7 @@ const ZoukPersonaQuizPage: React.FC = () => {
                 {/* Full result text below the image. */}
                 <div className={`bg-gradient-to-br ${result.color} p-1 rounded-2xl shadow-2xl`}>
                   <div className="bg-background rounded-xl p-5 sm:p-8 md:p-12 text-center h-full">
-                    <div className={`w-20 h-20 mx-auto mb-6 rounded-full bg-gradient-to-tr ${result.color} flex items-center justify-center text-text`}>
+                    <div className={`w-20 h-20 mx-auto mb-6 rounded-full bg-gradient-to-tr ${result.color} flex items-center justify-center text-white drop-shadow-[0_2px_6px_rgba(0,0,0,0.35)] ring-4 ring-white/70`}>
                       {result.icon}
                     </div>
 
