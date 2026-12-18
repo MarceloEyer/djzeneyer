@@ -43,7 +43,7 @@ const StatCard = memo<{ icon: React.ReactNode; number: string; label: string; co
       transition={{ type: 'spring', stiffness: 300 }}
     >
       <div className="mb-4 inline-block rounded-full bg-text/10 p-4 text-text">{icon}</div>
-      <h3 className="mb-2 text-4xl font-black text-text">{number}</h3>
+      <div className="mb-2 text-4xl font-black text-text">{number}</div>
       <p className="font-semibold text-text/90">{label}</p>
     </motion.div>
   )
