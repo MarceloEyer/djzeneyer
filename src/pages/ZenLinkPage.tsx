@@ -1,315 +1,347 @@
 // src/pages/ZenLinkPage.tsx
-// v2.0 — Premium link-in-bio redesign (glassmorphism + smart music card)
+// v3.0 — Link-in-bio standalone page (mobile-first, own visual identity).
+// Instagram bio ends with "Free downloads below": Spotify first, free
+// downloads (Grab & Go) right below it, visible without scrolling.
+// Ideology leads (Cremosidade), not awards.
 
-import React, { useState, useMemo } from 'react';
+import React, { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
+import { Link, Navigate, useLocation } from 'react-router-dom';
 import {
-  Calendar, Mail,
-  Headphones, ChevronDown, ExternalLink as ExternalLinkIcon,
-  Sparkles, Trophy, ArrowUpRight, MessageCircle, Wand2, Music2
+  Calendar, Mail, Download, ArrowUpRight, MessageCircle, Sparkles, Play,
 } from 'lucide-react';
-import { YouTubeIcon } from '../components/icons/BrandIcons';
 import { HeadlessSEO } from '../components/HeadlessSEO';
 import { useBranding } from '../contexts/BrandingContext';
 import { ARTIST } from '../data/artistData';
 import { getLocalizedRoute } from '../config/routes';
 import { safeUrl } from '../utils/sanitize';
 
-// Helper for WhatsApp (recreated here with dynamic data)
 const getDynamicWhatsAppUrl = (number: string, message?: string) => {
   const defaultMsg = 'Olá Zen Eyer! Gostaria de conversar sobre booking.';
   return `https://wa.me/${number}?text=${encodeURIComponent(message || defaultMsg)}`;
 };
 
-// --- SVG Icons for music platforms ---
-const SpotifyIcon = () => (
-  <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+// --- Brand icons (inline SVG, no extra requests) ---
+const SpotifyIcon = ({ className = 'h-7 w-7' }: { className?: string }) => (
+  <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
     <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z" />
   </svg>
 );
 
-const AppleMusicIcon = () => (
-  <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
-    <path d="M23.994 6.124a9.23 9.23 0 00-.24-2.19c-.317-1.31-1.062-2.31-2.18-3.043A5.022 5.022 0 0019.7.248C19.1.1 18.48.04 17.86.007 17.46-.01 13.54 0 12 0S6.54-.01 6.14.007C5.52.04 4.9.1 4.3.248A5.02 5.02 0 002.426.891C1.308 1.624.563 2.624.246 3.934a9.23 9.23 0 00-.24 2.19C-.01 6.544 0 10.46 0 12s-.01 5.46.007 5.876c.033.62.093 1.24.24 1.85.317 1.31 1.062 2.31 2.18 3.043a5.02 5.02 0 001.874.643c.6.148 1.22.208 1.84.241.4.017 4.32.007 5.86.007s5.46.01 5.86-.007c.62-.033 1.24-.093 1.84-.241a5.022 5.022 0 001.874-.643c1.118-.733 1.863-1.733 2.18-3.043.147-.61.207-1.23.24-1.85.017-.416.007-4.336.007-5.876s.01-5.456-.007-5.876zM17.8 17.013c0 .353-.103.626-.31.823-.206.196-.47.296-.79.296-.16 0-.346-.04-.556-.122l-7.86-3.19a1.57 1.57 0 01-.54-.353.874.874 0 01-.195-.583V7.99c0-.353.103-.627.31-.823.206-.196.47-.296.79-.296.16 0 .346.04.556.122l7.86 3.19c.217.088.397.205.54.353a.874.874 0 01.195.583v5.894z" />
+const SoundCloudIcon = ({ className = 'h-7 w-7' }: { className?: string }) => (
+  <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M1.175 9.225c-.045 0-.09.045-.09.09l-.27 2.7.27 2.655c0 .045.045.09.09.09.045 0 .09-.045.09-.09l.27-2.655-.27-2.7c0-.045-.045-.09-.09-.09zm1.35-1.08c-.045 0-.09.045-.09.09l-.225 3.78.225 3.735c0 .045.045.09.09.09.045 0 .09-.045.09-.09l.27-3.735-.27-3.78c0-.045-.045-.09-.09-.09zm1.305-.54c-.045 0-.09.045-.09.09l-.18 4.32.18 4.275c0 .045.045.09.09.09.045 0 .09-.045.09-.09l.225-4.275-.225-4.32c0-.045-.045-.09-.09-.09zm1.35-.405c-.045 0-.09.045-.09.09l-.135 4.725.135 4.68c0 .045.045.09.09.09.045 0 .09-.045.09-.09l.18-4.68-.18-4.725c0-.045-.045-.09-.09-.09zm1.305 9.63c.045 0 .09-.045.09-.09V7.335c0-.045-.045-.09-.09-.09-.045 0-.09.045-.09.09l-.135 4.68.135 4.725c0 .045.045.09.09.09zm1.35.045c.045 0 .09-.045.09-.09V6.93c0-.045-.045-.09-.09-.09-.045 0-.09.045-.09.09l-.09 5.085.09 5.04c0 .045.045.09.09.09zm1.35 0c.045 0 .09-.045.09-.09V6.525c0-.045-.045-.09-.09-.09s-.09.045-.09.09l-.045 5.49.045 5.445c0 .045.045.09.09.09zm1.305 0c.045 0 .09-.045.09-.09V6.12c0-.045-.045-.09-.09-.09-.045 0-.09.045-.09.09v10.62c0 .045.045.09.09.09zm1.35 0c.045 0 .09-.045.09-.09V5.715c0-.045-.045-.09-.09-.09s-.09.045-.09.09v11.025c0 .045.045.09.09.09zm1.35 0c.045 0 .09-.045.09-.09V5.31c0-.045-.045-.09-.09-.09-.045 0-.09.045-.09.09v11.43c0 .045.045.09.09.09zm8.73-6.615c-.63-.315-1.305-.495-2.025-.495-.405 0-.81.045-1.17.18-.27-2.115-2.07-3.735-4.275-3.735-.36 0-.72.045-1.035.135v9.675c0 .27.225.495.495.495h7.83c1.755 0 3.195-1.44 3.195-3.195 0-1.26-.72-2.34-1.755-2.88l-.26-.18z" />
   </svg>
 );
 
-const YouTubeMusicIcon = () => (
-  <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
-    <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm0 17.5c-3.038 0-5.5-2.462-5.5-5.5S8.962 6.5 12 6.5s5.5 2.462 5.5 5.5-2.462 5.5-5.5 5.5zm0-8.5c-1.657 0-3 1.343-3 3s1.343 3 3 3 3-1.343 3-3-1.343-3-3-3zM9.5 15l5-3-5-3v6z" />
+const YouTubeIcon = ({ className = 'h-7 w-7' }: { className?: string }) => (
+  <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 0 0 .5 6.19C0 8.07 0 12 0 12s0 3.93.5 5.81a3.02 3.02 0 0 0 2.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14C24 15.93 24 12 24 12s0-3.93-.5-5.81zM9.55 15.57V8.43L15.82 12l-6.27 3.57z" />
   </svg>
 );
 
-// --- Animation variants ---
-
-const BUTTON_WHILE_HOVER = { scale: 1.02 };
-const BUTTON_WHILE_TAP = { scale: 0.98 };
-const LINK_INITIAL = { opacity: 0, x: -10 };
-const LINK_ANIMATE = { opacity: 1, x: 0 };
-const LINK_TRANSITION = { type: 'spring' as const, stiffness: 260, damping: 24 };
-const FOOTER_INITIAL = { opacity: 0 };
-const FOOTER_ANIMATE = { opacity: 1 };
-const CHEVRON_VARIANTS = { open: { rotate: 180 }, closed: { rotate: 0 } };
-const DROPDOWN_INITIAL = { height: 0, opacity: 0 };
-const DROPDOWN_ANIMATE = { height: 'auto', opacity: 1 };
-const DROPDOWN_EXIT = { height: 0, opacity: 0 };
-const HEADER_INITIAL = { opacity: 0, y: -24 };
-const HEADER_ANIMATE = { opacity: 1, y: 0 };
-const MICROFACTS_INITIAL = { opacity: 0 };
-const MICROFACTS_ANIMATE = { opacity: 1 };
-
+// --- Motion (staggered, springy, tap feedback) ---
+const containerVariants = {
+  hidden: {},
+  visible: { transition: { staggerChildren: 0.07, delayChildren: 0.1 } },
+};
 const itemVariants = {
-  hidden: { opacity: 0, y: 20, scale: 0.95 },
+  hidden: { opacity: 0, y: 24, scale: 0.97 },
   visible: {
     opacity: 1, y: 0, scale: 1,
-    transition: { type: 'spring' as const, stiffness: 300, damping: 24 },
+    transition: { type: 'spring' as const, stiffness: 320, damping: 26 },
   },
 };
+const TAP = { scale: 0.97 };
+const HOVER = { scale: 1.015, y: -2 };
 
-
-// --- Smart Music Card Component ---
-const SmartMusicCard = ({ platforms }: { platforms: { name: string; url: string; icon: React.ReactNode; color: string }[] }) => {
-  const { t } = useTranslation();
-  const [isOpen, setIsOpen] = useState(false);
-
-  if (platforms.length === 0) return null;
-
-  return (
-    <motion.div variants={itemVariants} className="w-full">
-      <motion.button
-        onClick={() => setIsOpen(!isOpen)}
-        whileHover={BUTTON_WHILE_HOVER}
-        whileTap={BUTTON_WHILE_TAP}
-        aria-expanded={isOpen}
-        className="w-full relative overflow-hidden rounded-2xl p-[2px] bg-gradient-to-r from-primary/40 via-primary/60 to-primary/40 shadow-lg shadow-primary/10"
-      >
-        <div className="flex items-center justify-between bg-background/60 backdrop-blur-xl rounded-2xl p-5">
-          <div className="flex items-center gap-4">
-            <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-primary/80 to-primary flex items-center justify-center">
-              <Headphones className="w-5 h-5 text-text" />
-            </div>
-            <div className="text-left">
-              <h3 className="text-text font-bold text-lg">{t('zenlink.listen_now')}</h3>
-              <p className="text-text/50 text-sm">{t('zenlink.choose_platform')}</p>
-            </div>
-          </div>
-          <motion.div variants={CHEVRON_VARIANTS} animate={isOpen ? 'open' : 'closed'}>
-            <ChevronDown className="w-5 h-5 text-text/50" />
-          </motion.div>
-        </div>
-      </motion.button>
-
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            initial={DROPDOWN_INITIAL}
-            animate={DROPDOWN_ANIMATE}
-            exit={DROPDOWN_EXIT}
-            className="overflow-hidden"
-          >
-            <div className="pt-2 space-y-2">
-              {platforms.map((platform) => (
-                <motion.a
-                  key={platform.name}
-                  href={platform.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-between bg-text/5 backdrop-blur-sm border border-border/10 rounded-xl p-4 hover:bg-text/10"
-                >
-                  <div className="flex items-center gap-3">
-                    <div className="w-9 h-9 rounded-lg flex items-center justify-center" style={{ backgroundColor: `${platform.color}20` }}>
-                      <span style={{ color: platform.color }}>{platform.icon}</span>
-                    </div>
-                    <span className="text-text font-medium">{platform.name}</span>
-                  </div>
-                  <ExternalLinkIcon className="w-4 h-4 text-text/40" />
-                </motion.a>
-              ))}
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </motion.div>
-  );
-};
+interface MainBlock {
+  key: string;
+  title: string;
+  subtitle: string;
+  url: string;
+  internal?: boolean;
+  icon: React.ReactNode;
+  className: string;
+  iconClassName: string;
+  titleClassName?: string;
+  subtitleClassName?: string;
+}
 
 const ZenLinkPageComponent = () => {
   const { t, i18n } = useTranslation();
   const { artist } = useBranding();
+  const location = useLocation();
   const lang = i18n.language.startsWith('pt') ? 'pt' : 'en';
 
-  // ⚡ Bolt: Wrapped static arrays in useMemo to prevent O(N) recalculations of getLocalizedRoute and array reallocations on every render cycle.
-  const MUSIC_PLATFORMS = useMemo(() => [
-    { name: 'SoundCloud', icon: <Music2 className="w-5 h-5" />, rawUrl: artist.social.soundcloud?.url, color: '#ff5500' },
-    { name: 'Spotify', icon: <SpotifyIcon />, rawUrl: artist.social.spotify?.url, color: '#1DB954' },
-    { name: 'Apple Music', icon: <AppleMusicIcon />, rawUrl: artist.social.appleMusic?.url, color: '#FA243C' },
-    { name: t('social.youtube_music'), icon: <YouTubeMusicIcon />, rawUrl: artist.social.YouTubeMusic?.url, color: '#FF0000' },
-  ]
-    .filter((platform) => !!platform.rawUrl)
-    .map(({ rawUrl, ...platform }) => ({ ...platform, url: safeUrl(rawUrl, '/') })), [artist.social, t]);
 
-  const microFacts = useMemo(() => [
+  const blocks = useMemo<MainBlock[]>(() => {
+    const list: MainBlock[] = [];
+
+    // 1) Spotify — direct button, no closed card.
+    if (artist.social.spotify?.url) {
+      list.push({
+        key: 'spotify',
+        title: t('zenlink.spotify_title'),
+        subtitle: t('zenlink.spotify_subtitle'),
+        url: safeUrl(artist.social.spotify.url, '/'),
+        icon: <SpotifyIcon />,
+        className: 'bg-gradient-to-br from-[#1ed760] to-[#148a3c] text-white shadow-[0_18px_40px_-12px_rgba(29,185,84,0.65)]',
+        iconClassName: 'bg-white/20 text-white',
+        subtitleClassName: 'text-white/85',
+      });
+    }
+
+    // 2) Free downloads — the Instagram bio promise, visible without scrolling.
+    list.push({
+      key: 'grab-go',
+      title: t('zenlink.grab_title'),
+      subtitle: t('zenlink.grab_subtitle'),
+      url: 'https://download.djzeneyer.com',
+      icon: <Download className="h-7 w-7" />,
+      className: 'bg-gradient-to-br from-[#fff3d6] via-[#ffd98a] to-[#f5b942] text-[#3d2403] shadow-[0_18px_40px_-12px_rgba(245,185,66,0.7)]',
+      iconClassName: 'bg-[#3d2403]/10 text-[#3d2403]',
+      subtitleClassName: 'text-[#3d2403]/75',
+    });
+
+    // 3) SoundCloud sets.
+    if (artist.social.soundcloud?.url) {
+      list.push({
+        key: 'soundcloud',
+        title: t('zenlink.soundcloud_title'),
+        subtitle: t('zenlink.soundcloud_subtitle'),
+        url: safeUrl(artist.social.soundcloud.url, '/'),
+        icon: <SoundCloudIcon />,
+        className: 'bg-gradient-to-br from-[#ff7a1a] to-[#e63e00] text-white shadow-[0_18px_40px_-12px_rgba(255,85,0,0.6)]',
+        iconClassName: 'bg-white/20 text-white',
+        subtitleClassName: 'text-white/85',
+      });
+    }
+
+    // 4) YouTube.
+    if (artist.social.YouTube?.url) {
+      list.push({
+        key: 'youtube',
+        title: t('zenlink.youtube_title'),
+        subtitle: t('zenlink.YouTube_subtitle'),
+        url: safeUrl(artist.social.YouTube.url, '/'),
+        icon: <YouTubeIcon />,
+        className: 'bg-gradient-to-br from-[#2b2b30] to-[#0c0c0e] text-white shadow-[0_18px_40px_-14px_rgba(0,0,0,0.8)] ring-1 ring-white/10',
+        iconClassName: 'bg-[#ff0033]/90 text-white',
+        subtitleClassName: 'text-white/70',
+      });
+    }
+
+    // 5) Quiz — the fun, shareable block.
+    list.push({
+      key: 'quiz',
+      title: t('zenlink.quiz_title'),
+      subtitle: t('zenlink.quiz_subtitle'),
+      url: getLocalizedRoute('quiz', lang),
+      internal: true,
+      icon: <Sparkles className="h-7 w-7" />,
+      className: 'bg-gradient-to-br from-[#a855f7] via-[#ec4899] to-[#f97316] text-white shadow-[0_18px_40px_-12px_rgba(236,72,153,0.65)]',
+      iconClassName: 'bg-white/20 text-white',
+      subtitleClassName: 'text-white/90',
+    });
+
+    return list.filter((block) => block.url !== '/');
+  }, [artist.social, lang, t]);
+
+  const alsoOn = useMemo(() => [
+    artist.social.appleMusic?.url
+      ? { name: 'Apple Music', url: safeUrl(artist.social.appleMusic.url, '/') }
+      : null,
+    artist.social.YouTubeMusic?.url
+      ? { name: t('social.youtube_music'), url: safeUrl(artist.social.YouTubeMusic.url, '/') }
+      : null,
+  ].filter((item): item is { name: string; url: string } => !!item && item.url !== '/'),
+  [artist.social, t]);
+
+  const discreetLinks = useMemo(() => [
     {
-      icon: <Trophy className="h-4 w-4" />,
-      label: t('zenlink.micro_champion'),
+      key: 'booking',
+      label: t('zenlink.booking_title'),
+      url: getLocalizedRoute('booking', lang),
+      internal: true,
+      icon: <Calendar className="h-4 w-4" />,
     },
-  ], [t]);
+    {
+      key: 'whatsapp',
+      label: 'WhatsApp',
+      url: safeUrl(
+        getDynamicWhatsAppUrl(artist.identity.whatsapp || ARTIST.contact.whatsapp.number, t('zenlink.whatsapp_message')),
+        '/',
+      ),
+      internal: false,
+      icon: <MessageCircle className="h-4 w-4" />,
+    },
+    {
+      key: 'email',
+      label: 'E-mail',
+      url: safeUrl(`mailto:${ARTIST.contact.email}`, '/'),
+      internal: false,
+      icon: <Mail className="h-4 w-4" />,
+    },
+  ].filter((link) => link.url !== '/'), [artist.identity.whatsapp, lang, t]);
 
-  const MAIN_LINKS = useMemo(() => [
-    { title: t('zenlink.booking_title'), subtitle: t('zenlink.booking_subtitle'), url: getLocalizedRoute('booking', lang), icon: <Calendar className="h-5 w-5" />, highlight: true, internal: true },
-    { title: t('zenlink.quiz_title'), subtitle: t('zenlink.quiz_subtitle'), url: getLocalizedRoute('quiz', lang), icon: <Wand2 className="h-5 w-5" />, highlight: true, internal: true },
-    { title: t('social.YouTube'), subtitle: t('zenlink.YouTube_subtitle'), url: safeUrl(artist.social.YouTube?.url, '/'), icon: <YouTubeIcon size={20} className="h-5 w-5" /> },
-    { title: 'WhatsApp', subtitle: t('zenlink.contact_direct'), url: safeUrl(getDynamicWhatsAppUrl(artist.identity.whatsapp || ARTIST.contact.whatsapp.number, t('zenlink.whatsapp_message')), '/'), icon: <MessageCircle className="h-5 w-5" /> },
-    { title: 'E-mail', subtitle: ARTIST.contact.email, url: safeUrl(`mailto:${ARTIST.contact.email}`, '/'), icon: <Mail className="h-5 w-5" /> },
-    // Payment links from Dashboard
-    ...(artist.payment.paypal.me ? [{ title: 'PayPal', subtitle: 'Support my music', url: safeUrl(artist.payment.paypal.me, '/'), icon: <ExternalLinkIcon className="h-5 w-5" /> }] : []),
-    ...(artist.payment.wise.url ? [{ title: 'Wise', subtitle: 'International support', url: safeUrl(artist.payment.wise.url, '/'), icon: <ExternalLinkIcon className="h-5 w-5" /> }] : []),
-  ].filter((link) => link.url !== '/'), [t, lang, artist.social.YouTube?.url, artist.identity.whatsapp, artist.payment.paypal.me, artist.payment.wise.url]);
+  const renderBlock = (block: MainBlock) => {
+    const inner = (
+      <>
+        <span className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl ${block.iconClassName}`}>
+          {block.icon}
+        </span>
+        <span className="min-w-0 flex-1 text-left">
+          <span className={`block text-[19px] font-extrabold leading-tight tracking-tight ${block.titleClassName ?? ''}`}>
+            {block.title}
+          </span>
+          <span className={`mt-0.5 block text-[13px] font-medium leading-snug ${block.subtitleClassName ?? 'opacity-80'}`}>
+            {block.subtitle}
+          </span>
+        </span>
+        <ArrowUpRight className="h-5 w-5 shrink-0 opacity-70" aria-hidden="true" />
+      </>
+    );
+    const className = `flex w-full items-center gap-4 rounded-[26px] p-4 sm:p-5 ${block.className}`;
+
+    return (
+      <motion.div key={block.key} variants={itemVariants}>
+        {block.internal ? (
+          <motion.div whileHover={HOVER} whileTap={TAP}>
+            <Link to={block.url} className={className} aria-label={`${block.title} — ${block.subtitle}`}>
+              {inner}
+            </Link>
+          </motion.div>
+        ) : (
+          <motion.a
+            href={block.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            whileHover={HOVER}
+            whileTap={TAP}
+            className={className}
+            aria-label={`${block.title} — ${block.subtitle}`}
+          >
+            {inner}
+          </motion.a>
+        )}
+        {block.key === 'spotify' && alsoOn.length > 0 && (
+          <p className="mt-2 text-center text-[13px] font-medium text-[#f7e8d5]/70">
+            {t('zenlink.also_on')}{' '}
+            {alsoOn.map((item, index) => (
+              <React.Fragment key={item.name}>
+                {index > 0 && <span aria-hidden="true"> · </span>}
+                <a
+                  href={item.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-[#f7e8d5] underline decoration-[#f5b942]/60 decoration-2 underline-offset-4"
+                >
+                  {item.name}
+                </a>
+              </React.Fragment>
+            ))}
+          </p>
+        )}
+      </motion.div>
+    );
+  };
+
+// Canonical public address is /links (EN) and /pt/links (PT).
+  // Legacy /zenlink and /pt/links-zen redirect (replace) to it, no chain.
+  const normalizedPath = location.pathname.replace(/\/+$/, '') || '/';
+  if (normalizedPath === '/zenlink') return <Navigate to="/links" replace />;
+  if (normalizedPath === '/pt/links-zen') return <Navigate to="/pt/links" replace />;
 
   return (
     <>
       <HeadlessSEO
         title="Zen Link | Zen Eyer"
-        description="Página oficial de links de Zen Eyer para Instagram bio."
+        description={t('zenlink.seo_description')}
         url={`${artist.site.baseUrl}${getLocalizedRoute('zenlink', lang)}`}
         image="/images/og/zen-eyer-support-og.jpg"
         imageAlt={t('og.image_alt.zenlink')}
         robots="noindex, follow"
       />
 
-      <main className="min-h-screen bg-transparent text-zinc-100 font-sans selection:bg-primary/30">
-        <div className="mx-auto flex min-h-screen w-full max-w-md flex-col px-4 pb-10 pt-8">
-          <motion.header
-            initial={HEADER_INITIAL}
-            animate={HEADER_ANIMATE}
-            className="mb-6"
-          >
-            <div className="relative rounded-3xl border border-primary/30 bg-gradient-to-br from-primary/10 via-primary/5 to-transparent p-5 shadow-xl backdrop-blur-xl">
-              <div className="absolute -right-2 -top-2 rounded-full border border-primary/40 bg-zinc-950/90 px-2.5 py-1 text-[11px] font-medium text-primary-light">
-                Link na Bio ⚡
-              </div>
+      {/* Standalone page: own warm "cremosidade" identity, not the site theme. */}
+      <main className="relative min-h-screen overflow-hidden bg-[#1d0f14] font-sans text-[#fff7ea] selection:bg-[#f5b942]/40">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+          <div className="absolute -top-32 left-1/2 h-96 w-96 -translate-x-1/2 rounded-full bg-[#ec4899]/25 blur-3xl" />
+          <div className="absolute -left-24 top-1/3 h-72 w-72 rounded-full bg-[#f5b942]/20 blur-3xl" />
+          <div className="absolute -right-24 bottom-0 h-80 w-80 rounded-full bg-[#7c3aed]/25 blur-3xl" />
+        </div>
 
-              <div className="flex items-center gap-4">
-                <div className="relative h-20 w-20 flex-shrink-0">
-                  <div className="absolute inset-0 rounded-2xl bg-gradient-to-tr from-primary to-primary-light animate-pulse blur-sm opacity-50" />
-                  <img
-                    src={`${artist.site.baseUrl}/images/zen-eyer-profile.jpg`}
-                    alt={artist.identity.stageName}
-                    className="relative h-20 w-20 rounded-2xl border border-border/20 object-cover"
-                    loading="eager"
-                    decoding="sync"
-                    width="80"
-                    height="80"
-                    onError={(e) => { e.currentTarget.src = `${artist.site.baseUrl}/images/zen-eyer-og-image.png`; }}
-                  />
-                </div>
-
-                <div className="min-w-0">
-                  <h1 className="truncate text-2xl font-black tracking-tight text-text uppercase italic">
-                    {artist.identity.stageName}
-                  </h1>
-                  <p className="text-sm text-zinc-200/90">{artist.identity.fullName}</p>
-                </div>
-              </div>
-
-              {artist.philosophy.slogan && (
-                <p className="mt-4 rounded-xl border border-border/5 bg-background/40 px-3 py-2 text-sm italic text-zinc-300 leading-relaxed font-light">
-                  &ldquo;{artist.philosophy.slogan}&rdquo;
-                </p>
-              )}
+        <motion.div
+          variants={containerVariants}
+          initial="hidden"
+          animate="visible"
+          className="relative mx-auto flex min-h-screen w-full max-w-md flex-col px-5 pb-10 pt-10"
+        >
+          <motion.header variants={itemVariants} className="mb-7 text-center">
+            <div className="relative mx-auto mb-4 h-28 w-28">
+              <div aria-hidden="true" className="absolute -inset-1.5 rounded-full bg-gradient-to-tr from-[#f5b942] via-[#ec4899] to-[#7c3aed] opacity-90 blur-[6px]" />
+              <img
+                src={`${artist.site.baseUrl}/images/zen-eyer-profile.jpg`}
+                alt={artist.identity.stageName}
+                className="relative h-28 w-28 rounded-full border-4 border-[#1d0f14] object-cover"
+                loading="eager"
+                decoding="sync"
+                width="112"
+                height="112"
+                onError={(e) => { e.currentTarget.src = `${artist.site.baseUrl}/images/zen-eyer-og-image.png`; }}
+              />
+              <span className="absolute -bottom-1 -right-1 flex h-9 w-9 items-center justify-center rounded-full bg-[#f5b942] text-[#3d2403] ring-4 ring-[#1d0f14]">
+                <Play className="ml-0.5 h-4 w-4 fill-current" aria-hidden="true" />
+              </span>
             </div>
+            <h1 className="text-4xl font-black uppercase italic tracking-tight">
+              {artist.identity.stageName}
+            </h1>
+            <p className="mx-auto mt-2 max-w-[19rem] text-[15px] font-medium leading-snug text-[#f7e8d5]/85">
+              {t('zenlink.tagline')}
+            </p>
           </motion.header>
 
-          {microFacts.length > 0 && (
-            <motion.section
-              initial={MICROFACTS_INITIAL}
-              animate={MICROFACTS_ANIMATE}
-              className="mb-6 flex gap-2"
-            >
-              {microFacts.map((fact) => (
-                <div key={fact.label} className="flex items-center gap-2 rounded-xl border border-border/10 bg-background/20 px-3 py-2 text-xs text-zinc-300 backdrop-blur-md">
-                  <span className="text-primary">{fact.icon}</span>
-                  <span className="truncate">{fact.label}</span>
-                </div>
-              ))}
-            </motion.section>
-          )}
-
-          <section className="space-y-3">
-            <SmartMusicCard platforms={MUSIC_PLATFORMS} />
-            {MAIN_LINKS.map((link) => {
-              const InnerContent = (
-                <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-background/60 border border-border/5 text-primary">
-                    {link.icon}
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <p className="truncate text-base font-bold text-text tracking-tight">{link.title}</p>
-                    <p className="truncate text-xs text-zinc-500 group-hover:text-zinc-400 transition-colors">{link.subtitle}</p>
-                  </div>
-                  <ArrowUpRight className="h-4 w-4 shrink-0 text-zinc-600 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-primary" />
-                </div>
-              );
-              
-              const className = `group block rounded-2xl border p-4 transition-all duration-300 ${link.highlight
-                  ? 'border-primary/40 bg-gradient-to-r from-primary/15 to-transparent hover:border-primary/60 shadow-lg shadow-primary/5'
-                  : 'border-border/5 bg-background/20 hover:bg-background/40 hover:border-border/20'
-                  }`;
-
-              if (link.internal) {
-                return (
-                  <motion.div
-                    key={link.title}
-                    initial={LINK_INITIAL}
-                    animate={LINK_ANIMATE}
-                    transition={LINK_TRANSITION}
-                    whileTap={BUTTON_WHILE_TAP}
-                  >
-                    <Link to={link.url} className={className}>
-                      {InnerContent}
-                    </Link>
-                  </motion.div>
-                );
-              }
-
-              return (
-                <motion.a
-                  key={link.title}
-                  href={link.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  initial={LINK_INITIAL}
-                  animate={LINK_ANIMATE}
-                  transition={LINK_TRANSITION}
-                  whileTap={BUTTON_WHILE_TAP}
-                  className={className}
-                >
-                  {InnerContent}
-                </motion.a>
-              );
-            })}
+          <section className="space-y-3.5" aria-label={t('zenlink.listen_now')}>
+            {blocks.map(renderBlock)}
           </section>
 
-          <motion.footer
-            initial={FOOTER_INITIAL}
-            animate={FOOTER_ANIMATE}
-            className="mt-8 space-y-3"
+          <motion.nav
+            variants={itemVariants}
+            className="mt-7 flex flex-wrap items-center justify-center gap-2"
+            aria-label={t('zenlink.booking_title')}
           >
+            {discreetLinks.map((link) => {
+              const pillClass = 'inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-[13px] font-semibold text-[#f7e8d5]/90 backdrop-blur transition hover:bg-white/10';
+              return link.internal ? (
+                <Link key={link.key} to={link.url} className={pillClass}>
+                  {link.icon}
+                  {link.label}
+                </Link>
+              ) : (
+                <a key={link.key} href={link.url} target="_blank" rel="noopener noreferrer" className={pillClass}>
+                  {link.icon}
+                  {link.label}
+                </a>
+              );
+            })}
+          </motion.nav>
+
+          <motion.footer variants={itemVariants} className="mt-auto pt-10 text-center">
             <a
               href={artist.site.baseUrl}
-              className="flex items-center justify-center gap-2 rounded-xl border border-border/5 bg-background/50 px-4 py-3 text-xs text-zinc-400 hover:text-text transition-all"
+              className="text-[13px] font-semibold text-[#f7e8d5]/60 underline decoration-white/20 underline-offset-4 transition hover:text-[#f7e8d5]"
             >
-              <Sparkles className="h-4 w-4 text-amber-400" />
-              Website Oficial: {artist.site.baseUrl.replace('https://', '')}
+              {artist.site.baseUrl.replace('https://', '')}
             </a>
+            <p className="mt-2 text-xs italic text-[#f7e8d5]/45">{t('zenlink.footer_slogan')}</p>
           </motion.footer>
-        </div>
+        </motion.div>
       </main>
     </>
   );
 };
 
-// ⚡ Bolt: Wrapped with React.memo to prevent unnecessary React reconciliation loops when parent layout components (like routers) trigger render cycles.
 export const ZenLinkPage = React.memo(ZenLinkPageComponent);

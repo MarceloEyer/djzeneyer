@@ -88,7 +88,13 @@
       "take_quiz_at": "Take the quiz at:",
       "copied": "Link copied!",
       "meta_title": "Zouk Persona Quiz | {{stageName}}",
-      "meta_desc": "Who are you on the dance floor? Take the Zouk Persona Quiz to find out if you're a Lambadeiro, Technician, or the Creamy One!"
+      "meta_desc": "Who are you on the dance floor? Take the Zouk Persona Quiz to find out if you're a Lambadeiro, Technician, or the Creamy One!",
+      "share_story": "Share to Stories",
+      "download_story": "Download image",
+      "copy_text": "Copy text",
+      "story_kicker": "Zouk Persona Quiz",
+      "story_slogan": "Haste is the enemy of creaminess.",
+      "story_cta": "Find your persona — take the quiz"
     }
   }
 }

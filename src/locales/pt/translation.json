@@ -27,15 +27,18 @@
     "toggle_menu": "Alternar menu"
   },
   "countries": {
-    "australia": "Austrália",
-    "brazil": "Brasil",
-    "canada": "Canadá",
-    "germany": "Alemanha",
-    "netherlands": "Países Baixos",
-    "portugal": "Portugal",
-    "spain": "Espanha",
-    "switzerland": "Suíça",
-    "united_states": "Estados Unidos"
+    "Brazil": "Brasil",
+    "Netherlands": "Holanda",
+    "United States": "Estados Unidos",
+    "Germany": "Alemanha",
+    "Spain": "Espanha",
+    "France": "França",
+    "Portugal": "Portugal",
+    "Italy": "Itália",
+    "United Kingdom": "Reino Unido",
+    "Australia": "Austrália",
+    "Canada": "Canadá",
+    "Japan": "Japão"
   },
   "carousel": {
     "previous": "Produtos anteriores",
@@ -352,9 +355,9 @@
   "zenlink": {
     "listen_now": "Ouça Agora",
     "choose_platform": "Escolha sua plataforma",
-    "seo_description": "Conecte-se com Zen Eyer — DJ de Brazilian Zouk e vencedor de Best DJ Performance e Best Remix no Campeonato Internacional de DJs de Zouk de 2022. Ouça, reserve e siga a cremosidade!",
-    "soundcloud_subtitle": "Sets e Remixes",
-    "YouTube_subtitle": "Live sets e tutoriais",
+    "seo_description": "Zen Eyer — DJ de Brazilian Zouk. Ouça no Spotify, baixe tracks gratuitas, ouça sets longos no SoundCloud e faça o Quiz de Persona do Zouk. A pressa é inimiga da cremosidade.",
+    "soundcloud_subtitle": "Sets longos pra dançar colado",
+    "YouTube_subtitle": "Remixes e sets ao vivo",
     "book_title": "Contrate-me",
     "book_subtitle": "Festival, congressos e eventos privados",
     "shop_subtitle": "Merchandising e tracks exclusivas",
@@ -363,18 +366,25 @@
     "events_title": "Zen Eyer: Eventos de Zouk Brasileiro",
     "events_subtitle": "Acompanhe minha agenda mundial",
     "hero_subtitle": "DJ de Zouk Brasileiro e vencedor em duas categorias",
-    "quiz_title": "Quiz: Qual seu Persona?",
-    "quiz_subtitle": "Descubra quem é você no zouk",
+    "quiz_title": "Quiz: quem é você na pista?",
+    "quiz_subtitle": "2 minutos, compartilhe o resultado",
     "booking_subtitle": "Festivais, congressos e eventos privados",
-    "booking_title": "Contrate-me",
+    "booking_title": "Contratar Zen Eyer",
     "contact_direct": "Booking e contato",
-    "spotify_subtitle": "Ouça minhas músicas",
-    "spotify_title": "Spotify",
+    "spotify_subtitle": "Remixes e originais de Brazilian Zouk",
+    "spotify_title": "Ouvir no Spotify",
     "micro_champion": "Best DJ Performance + Best Remix",
     "micro_island": "Campeonato Internacional de DJs de Zouk de 2022",
     "micro_years_label": "anos de pista",
     "whatsapp_message": "Olá Zen! Vi seu link na bio.",
-    "subtitle": "DJ e produtor de Zouk Brasileiro"
+    "subtitle": "DJ e produtor de Zouk Brasileiro",
+    "tagline": "Zouk não é corrida. A pressa é inimiga da cremosidade.",
+    "grab_title": "Downloads gratuitos — Grab & Go",
+    "grab_subtitle": "Tracks e edições, download direto",
+    "soundcloud_title": "Sets no SoundCloud",
+    "youtube_title": "Assistir no YouTube",
+    "also_on": "Também no",
+    "footer_slogan": "A pressa é inimiga da cremosidade."
   },
   "events_add_google": "Adicionar à Agenda",
   "social": {
@@ -878,17 +888,17 @@
     }
   },
   "not_found": {
-      "kicker": "Perdido na pista",
-      "title": "Esse link saiu do ritmo",
-      "description": "A página que você está procurando não existe.",
-      "text": "A página que você procurava pode ter sido remixada, renomeada ou movida para outra frequência. Escolha um novo caminho e a música continua.",
-      "home": "Início",
-      "music": "Música",
-      "events": "Eventos",
-      "links": "Links Oficiais",
-      "tribe": "Zen Tribe",
-      "cta": "Voltar para o Início"
-    },
+    "kicker": "Perdido na pista",
+    "title": "Esse link saiu do ritmo",
+    "description": "A página que você está procurando não existe.",
+    "text": "A página que você procurava pode ter sido remixada, renomeada ou movida para outra frequência. Escolha um novo caminho e a música continua.",
+    "home": "Início",
+    "music": "Música",
+    "events": "Eventos",
+    "links": "Links Oficiais",
+    "tribe": "Zen Tribe",
+    "cta": "Voltar para o Início"
+  },
   "presskit": {
     "download_page_title": "Press Kit em PDF",
     "download_page_desc": "Download direto do press kit oficial de Zen Eyer em PDF.",
@@ -1225,19 +1235,5 @@
   "tickets": {
     "tbd": "A definir",
     "location_online_tbd": "Online/a definir"
-  },
-  "countries": {
-    "Brazil": "Brasil",
-    "Netherlands": "Holanda",
-    "United States": "Estados Unidos",
-    "Germany": "Alemanha",
-    "Spain": "Espanha",
-    "France": "França",
-    "Portugal": "Portugal",
-    "Italy": "Itália",
-    "United Kingdom": "Reino Unido",
-    "Australia": "Austrália",
-    "Canada": "Canadá",
-    "Japan": "Japão"
   }
 }
