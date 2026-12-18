@@ -7,12 +7,15 @@ Este é o **Mapa Mestre** de contexto do repositório. Todos os agentes de IA de
 A precedência de informação segue esta ordem (do topo para a base):
 
 1. **Código Real** (Verdade absoluta em tempo de execução)
-2. **Este arquivo (`AI_CONTEXT_INDEX.md`)** (Mapa mestre)
-3. **`.agents/GUIDELINES.md`** (Leis técnicas e de comportamento)
-4. **`.context/IDENTITY.md`** (Autoridade de marca e branding)
-5. **`.context/*.md`** (Conhecimento técnico de domínio)
-6. **`LEARNINGS.md`** (Memória operacional e anti-erros)
-7. **`.human/TASK_LIST.md`** (Backlog e solicitações humanas)
+2. **`AGENTS.md`** (Regras operacionais obrigatórias de todos os agentes)
+3. **Este arquivo (`AI_CONTEXT_INDEX.md`)** (Mapa mestre)
+4. **`.context/CANONICAL_FACTS.md`** (Fatos públicos e guardrails — SSOT factual)
+5. **`.agents/GUIDELINES.md`** (Leis técnicas e de comportamento)
+6. **`.context/IDENTITY.md`** (Autoridade de marca e branding)
+7. **`.context/*.md`** (Conhecimento técnico de domínio)
+8. **`LEARNINGS.md`** (Memória operacional e anti-erros)
+9. **`.human/`** (Ações humanas e marketing — índice em `.human/README.md`)
+10. **`docs/`** (Documentação humana — índice em `docs/README.md`)
 
 ```mermaid
 graph TD
@@ -42,6 +45,7 @@ graph TD
 
 ### 1. `.context/` (Conhecimento Técnico e de Marca)
 
+- **`CANONICAL_FACTS.md`**: SSOT factual — países, prêmios, BPM, gêneros, setup, números públicos permitidos/proibidos e guardrails (scripts conservadores, nada externo sem "pode enviar").
 - **`IDENTITY.md`**: SSOT para Branding, Nomes, Alias e Pronúncia.
 - **`PRONUNCIATION.md`**: SSOT específico para pronúncia, voz, desambiguação fonética e limites de uso de erros como `Zen Ayer`.
 - **`ARCHITECTURE.md`**: Visão geral do sistema (React + WordPress Headless + SSG + AI discovery).
@@ -61,21 +65,25 @@ graph TD
 
 ### 3. `.human/` (Interface Humana)
 
+- **`README.md`**: Índice da pasta — separa o que está vivo do que é histórico datado.
 - **`TASK_LIST.md`**: Backlog de tarefas que exigem intervenção humana.
-- **`MARKETING_OVERVIEW.md`**: Estratégia de SEO, Voz e Branding.
-- **Auditorias e handoffs**: Arquivos datados para decisões humanas, histórico e trilhas off-repo. Handoffs e audits antigos (superseded) ficam em `.human/archive/`.
+- **`MARKETING_OVERVIEW.md`** e **`marketing/`**: Estratégia de SEO, voz, branding e planos de marketing.
+- **Auditorias e handoffs**: Arquivos datados são retrato do momento, não instrução vigente. Superseded vai para `.human/archive/` (ou `marketing/archive/`), sem apagar histórico.
 
 ### 4. Memória e Histórico
 
 - **`LEARNINGS.md`**: Log de erros cometidos e lições para não repetir.
-- **`docs/archive/`**: Documentação legada (apenas para referência histórica).
+- **`docs/`**: Documentação humana com índice próprio (`docs/README.md`); documentos datados são retrato, não instrução vigente.
 
 ---
 
 ## 🚦 Regras de Ouro para Agentes
 
 - **GitHub-first:** Para economizar tokens de agentes, preferir PR pequeno + GitHub Actions/serviços conectados. Não rodar build, teste, Lighthouse, Composer, auditorias amplas ou benchmarks localmente sem pedido explícito. Usar `Maintenance Audit` para auditorias sob demanda.
-- **Não Invente:** Se a informação de branding não estiver em `.context/IDENTITY.md`, pergunte.
+- **Não Invente:** Fato público vem de `.context/CANONICAL_FACTS.md`; branding, de `.context/IDENTITY.md`. Se não estiver lá, pergunte.
+- **Números públicos:** Spotify (retrospectiva 2026) não se divulga; YouTube via Zouk Music aguarda confirmação do Marcelo. Ver CANONICAL_FACTS.
+- **Scripts conservadores:** automação em conta gratuita em ritmo fixo bem abaixo do limite, sem subir sozinha, parando ao primeiro freio do serviço.
+- **Nada externo sem aprovação:** rascunho completo + "pode enviar" explícito do Marcelo antes de qualquer envio.
 - **SafeUrl:** Sempre use fallback explícito: `safeUrl(url, '/fallback.svg')` para imagens, `safeUrl(url, '/')` para links. Nunca `safeUrl(url) || fallback`.
 - **GamiPress:** Use `array_values()` antes de acessar `[0]` em arrays de tipos de pontos/ranks.
 - **artistData keys:** `social.YouTube` e `social.YouTubeMusic` usam Y e T maiúsculos. Variantes lowercase não existem no objeto.
