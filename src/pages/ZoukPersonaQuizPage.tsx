@@ -8,7 +8,6 @@ import {
 import { HeadlessSEO } from '../components/HeadlessSEO';
 import { ARTIST } from '../data/artistData';
 import { getLocalizedRoute, normalizeLanguage } from '../config/routes';
-import { LanguageSelector } from '../components/Layout/Navbar/NavbarComponents';
 import patternSvg from '../assets/images/pattern.svg';
 import { logger } from '../lib/logger';
 
@@ -461,10 +460,6 @@ const ZoukPersonaQuizPage: React.FC = () => {
           className="absolute inset-0 opacity-10 z-0 pointer-events-none"
           style={{ backgroundImage: `url(${patternSvg})` }}
         />
-
-        <div className="absolute right-4 top-4 z-20 md:hidden">
-          <LanguageSelector />
-        </div>
 
         <div className="relative z-10 w-full max-w-2xl py-6">
           <AnimatePresence mode="wait">

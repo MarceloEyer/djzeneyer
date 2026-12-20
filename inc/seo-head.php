@@ -108,7 +108,9 @@ add_action('wp_head', function () {
         ],
     ];
 
-    echo '<meta name="description" content="' . esc_attr($website_description) . '">' . "\n";
+    // No generic meta description here: the prerender/Helmet output owns the
+    // per-page description. A generic one emitted first was being picked up
+    // instead of each page's own description (e.g. the quiz).
     echo '<link rel="canonical" href="' . esc_url($canonical) . '">' . "\n";
     echo '<script type="application/ld+json">' . wp_json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . '</script>' . "\n";
 }, 2);

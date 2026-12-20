@@ -353,6 +353,9 @@ export const HeadlessSEO = React.memo<HeadlessSEOProps>(({
       finalSchema = {
         '@context': 'https://schema.org',
         '@graph': [
+          // WebPage first: extractors that read the first description in the
+          // graph must get this page's description, not the MusicGroup's.
+          webPageSchema,
           ...(isHomepage ? [
             {
               '@type': 'WebSite',
@@ -367,7 +370,6 @@ export const HeadlessSEO = React.memo<HeadlessSEOProps>(({
           ] : [
             MUSICGROUP_SCHEMA
           ]),
-          webPageSchema,
           ...dynamicGraph
         ],
       };
@@ -395,8 +397,8 @@ export const HeadlessSEO = React.memo<HeadlessSEOProps>(({
       finalSchema = shouldNoIndex ? webPageSchema : {
         '@context': 'https://schema.org',
         '@graph': [
-          MUSICGROUP_SCHEMA,
           webPageSchema,
+          MUSICGROUP_SCHEMA,
         ],
       };
     }
