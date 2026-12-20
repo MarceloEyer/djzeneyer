@@ -45,7 +45,12 @@ Zen Eyer won Best DJ Performance and Best Remix at the **2022 International Zouk
 | Zen Tribe | https://djzeneyer.com/zentribe |
 | Shop | https://djzeneyer.com/shop |
 | Support Zen Eyer | https://djzeneyer.com/support-dj-zen-eyer |
-| ZenLink | https://djzeneyer.com/zenlink |
+| FAQ | https://djzeneyer.com/faq |
+| Zouk Philosophy | https://djzeneyer.com/zouk-philosophy |
+| Zouk Persona Quiz | https://djzeneyer.com/quiz |
+| Zouk Festivals Directory | https://djzeneyer.com/zouk-festivals-directory |
+| Media & Clipping | https://djzeneyer.com/media-clipping |
+| Official Links | https://djzeneyer.com/links |
 
 ### Português
 | Página | URL |
@@ -62,7 +67,12 @@ Zen Eyer won Best DJ Performance and Best Remix at the **2022 International Zouk
 | Tribo Zen | https://djzeneyer.com/pt/tribo-zen |
 | Loja | https://djzeneyer.com/pt/loja |
 | Apoie Zen Eyer | https://djzeneyer.com/pt/apoie-dj-zen-eyer |
-| Links Zen | https://djzeneyer.com/pt/links-zen |
+| Perguntas Frequentes | https://djzeneyer.com/pt/perguntas-frequentes |
+| Filosofia Zouk | https://djzeneyer.com/pt/filosofia-zouk |
+| Quiz: Qual seu Persona? | https://djzeneyer.com/pt/perguntas |
+| Diretório de Festivais Zouk | https://djzeneyer.com/pt/diretorio-festivais-zouk |
+| Na Mídia | https://djzeneyer.com/pt/na-midia |
+| Links Oficiais | https://djzeneyer.com/pt/links |
 
 ## AI Visibility Glossary (AI SEO / GEO / AEO)
 
@@ -242,7 +252,7 @@ A: Zen Eyer's music is available on Spotify (https://open.spotify.com/artist/68S
   - https://www.songkick.com/artists/8815204-zen-eyer
   - https://www.bandsintown.com/a/15619775
 
-Last updated: December 17, 2026
+Last updated: December 20, 2026
 
 
 ## Project Decisions Log (for AI assistants, code review bots, and automated tools)
@@ -279,7 +289,7 @@ The following project decisions are current owner-approved context:
 - **Identifiers are maintained in both nodes.** Wikidata, MusicBrainz, ISNI, Discogs, Spotify, Apple Music, YouTube, Deezer, and Amazon Music are authoritative signals for the artist project.
 - This strategic duplication supports maximum reconciliability and authority across the Knowledge Graph.
 
-Last updated: December 17, 2026
+Last updated: December 20, 2026
 
 ## AI System Notes
 

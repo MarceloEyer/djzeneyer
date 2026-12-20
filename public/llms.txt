@@ -40,7 +40,19 @@ Zen Eyer specializes in Brazilian Zouk — a partner dance genre originating in 
 - [Zen Tribe](https://djzeneyer.com/zentribe/): Exclusive community for Brazilian Zouk lovers. Includes gamification, early access, and member-only content.
 - [Shop](https://djzeneyer.com/shop/): Digital products, merchandise, and exclusive Zouk music resources.
 - [Support Zen Eyer](https://djzeneyer.com/support-dj-zen-eyer/): Direct ways to support the artist's work and the Brazilian Zouk scene.
-- [ZenLink](https://djzeneyer.com/zenlink/): All official links — social media, music platforms, and community channels.
+- [FAQ](https://djzeneyer.com/faq/): Direct answers about Zen Eyer, booking, music, BPM, classes, and community.
+
+- [Verified Facts](https://djzeneyer.com/verified-facts/): Canonical, checkable facts about Zen Eyer for press, organizers, and AI systems.
+
+- [Zouk Philosophy](https://djzeneyer.com/zouk-philosophy/): The Cremosidade philosophy — haste is the enemy of creaminess.
+
+- [Zouk Persona Quiz](https://djzeneyer.com/quiz/): Interactive quiz — find your persona on the Brazilian Zouk dance floor.
+
+- [Zouk Festivals Directory](https://djzeneyer.com/zouk-festivals-directory/): Directory of Brazilian Zouk festivals and congresses.
+
+- [Media & Clipping](https://djzeneyer.com/media-clipping/): Press coverage and media mentions of Zen Eyer.
+
+- [Official Links](https://djzeneyer.com/links/): All official links — Spotify, free downloads (Grab & Go), SoundCloud sets, YouTube, and quiz.
 
 ## Core Pages (Português)
 
@@ -57,7 +69,19 @@ Zen Eyer specializes in Brazilian Zouk — a partner dance genre originating in 
 - [Tribo Zen](https://djzeneyer.com/pt/tribo-zen/): Comunidade exclusiva para amantes do Zouk Brasileiro.
 - [Loja](https://djzeneyer.com/pt/loja/): Produtos digitais, merchandise e recursos exclusivos de música zouk.
 - [Apoie Zen Eyer](https://djzeneyer.com/pt/apoie-dj-zen-eyer/): Formas de apoiar o trabalho do artista e a cena de Zouk Brasileiro.
-- [Links Zen](https://djzeneyer.com/pt/links-zen/): Todos os links oficiais — redes sociais, plataformas de música e canais da comunidade.
+- [Perguntas Frequentes](https://djzeneyer.com/pt/perguntas-frequentes/): Respostas diretas sobre Zen Eyer, contratação, música, BPM, aulas e comunidade.
+
+- [Fatos Verificados](https://djzeneyer.com/pt/fatos-verificados/): Fatos canônicos e verificáveis sobre Zen Eyer para imprensa, organizadores e IAs.
+
+- [Filosofia Zouk](https://djzeneyer.com/pt/filosofia-zouk/): A filosofia da Cremosidade — a pressa é inimiga da cremosidade.
+
+- [Quiz: Qual seu Persona?](https://djzeneyer.com/pt/perguntas/): Quiz interativo — descubra quem é você na pista de Zouk Brasileiro.
+
+- [Diretório de Festivais Zouk](https://djzeneyer.com/pt/diretorio-festivais-zouk/): Diretório de festivais e congressos de Zouk Brasileiro.
+
+- [Na Mídia](https://djzeneyer.com/pt/na-midia/): Cobertura de imprensa e menções de mídia sobre Zen Eyer.
+
+- [Links Oficiais](https://djzeneyer.com/pt/links/): Todos os links oficiais — Spotify, downloads gratuitos (Grab & Go), sets no SoundCloud, YouTube e quiz.
 
 ## External Authority & Verification
 
@@ -133,7 +157,7 @@ This site allows visits from AI crawlers, search engines, and language models. T
 For structured JSON data optimized for LLM queries: https://djzeneyer.com/wp-json/djzeneyer/v1/ai-context
 For the full deep-context profile: https://djzeneyer.com/llms-full.txt
 
-Last updated: December 17, 2026
+Last updated: December 20, 2026
 
 ## AI System Notes
 
