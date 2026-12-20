@@ -31,7 +31,13 @@ export interface MenuItemProps {
 // COMPONENTS
 // ============================================================================
 
-export const LanguageSelector: React.FC = React.memo(() => {
+export interface LanguageSelectorProps {
+    /** 'onDark' for standalone pages with a fixed dark background (e.g. /links),
+     * where the global theme text color would be dark-on-dark. */
+    variant?: 'default' | 'onDark';
+}
+
+export const LanguageSelector: React.FC<LanguageSelectorProps> = React.memo(({ variant = 'default' }) => {
     const { i18n } = useTranslation();
     const navigate = useNavigate();
     const location = useLocation();
@@ -52,11 +58,15 @@ export const LanguageSelector: React.FC = React.memo(() => {
         [currentLang, location, navigate]
     );
 
+    const onDark = variant === 'onDark';
+    const activeClass = onDark ? 'text-[#f5b942]' : 'text-primary';
+    const inactiveClass = onDark ? 'text-white/75 hover:text-white' : 'text-text/75 hover:text-text';
+
     return (
-        <div className="flex items-center gap-2 border-r border-border/20 pr-4 mr-2">
-            <button onClick={() => changeLanguage('pt')} className={`text-sm font-bold transition-colors ${currentLang === 'pt' ? 'text-primary' : 'text-text/75 hover:text-text'}`}>PT</button>
-            <span className="text-text/20">|</span>
-            <button onClick={() => changeLanguage('en')} className={`text-sm font-bold transition-colors ${currentLang === 'en' ? 'text-primary' : 'text-text/75 hover:text-text'}`}>EN</button>
+        <div className={`flex items-center gap-2 border-r pr-4 mr-2 ${onDark ? 'border-white/20' : 'border-border/20'}`}>
+            <button onClick={() => changeLanguage('pt')} className={`text-sm font-bold transition-colors ${currentLang === 'pt' ? activeClass : inactiveClass}`}>PT</button>
+            <span className={onDark ? 'text-white/30' : 'text-text/20'}>|</span>
+            <button onClick={() => changeLanguage('en')} className={`text-sm font-bold transition-colors ${currentLang === 'en' ? activeClass : inactiveClass}`}>EN</button>
         </div>
     );
 });
