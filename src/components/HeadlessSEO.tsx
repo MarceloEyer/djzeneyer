@@ -349,12 +349,19 @@ export const HeadlessSEO = React.memo<HeadlessSEOProps>(({
       ...speakableSpec,
     };
 
+    // Reference the MusicGroup by @id only on non-homepage routes. Embedding
+    // the full node put its generic English description in every page's graph,
+    // and extractors surfaced that instead of the page's own description
+    // (e.g. the quiz in both languages), even with WebPage first.
+    const musicGroupReference = {
+      '@type': 'MusicGroup',
+      '@id': `${baseUrl}/#musicgroup`,
+    };
+
     if (dynamicGraph && dynamicGraph.length > 0) {
       finalSchema = {
         '@context': 'https://schema.org',
         '@graph': [
-          // WebPage first: extractors that read the first description in the
-          // graph must get this page's description, not the MusicGroup's.
           webPageSchema,
           ...(isHomepage ? [
             {
@@ -368,7 +375,7 @@ export const HeadlessSEO = React.memo<HeadlessSEOProps>(({
             ARTIST_SCHEMA_BASE,
             MUSICGROUP_SCHEMA
           ] : [
-            MUSICGROUP_SCHEMA
+            musicGroupReference
           ]),
           ...dynamicGraph
         ],
@@ -398,7 +405,7 @@ export const HeadlessSEO = React.memo<HeadlessSEOProps>(({
         '@context': 'https://schema.org',
         '@graph': [
           webPageSchema,
-          MUSICGROUP_SCHEMA,
+          musicGroupReference,
         ],
       };
     }
