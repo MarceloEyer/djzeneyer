@@ -38,6 +38,7 @@ import HomePage from '../pages/HomePage';
 
 // Demais páginas são lazy loaded
 const AboutPage = lazyWithRetry(() => import('../pages/AboutPage'), 'route:about');
+const PhilosophyPage = lazyWithRetry(() => import('../pages/PhilosophyPage'), 'route:philosophy');
 const EventsPage = lazyWithRetry(() => import('../pages/EventsPage'), 'route:events');
 const MusicPage = lazyWithRetry(() => import('../pages/MusicPage'), 'route:music');
 const ZenTribePage = lazyWithRetry(() => import('../pages/ZenTribePage'), 'route:zentribe');
@@ -239,7 +240,7 @@ export const ROUTES_CONFIG: RouteConfig[] = [
   // Philosophy
   {
     key: 'philosophy',
-    component: AboutPage,
+    component: PhilosophyPage,
     paths: { en: slug('philosophy', 'en') as string, pt: slug('philosophy', 'pt') as string },
   },
 

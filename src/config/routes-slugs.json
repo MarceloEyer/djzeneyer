@@ -29,9 +29,7 @@
         {
             "key": "philosophy",
             "en": "zouk-philosophy",
-            "pt": "filosofia-zouk",
-            "excludeFromSitemap": true,
-            "excludeFromPrerender": true
+            "pt": "filosofia-zouk"
         },
         {
             "key": "zentribe",
