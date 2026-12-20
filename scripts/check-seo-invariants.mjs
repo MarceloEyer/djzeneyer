@@ -70,6 +70,17 @@ for (const resource of publicAiResources) {
   }
 }
 
+// Non-homepage graphs must reference the MusicGroup by @id only. Embedding
+// the full node surfaced its generic English description instead of each
+// page's own description in extractors (quiz PT/EN, FAQ).
+const headlessSeo = read('src/components/HeadlessSEO.tsx');
+if (!headlessSeo.includes('musicGroupReference')) {
+  failures.push('src/components/HeadlessSEO.tsx: non-homepage schema must reference the MusicGroup by @id (musicGroupReference)');
+}
+if (/\[\s*MUSICGROUP_SCHEMA\s*\]/.test(headlessSeo) || /webPageSchema,\s*MUSICGROUP_SCHEMA/.test(headlessSeo)) {
+  failures.push('src/components/HeadlessSEO.tsx: full MUSICGROUP_SCHEMA must not be embedded in non-homepage graphs');
+}
+
 const llmsFull = read('public/llms-full.txt');
 if (!llmsFull.includes('2022 International Zouk DJ Championship')) {
   failures.push('public/llms-full.txt: canonical championship name is missing');
