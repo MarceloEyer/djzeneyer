@@ -335,7 +335,10 @@ const CheckoutPage: React.FC = () => {
                 )}
 
                 <div className="border-t border-border/10 pt-4">
-                  <CartTotals totals={cart?.totals} />
+                  <CartTotals
+                    totals={cart?.totals}
+                    pendingShippingLabel={cart?.needs_shipping ? t('common.checkout.shipping_pending') : undefined}
+                  />
                 </div>
 
                 <button

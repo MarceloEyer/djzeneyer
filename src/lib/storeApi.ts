@@ -12,8 +12,10 @@ const NONCE_ERRORS = ['woocommerce_rest_missing_nonce', 'woocommerce_rest_invali
 let storeNonce = '';
 
 const send = async (path: string, init: RequestInit): Promise<Response> => {
-  const headers: Record<string, string> = { ...(getAuthHeaders() as Record<string, string>) };
-  if (storeNonce) headers.Nonce = storeNonce;
+  // Os cabeçalhos de autenticação e o nonce prevalecem sobre os do chamador.
+  const headers = new Headers(init.headers);
+  new Headers(getAuthHeaders()).forEach((value, name) => headers.set(name, value));
+  if (storeNonce) headers.set('Nonce', storeNonce);
 
   const res = await fetch(buildApiUrl(`wc/store/v1/${path}`), {
     ...init,

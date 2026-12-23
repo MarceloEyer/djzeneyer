@@ -140,6 +140,7 @@
       "description": "Securely complete your purchase.",
       "billing": "Billing Details",
       "payment": "Payment Method",
+      "shipping_pending": "To be calculated",
       "summary": "Your Order",
       "place_order": "Place Order",
       "select_payment": "Please select a payment method.",

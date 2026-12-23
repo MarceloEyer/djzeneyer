@@ -171,6 +171,7 @@
       "description": "Finalize sua compra com segurança.",
       "billing": "Detalhes de Faturamento",
       "payment": "Método de Pagamento",
+      "shipping_pending": "A calcular",
       "summary": "Seu Pedido",
       "place_order": "Finalizar Pedido",
       "select_payment": "Por favor, selecione um método de pagamento.",

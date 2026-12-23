@@ -35,7 +35,7 @@ export const CartTotals: React.FC<CartTotalsProps> = ({ totals, pendingShippingL
       <div className="space-y-2 mb-4 text-sm">
         {row(t('common.cart.subtotal'), format(subtotal), 'cart-subtotal')}
         {discount > 0 && row(t('common.cart.discount'), `-${format(discount)}`, 'cart-discount')}
-        {fees > 0 && row(t('common.cart.fees'), format(fees), 'cart-fees')}
+        {fees !== 0 && row(t('common.cart.fees'), format(fees), 'cart-fees')}
         {hasShipping && row(t('common.cart.shipping'), format(shipping), 'cart-shipping')}
         {!hasShipping && pendingShippingLabel &&
           row(t('common.cart.shipping'), pendingShippingLabel, 'cart-shipping')}

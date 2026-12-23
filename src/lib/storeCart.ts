@@ -40,6 +40,7 @@ export const StoreCartSchema = z.looseObject({
   items_count: z.number().optional(),
   totals: CartTotalsSchema,
   needs_payment: z.boolean().optional(),
+  needs_shipping: z.boolean().optional(),
   payment_methods: z.array(z.string()).optional(),
   extensions: z
     .looseObject({
