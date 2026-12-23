@@ -250,7 +250,7 @@ add_action('rest_api_init', function () {
         }
 
         header('Access-Control-Allow-Methods: GET, POST, PUT, DELETE, OPTIONS');
-        header('Access-Control-Allow-Headers: Content-Type, Authorization, X-WP-Nonce');
+        header('Access-Control-Allow-Headers: Content-Type, Authorization, X-WP-Nonce, Nonce');
 
         if (($_SERVER['REQUEST_METHOD'] ?? '') === 'OPTIONS') {
             status_header(200);
@@ -259,6 +259,12 @@ add_action('rest_api_init', function () {
 
         return $served;
     }, 15);
+});
+
+// A Store API devolve o nonce no cabeçalho `Nonce`; origens cruzadas só o leem se exposto.
+add_filter('rest_exposed_cors_headers', static function (array $headers): array {
+    $headers[] = 'Nonce';
+    return $headers;
 });
 
 /**

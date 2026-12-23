@@ -45,7 +45,7 @@ class CORS_Handler {
             }
 
             header('Access-Control-Allow-Methods: GET, POST, PUT, DELETE, OPTIONS, PATCH');
-            header('Access-Control-Allow-Headers: Authorization, Content-Type, X-WP-Nonce, X-Requested-With');
+            header('Access-Control-Allow-Headers: Authorization, Content-Type, X-WP-Nonce, X-Requested-With, Nonce');
             header('Access-Control-Max-Age: 86400'); // 24 hours
 
             return $served;
@@ -67,7 +67,7 @@ class CORS_Handler {
 
         header('Vary: Origin');
         header('Access-Control-Allow-Methods: GET, POST, PUT, DELETE, OPTIONS, PATCH');
-        header('Access-Control-Allow-Headers: Authorization, Content-Type, X-WP-Nonce, X-Requested-With');
+        header('Access-Control-Allow-Headers: Authorization, Content-Type, X-WP-Nonce, X-Requested-With, Nonce');
         header('Access-Control-Max-Age: 86400');
 
         status_header(200);
