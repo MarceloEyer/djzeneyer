@@ -34,3 +34,17 @@ export const formatPriceVal = (price: string | number, locale: string, currency:
 
   return getCurrencyFormatter(locale, currency).format(numPrice);
 };
+
+/**
+ * Formata um valor da WooCommerce Store API: string inteira na menor unidade da moeda.
+ */
+export const formatStoreAmount = (
+  amount: string | number,
+  { currency_code, currency_minor_unit }: { currency_code: string; currency_minor_unit: number },
+  locale: string
+): string =>
+  getCurrencyFormatter(locale, currency_code).format(Number(amount) / 10 ** currency_minor_unit);
+
+/** Soma valores da Store API (strings na menor unidade); ausentes contam como zero. */
+export const sumStoreAmounts = (...amounts: Array<string | null | undefined>): number =>
+  amounts.reduce<number>((total, value) => total + Number(value ?? 0), 0);

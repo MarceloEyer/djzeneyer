@@ -127,6 +127,8 @@
       "qty": "Qty",
       "summary": "Order Summary",
       "subtotal": "Subtotal",
+      "discount": "Discount",
+      "fees": "Fees",
       "shipping": "Shipping",
       "shipping_calc": "Calculated at checkout",
       "total": "Total",

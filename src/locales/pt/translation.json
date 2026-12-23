@@ -158,6 +158,8 @@
       "qty": "Qtd",
       "summary": "Resumo do Pedido",
       "subtotal": "Subtotal",
+      "discount": "Desconto",
+      "fees": "Taxas",
       "shipping": "Frete",
       "shipping_calc": "Calculado no checkout",
       "total": "Total",

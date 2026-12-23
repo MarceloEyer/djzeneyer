@@ -2,20 +2,19 @@
 // All write operations — cart, profile, newsletter, subscription, interaction tracking.
 
 import { useMutation } from '@tanstack/react-query';
-import { buildApiUrl, getAuthHeaders } from '../config/api';
+import { buildApiUrl } from '../config/api';
 import { fetchWithAuthRetry } from '../lib/fetchWithAuthRetry';
+import { storeApiFetch } from '../lib/storeApi';
 import { invalidateQueries } from '../config/queryClient';
 import type { ProfileUpdatePayload } from './useAuthenticatedQueries';
 
 export const useAddToCartMutation = () =>
   useMutation({
+    // Sem reenvio automático: repetir o POST pode somar a quantidade duas vezes.
+    retry: false,
     mutationFn: async ({ productId, quantity }: { productId: number; quantity: number }) => {
-      const apiUrl = buildApiUrl('wc/store/v1/cart/add-item');
-      const nonce = window.wpData?.nonce ?? '';
-      const res = await fetch(apiUrl, {
+      const res = await storeApiFetch('cart/add-item', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'X-WP-Nonce': nonce },
-        credentials: 'include',
         body: JSON.stringify({ id: productId, quantity }),
       });
       if (!res.ok) {
@@ -87,13 +86,7 @@ export const useSubscriptionMutation = () =>
 export const useRemoveCartItemMutation = () =>
   useMutation({
     mutationFn: async (key: string) => {
-      const apiUrl = buildApiUrl(`wc/store/v1/cart/items/${key}`);
-      const nonce = window.wpData?.nonce ?? '';
-      const res = await fetch(apiUrl, {
-        method: 'DELETE',
-        headers: { 'Content-Type': 'application/json', 'X-WP-Nonce': nonce },
-        credentials: 'include',
-      });
+      const res = await storeApiFetch(`cart/items/${key}`, { method: 'DELETE' });
       if (!res.ok) {
         const data = await res.json().catch(() => ({}));
         throw new Error((data as { message?: string }).message || 'Failed to remove item');
@@ -108,13 +101,7 @@ export const useRemoveCartItemMutation = () =>
 export const useClearCartMutation = () =>
   useMutation({
     mutationFn: async () => {
-      const apiUrl = buildApiUrl('wc/store/v1/cart/items');
-      const nonce = window.wpData?.nonce ?? '';
-      const res = await fetch(apiUrl, {
-        method: 'DELETE',
-        headers: { 'Content-Type': 'application/json', 'X-WP-Nonce': nonce },
-        credentials: 'include',
-      });
+      const res = await storeApiFetch('cart/items', { method: 'DELETE' });
       if (!res.ok) {
         const data = await res.json().catch(() => ({}));
         throw new Error((data as { message?: string }).message || 'Failed to clear cart');
@@ -134,12 +121,11 @@ interface CheckoutPayload {
 
 export const useSubmitOrderMutation = () =>
   useMutation({
+    // Sem reenvio automático: uma falha pode ocorrer depois de o pedido ser criado.
+    retry: false,
     mutationFn: async (payload: CheckoutPayload) => {
-      const apiUrl = buildApiUrl('wc/store/v1/checkout');
-      const res = await fetch(apiUrl, {
+      const res = await storeApiFetch('checkout', {
         method: 'POST',
-        headers: getAuthHeaders() as HeadersInit,
-        credentials: 'include',
         body: JSON.stringify(payload),
       });
       const data = await res.json();

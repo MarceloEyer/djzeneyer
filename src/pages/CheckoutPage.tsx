@@ -8,7 +8,9 @@ import { HeadlessSEO } from '../components/HeadlessSEO';
 import { useCartQuery, useCheckoutQuery } from '../hooks/useAuthenticatedQueries';
 import { useClearCartMutation, useSubmitOrderMutation } from '../hooks/useMutations';
 import { sanitizeHtml, safeRedirect } from '../utils/sanitize';
-import { getCurrencyFormatter } from '../utils/currency';
+import { formatStoreAmount, sumStoreAmounts } from '../utils/currency';
+import { getPaymentMethods } from '../lib/storeCart';
+import { CartTotals } from '../components/shop/CartTotals';
 import { logger } from '../lib/logger';
 
 const CheckoutPage: React.FC = () => {
@@ -36,12 +38,13 @@ const CheckoutPage: React.FC = () => {
   const [orderSuccess, setOrderSuccess] = useState(false);
   const billingHydrated = useRef(false);
 
-  // ⚡ Bolt: Removed `paymentMethods` state and direct setState calls inside useEffect to prevent cascading renders.
-  // We now derive the payment methods directly from checkoutData.
-  const derivedPaymentMethods = checkoutData?.payment_methods || [];
-
-  // Also derive selectedPaymentMethod initially if not set
-  const actualSelectedPaymentMethod = selectedPaymentMethod || (derivedPaymentMethods.length > 0 ? derivedPaymentMethods[0].id : '');
+  // O carrinho informa os métodos disponíveis; a seleção manual só vale enquanto
+  // o método continuar na lista.
+  const paymentMethods = getPaymentMethods(cart);
+  const paymentMethod = paymentMethods.some((method) => method.id === selectedPaymentMethod)
+    ? selectedPaymentMethod
+    : paymentMethods[0]?.id ?? '';
+  const needsPayment = cart?.needs_payment !== false;
 
   // Sync billing address from checkout query.
   // The billing address hydration is guarded by a ref so it only runs once —
@@ -74,7 +77,7 @@ const CheckoutPage: React.FC = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!selectedPaymentMethod) {
+    if (needsPayment && !paymentMethod) {
       alert(t('common.checkout.select_payment'));
       return;
     }
@@ -101,7 +104,7 @@ const CheckoutPage: React.FC = () => {
           postcode: formData.zip,
           country: formData.country,
         },
-        payment_method: actualSelectedPaymentMethod,
+        payment_method: paymentMethod,
       });
 
       if (data.payment_result?.redirect_url) {
@@ -120,14 +123,6 @@ const CheckoutPage: React.FC = () => {
       logger.error('CHECKOUT_PAGE', 'Checkout error', { error: String(error) });
       alert(error instanceof Error ? error.message : t('common.checkout.generic_error'));
     }
-  };
-
-  const formatPrice = (price: string | number) => {
-    const locale = isPortuguese ? 'pt-BR' : 'en-US';
-    if (price === undefined || price === null) return getCurrencyFormatter(locale, 'BRL').format(0);
-    if (typeof price === 'string' && (price.includes('R$') || price.includes('$'))) return price;
-    const numPrice = typeof price === 'string' ? parseFloat(price) : price;
-    return isNaN(numPrice) ? price.toString() : getCurrencyFormatter(locale, 'BRL').format(numPrice);
   };
 
   if (cartLoading) {
@@ -266,12 +261,12 @@ const CheckoutPage: React.FC = () => {
                 </h2>
 
                 <div className="space-y-4">
-                  {derivedPaymentMethods.length > 0 ? (
-                    derivedPaymentMethods.map((method) => (
+                  {paymentMethods.length > 0 ? (
+                    paymentMethods.map((method) => (
                       <label
                         key={method.id}
                         className={`p-4 rounded-lg border flex items-start gap-4 cursor-pointer transition-colors ${
-                          actualSelectedPaymentMethod === method.id
+                          paymentMethod === method.id
                             ? 'border-primary bg-primary/10'
                             : 'border-border/10 hover:border-border/30 bg-background/20'
                         }`}
@@ -281,7 +276,7 @@ const CheckoutPage: React.FC = () => {
                           id={`payment-method-${method.id}`}
                           name="paymentMethod"
                           value={method.id}
-                          checked={actualSelectedPaymentMethod === method.id}
+                          checked={paymentMethod === method.id}
                           onChange={() => setSelectedPaymentMethod(method.id)}
                           className="mt-1"
                         />
@@ -319,10 +314,16 @@ const CheckoutPage: React.FC = () => {
 
                 {cart?.items && cart.items.length > 0 ? (
                   <div className="space-y-4 mb-6">
-                    {cart.items.map((item: { key?: string; id?: string; quantity: number; name: string; price: string | number; totals?: { line_total: string | number } }) => (
-                      <div key={item.key || item.id} className="flex justify-between items-start text-sm">
+                    {cart.items.map((item) => (
+                      <div key={item.key} className="flex justify-between items-start text-sm">
                         <span className="text-text/80 line-clamp-2 pr-4">{item.quantity}x {item.name}</span>
-                        <span className="font-mono text-text/60">{formatPrice(item.totals?.line_total || item.price)}</span>
+                        <span className="font-mono text-text/60">
+                          {formatStoreAmount(
+                            sumStoreAmounts(item.totals.line_subtotal, item.totals.line_subtotal_tax),
+                            cart.totals,
+                            isPortuguese ? 'pt-BR' : 'en-US'
+                          )}
+                        </span>
                       </div>
                     ))}
                   </div>
@@ -333,21 +334,14 @@ const CheckoutPage: React.FC = () => {
                   </div>
                 )}
 
-                <div className="space-y-2 mb-6 text-sm border-t border-border/10 pt-4">
-                  <div className="flex justify-between text-text/70">
-                    <span>{t('common.cart.subtotal')}</span>
-                    <span>{formatPrice(cart?.totals?.total_price || '0')}</span>
-                  </div>
-                  <div className="flex justify-between text-text/70">
-                    <span>{t('common.cart.total')}</span>
-                    <span className="text-primary font-bold text-lg">{formatPrice(cart?.totals?.total_price || '0')}</span>
-                  </div>
+                <div className="border-t border-border/10 pt-4">
+                  <CartTotals totals={cart?.totals} />
                 </div>
 
                 <button
                   type="submit"
                   form="checkout-form"
-                  disabled={submitOrder.isPending || !cart?.items?.length}
+                  disabled={submitOrder.isPending || !cart?.items?.length || (needsPayment && !paymentMethod)}
                   className="btn btn-primary w-full py-3 font-bold text-lg disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                 >
                   {submitOrder.isPending ? (

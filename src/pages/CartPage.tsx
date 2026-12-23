@@ -7,18 +7,8 @@ import { Trash2, ShoppingCart, ArrowRight } from 'lucide-react';
 import { HeadlessSEO } from '../components/HeadlessSEO';
 import { useCartQuery } from '../hooks/useAuthenticatedQueries';
 import { useRemoveCartItemMutation } from '../hooks/useMutations';
-import { getCurrencyFormatter } from '../utils/currency';
-
-interface CartItem {
-  key: string;
-  id: number;
-  name: string;
-  quantity: number;
-  price: string | number;
-  images?: { src: string }[];
-  totals?: { line_total: string | number };
-  [key: string]: unknown;
-}
+import { formatStoreAmount, sumStoreAmounts } from '../utils/currency';
+import { CartTotals } from '../components/shop/CartTotals';
 
 const CONTAINER_VARIANTS = {
   hidden: { opacity: 0 },
@@ -36,14 +26,6 @@ const CartPage: React.FC = () => {
   const removeItem = useRemoveCartItemMutation();
   const currentLang = React.useMemo(() => normalizeLanguage(i18n.language), [i18n.language]);
   const isPortuguese = i18n.language.startsWith('pt');
-
-  const formatPrice = (price: string | number) => {
-    if (price === undefined || price === null) return 'R$ 0,00';
-    if (typeof price === 'string' && (price.includes('R$') || price.includes('$'))) return price;
-    const numPrice = typeof price === 'string' ? parseFloat(price) : price;
-    const locale = isPortuguese ? 'pt-BR' : 'en-US';
-    return isNaN(numPrice) ? price.toString() : getCurrencyFormatter(locale, 'BRL').format(numPrice);
-  };
 
   if (isLoading) {
     return (
@@ -111,9 +93,9 @@ const CartPage: React.FC = () => {
                 animate="visible"
                 className="lg:col-span-2 space-y-4"
               >
-                {cart.items.map((item: CartItem) => (
+                {cart.items.map((item) => (
                   <motion.div
-                    key={item.key || item.id}
+                    key={item.key}
                     variants={ITEM_VARIANTS}
                     className="flex gap-4 p-4 bg-surface rounded-lg border border-border/10"
                   >
@@ -145,7 +127,11 @@ const CartPage: React.FC = () => {
                           {t('common.cart.qty')}: {item.quantity}
                         </div>
                         <div className="font-bold text-primary">
-                          {formatPrice(item.totals?.line_total || item.price)}
+                          {formatStoreAmount(
+                            sumStoreAmounts(item.totals.line_subtotal, item.totals.line_subtotal_tax),
+                            cart.totals,
+                            isPortuguese ? 'pt-BR' : 'en-US'
+                          )}
                         </div>
                       </div>
                     </div>
@@ -164,21 +150,7 @@ const CartPage: React.FC = () => {
                     {t('common.cart.summary')}
                   </h2>
 
-                  <div className="space-y-2 mb-4 text-sm">
-                    <div className="flex justify-between text-text/70">
-                      <span>{t('common.cart.subtotal')}</span>
-                      <span>{formatPrice(cart.totals?.total_price || '0')}</span>
-                    </div>
-                    <div className="flex justify-between text-text/70">
-                      <span>{t('common.cart.shipping')}</span>
-                      <span>{t('common.cart.shipping_calc')}</span>
-                    </div>
-                  </div>
-
-                  <div className="flex justify-between text-xl font-bold border-t border-border/10 pt-4 mb-6">
-                    <span>{t('common.cart.total')}</span>
-                    <span className="text-primary">{formatPrice(cart.totals?.total_price || '0')}</span>
-                  </div>
+                  <CartTotals totals={cart.totals} pendingShippingLabel={t('common.cart.shipping_calc')} />
 
                   <Link
                     to={getLocalizedRoute('checkout', currentLang)}
