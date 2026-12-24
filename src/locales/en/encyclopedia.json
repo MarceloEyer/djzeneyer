@@ -30,7 +30,11 @@
     "wikipedia_lambada": "Wikipedia: Lambada",
     "brazilian_zouk_council": "Brazilian Zouk Council",
     "zoukology": "Zoukology",
-    "wikipedia_history": "Wikipedia: Brazilian Zouk History"
+    "wikipedia_history": "Wikipedia: Brazilian Zouk History",
+    "wikipedia_lambada_dance": "Wikipedia: Lambada (dance)",
+    "wikipedia_zouk": "Wikipedia: Zouk music",
+    "wikipedia_kizomba": "Wikipedia: Kizomba",
+    "bzdc_history": "Brazilian Zouk Council: History"
   },
   "intro": {
     "what_is": {
@@ -51,13 +55,53 @@
       "term": "Brazilian Zouk",
       "question": "What is Brazilian Zouk?",
       "short": "Brazilian Zouk is a partner dance that developed in Brazil from Lambada roots. It is characterized by flowing upper-body movements, improvisation, and deep musicality. The dance is practiced in many countries.",
-      "body": "As a dance, Brazilian Zouk is usually connected to social dancing, classes, workshops, festivals, and congresses. As a music culture, it uses a broad vocabulary: Caribbean Zouk, Lambada-influenced music, pop edits, remixes, R&B, electronic music, lyrical songs, and tracks adapted for the timing and emotional flow dancers need."
+      "body": "As a dance, Brazilian Zouk is usually connected to social dancing, classes, workshops, festivals, and congresses. As a music culture, it uses a broad vocabulary: Caribbean Zouk, Lambada-influenced music, pop edits, remixes, R&B, electronic music, lyrical songs, and tracks adapted for the timing and emotional flow dancers need.",
+      "sections": [
+        {
+          "heading": "Where it comes from",
+          "text": "Brazilian Zouk took shape in Brazil in the early 1990s. Its parent dance is Lambada. When Lambada music lost popularity, dancers kept dancing and moved to Zouk, a music style from the French Antilles. The movements changed to fit songs that were slower and structured differently, and over time this became a dance of its own."
+        },
+        {
+          "heading": "Why it is called \"Zouk\"",
+          "text": "The name comes from the Caribbean music the dancers adopted. \"Brazilian Zouk\" tells the dance apart from that music genre. According to the Brazilian Zouk Dance Council, the Portuguese name \"Zouk Brasileiro\" was chosen by majority vote at a congress in Belo Horizonte in 2006."
+        },
+        {
+          "heading": "How it looks and feels",
+          "text": "It is an improvised partner dance with a leader and a follower. Typical features are flowing movement of the upper body, body isolations, tilted turns, head movement and, in newer approaches, counterbalance. Because part of this happens off the vertical axis, preparation, connection and consent matter for safety."
+        },
+        {
+          "heading": "Styles",
+          "text": "Common labels include Traditional or Rio style, Lambazouk (also called Porto Seguro style, the closest to Lambada), Mzouk (developed in Mallorca, Spain), Soul Zouk, Zouk Flow and NeoZouk. Schools do not always use the labels the same way, and many dancers mix them."
+        },
+        {
+          "heading": "Music on the dance floor",
+          "text": "The dance is no longer tied to one music genre. Parties may play Caribbean Zouk and Zouk Love, but also R&B, pop edits, Kizomba-influenced tracks, electronic music and remixes made for the dance."
+        }
+      ]
     },
     "lambada": {
       "term": "Lambada",
       "question": "What is Lambada?",
       "short": "Lambada is a Brazilian dance and music phenomenon that became internationally famous before Brazilian Zouk developed into its own social dance language.",
-      "body": "Lambada is often described as one of the roots of Brazilian Zouk. The two are related, but not identical. Lambada is more directly tied to its original music and historical style, while Brazilian Zouk evolved into a wider dance form with different musical options and a larger international event scene."
+      "body": "Lambada is often described as one of the roots of Brazilian Zouk. The two are related, but not identical. Lambada is more directly tied to its original music and historical style, while Brazilian Zouk evolved into a wider dance form with different musical options and a larger international event scene.",
+      "sections": [
+        {
+          "heading": "Origins in northern Brazil",
+          "text": "Lambada has its roots in the state of Pará, where it grew out of local and Latin rhythms such as carimbó and merengue. The musician Pinduca is often called the father of lambada music: in 1976 he recorded \"Lambada (Sambão)\"."
+        },
+        {
+          "heading": "Bahia and Porto Seguro",
+          "text": "In Bahia the dance took on a four-beat form influenced by forró. Porto Seguro became its best-known home, and by 1988 it was a popular sight there."
+        },
+        {
+          "heading": "The international boom",
+          "text": "In 1989 the group Kaoma released the song \"Lambada\", which became a worldwide hit and carried the dance to Europe and beyond. The melody was taken without authorization from \"Llorando se fue\", by the Bolivian group Los Kjarkas, who took the matter to court and won."
+        },
+        {
+          "heading": "What came after",
+          "text": "When the lambada craze faded in the early 1990s, dancers looked for other music, especially Zouk from the French Antilles. That search is the bridge to Brazilian Zouk. Lambazouk, also known as Porto Seguro style, keeps the closest link to the original dance."
+        }
+      ]
     },
     "lambazouk": {
       "term": "Lambazouk / Porto Seguro Style",
@@ -93,7 +137,25 @@
       "term": "Brazilian Zouk vs Kizomba",
       "question": "What is the difference between Brazilian Zouk and Kizomba?",
       "short": "Brazilian Zouk and Kizomba are different partner dances from different cultural origins, even though some DJs and dancers use overlapping slow, electronic, or Lusophone-influenced music.",
-      "body": "Kizomba comes from Angola and is usually more grounded, close, and footwork-oriented. Brazilian Zouk comes from Brazil, often uses a more open frame, and includes upper-body movement, elastic turns, body waves, and head movement. Confusion often comes from music overlap, not from the dances being the same."
+      "body": "Kizomba comes from Angola and is usually more grounded, close, and footwork-oriented. Brazilian Zouk comes from Brazil, often uses a more open frame, and includes upper-body movement, elastic turns, body waves, and head movement. Confusion often comes from music overlap, not from the dances being the same.",
+      "sections": [
+        {
+          "heading": "Two different countries",
+          "text": "Kizomba appeared in Angola between the late 1970s and early 1980s. The word means \"party\" in Kimbundu. Brazilian Zouk developed in Brazil in the early 1990s from Lambada."
+        },
+        {
+          "heading": "A shared musical relative",
+          "text": "Kizomba music blends Angolan semba with Zouk from the French Antilles, slower and more romantic than traditional semba. Caribbean Zouk was also the music that Brazilian dancers adopted after Lambada. This common relative explains much of the confusion, but it does not make the dances the same."
+        },
+        {
+          "heading": "How the dancing differs",
+          "text": "Kizomba is usually danced close, grounded and centered on walking and footwork. Brazilian Zouk often uses a more open frame and adds large upper-body movement, tilted turns, body waves and head movement."
+        },
+        {
+          "heading": "On the dance floor",
+          "text": "Some Brazilian Zouk DJs play Kizomba-influenced tracks. The song may be shared, while the steps, technique and etiquette of each dance remain their own. Taking classes in one does not replace classes in the other."
+        }
+      ]
     },
     "howToDanceBrazilianZouk": {
       "term": "How to Dance Brazilian Zouk",
@@ -195,7 +257,25 @@
       "term": "Cremosidade",
       "question": "What is cremosidade?",
       "short": "Cremosidade is a community word for a smooth, fluid, connected musical and body feeling on a Brazilian Zouk dance floor.",
-      "body": "The concept helps describe music selection and mixing that favors elasticity, emotional continuity, and dancer comfort. Zen Eyer often looks for this feeling in his sets, but he did not create the term and it does not define his entire musical identity: he can also work with more energy, stronger beat focus, and contrast when the floor asks for it."
+      "body": "The concept helps describe music selection and mixing that favors elasticity, emotional continuity, and dancer comfort. Zen Eyer often looks for this feeling in his sets, but he did not create the term and it does not define his entire musical identity: he can also work with more energy, stronger beat focus, and contrast when the floor asks for it.",
+      "sections": [
+        {
+          "heading": "What the word means",
+          "text": "\"Cremosidade\" is Portuguese for creaminess. In the Zouk community it describes dancing and music that feel smooth, continuous and connected, without rushed or broken movement."
+        },
+        {
+          "heading": "How it shows up in the dance",
+          "text": "Dancers tend to use the word when preparation is clear, one movement grows out of the previous one and both partners have time to feel the elasticity of the connection."
+        },
+        {
+          "heading": "How it shows up in the music",
+          "text": "For a DJ it is less about a genre than about choices: tracks with room to breathe, clear phrasing and transitions that do not cut the energy abruptly. A tempo number alone does not create it."
+        },
+        {
+          "heading": "Zen Eyer's approach",
+          "text": "Zen Eyer adopts cremosidade as an artistic identity, summed up in the line \"haste is the enemy of creaminess\". He did not create the term, and it does not rule out moments with more energy and stronger beats when the floor asks for them."
+        }
+      ]
     },
     "socialDanceEtiquette": {
       "term": "Social Dance Etiquette",
@@ -272,8 +352,30 @@
     "historyOfZouk": {
       "term": "History of Brazilian Zouk",
       "question": "What is the history of Brazilian Zouk?",
-      "short": "Brazilian Zouk evolved in Brazil during the late 1980s and 1990s from Lambada roots and the adaptation to slower music, including Caribbean Zouk.",
-      "body": "Dancers and pioneers adapted Lambada movements to slower and differently structured music, forming the basis of what is now Brazilian Zouk. Caribbean music was important in that history and helps explain the name, but the modern Brazilian Zouk floor often uses a much broader repertoire, including global contemporary songs, R&B, pop, electronic music, remixes, and productions made for the dance."
+      "short": "Brazilian Zouk emerged in Brazil in the early 1990s, when Lambada dancers adapted their movements to Zouk music from the French Antilles.",
+      "body": "Dancers and pioneers adapted Lambada movements to slower and differently structured music, forming the basis of what is now Brazilian Zouk. Caribbean music was important in that history and helps explain the name, but the modern Brazilian Zouk floor often uses a much broader repertoire, including global contemporary songs, R&B, pop, electronic music, remixes, and productions made for the dance.",
+      "sections": [
+        {
+          "heading": "The 1980s: Lambada",
+          "text": "Lambada became a cultural phenomenon in Brazil, with dance venues in Porto Seguro, Rio de Janeiro, São Paulo and Belo Horizonte, and reached international audiences at the end of the decade."
+        },
+        {
+          "heading": "The early 1990s: new music",
+          "text": "As Lambada lost popularity, dancers turned to Caribbean Zouk. Because the lyrics were in French Creole, this phase was informally called \"French Lambada\"."
+        },
+        {
+          "heading": "Rio de Janeiro",
+          "text": "Renata Peçanha and Adílio Porto are recognized as pioneers who adapted Lambada movements to the new music and developed a new technique, embrace and body language. Teachers such as Philip Miha, Rodrigo Delano and Gilson Damasco are also part of this period."
+        },
+        {
+          "heading": "A name of its own",
+          "text": "In 2006, at a congress in Belo Horizonte, the name \"Zouk Brasileiro\" was chosen by majority vote. \"Brazilian Zouk\" became established in the following years."
+        },
+        {
+          "heading": "International expansion",
+          "text": "From 2007 on, teachers took the dance abroad. Among those named by the Brazilian Zouk Dance Council are Kadu Pires and Larissa Thayane (Australia and New Zealand), Carlos da Silva (Czech Republic), Adílio Porto (Amsterdam) and Freddy Marinho and Andressa Castelhano (Russia and Finland). The council itself was founded in 2014."
+        }
+      ]
     },
     "zoukOrigin": {
       "term": "Origin of Brazilian Zouk",
@@ -374,6 +476,7 @@
   },
   "detail": {
     "back_to_encyclopedia": "Back to the Brazilian Zouk Encyclopedia",
-    "related_terms": "Related encyclopedia terms"
+    "related_terms": "Related encyclopedia terms",
+    "updated": "Updated {{date}}"
   }
 }
