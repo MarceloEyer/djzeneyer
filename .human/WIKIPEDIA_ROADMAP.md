@@ -46,9 +46,10 @@ Releia antes de decidir: as regras mudam.
 ## Fase 2 — Deixar os fatos consistentes
 
 - [ ] **2.1** (Marcelo) Corrigir textos antigos nas redes ("World Champion").
-- [ ] **2.2** (Marcelo) Decidir a redação sobre cremosidade: há documentos que
-  dizem "criador do conceito" e outros que dizem que ele não criou o termo.
-- [ ] **2.3** (agente) Padronizar os documentos do repositório com a decisão.
+- [x] **2.2** (Marcelo) Redação sobre cremosidade decidida em 24/12/2026: Zen Eyer
+  **não criou** o termo nem a sensação; adota a cremosidade como identidade
+  artística. Não usar "criador do conceito".
+- [x] **2.3** (agente) Documentos do repositório padronizados com a decisão.
 
 ## Fase 3 — Conseguir fontes independentes
 
