@@ -3,6 +3,8 @@ import ReactDOM from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
 import App from './App';
 import { initSiteTheme } from './utils/theme';
+import { isPrerenderedFor } from './utils/isPrerenderedFor';
+import { prepareInitialRoute } from './utils/prepareInitialRoute';
 import './index.css';
 import './i18n';
 
@@ -20,12 +22,27 @@ declare global {
 
 initSiteTheme();
 
-ReactDOM.createRoot(document.getElementById('root')!).render(
-  <React.StrictMode>
-    {/* O BrowserRouter é essencial aqui para o useRoutes funcionar lá dentro */}
-    <BrowserRouter>
-      {/* Removemos o UserProvider daqui pois ele já está dentro do App.tsx */}
-      <App />
-    </BrowserRouter>
-  </React.StrictMode>
-);
+const renderApp = () => {
+  ReactDOM.createRoot(document.getElementById('root')!).render(
+    <React.StrictMode>
+      {/* O BrowserRouter é essencial aqui para o useRoutes funcionar lá dentro */}
+      <BrowserRouter>
+        {/* Removemos o UserProvider daqui pois ele já está dentro do App.tsx */}
+        <App />
+      </BrowserRouter>
+    </React.StrictMode>
+  );
+};
+
+// O createRoot substitui o HTML prerenderizado. Se o chunk e as traduções da rota
+// ainda não chegaram, o conteúdo pronto vira spinner; por isso esperamos por eles.
+const PREPARE_TIMEOUT_MS = 8000;
+
+if (isPrerenderedFor(window.location.pathname)) {
+  const timeout = new Promise<void>((resolve) => window.setTimeout(resolve, PREPARE_TIMEOUT_MS));
+  void Promise.race([prepareInitialRoute(window.location.pathname), timeout])
+    .catch(() => undefined) // Sem preparo, o Suspense e o retry de chunk assumem.
+    .finally(renderApp);
+} else {
+  renderApp();
+}
