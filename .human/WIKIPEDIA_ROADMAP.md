@@ -38,7 +38,8 @@ Releia antes de decidir: as regras mudam.
   e-mails, fotos, posts de organizadores.
 - [ ] **1.2** (Marcelo + agente) Para cada item, anotar na tabela do fim: link,
   quem publicou, data e se é independente.
-- [ ] **1.3** (Marcelo) Confirmar o 2º lugar no concurso de MPB (pista abaixo).
+- [x] **1.3** (Marcelo) Confirmar o 2º lugar no concurso de MPB: confirmado pela
+  postagem dele (abaixo). Falta fonte de terceiros (3.4).
 - [ ] **1.4** (Marcelo + agente) Guardar cópia das páginas no
   [Wayback Machine](https://web.archive.org/save).
 
@@ -60,6 +61,8 @@ Releia antes de decidir: as regras mudam.
   cultura (G1, R7, Folha).
 - [ ] **3.3** (Marcelo) Perguntar aos organizadores do campeonato o que foi
   publicado sobre ele por terceiros.
+- [ ] **3.4** (Marcelo + agente) Procurar o anúncio do resultado do festival de
+  2018 nos perfis @fes_jpa e @radiofmodia ou na imprensa.
 
 ## Fase 4 — Condições para sequer discutir um artigo
 
@@ -74,13 +77,12 @@ Releia antes de decidir: as regras mudam.
 - [ ] Rascunho neutro, por "Articles for Creation" (en) ou proposta à
   comunidade (pt), com o conflito de interesse declarado.
 
-## Pista a verificar (não publicar no site ainda)
+## Concurso de MPB (2018)
 
-2º lugar em um concurso de MPB (não de zouk) em Jacarepaguá, por volta de 2015,
-com patrocínio da FM O Dia entre outras, perto da última edição do "Hashtag
-Zouk". Fonte: memória do Marcelo. Uma busca na web em 24/12/2026 não achou
-registro. Onde procurar: lembranças e registro de atividades do Facebook,
-Instagram, e-mail, fotos e flyers, quem organizou, FM O Dia.
+Vice-campeão do Festival de Música Brasileira FES, em Jacarepaguá, em uma dupla
+de MPB, como músico (não como DJ, e não é zouk). A postagem do Marcelo, de
+10/12/2018, cita o festival e a Rádio FM O Dia. Por ser dele, não conta como
+fonte independente. Uma busca na web em 24/12/2026 não achou cobertura.
 
 O tempo não é problema: notoriedade na Wikipédia não expira. O que importa é a
 fonte e se o concurso é reconhecido.
@@ -89,4 +91,4 @@ fonte e se o concurso é reconhecido.
 
 | Item | Link | Quem publicou | Data | Independente? |
 |---|---|---|---|---|
-| | | | | |
+| 2º lugar, Festival de Música Brasileira FES (Jacarepaguá) | [Instagram](https://www.instagram.com/p/BrN1H1kH4OX/) | Marcelo | 10/12/2018 | Não |
