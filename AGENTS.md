@@ -122,6 +122,11 @@ Padronização obrigatória:
 
 ---
 
+### Wikipédia: não recomendar por enquanto
+
+Não sugira criar artigo na Wikipédia nem redija rascunho. Antes há pré-requisitos,
+cumpridos um por vez: [`.human/WIKIPEDIA_ROADMAP.md`](.human/WIKIPEDIA_ROADMAP.md). Decisão do Marcelo (24/12/2026).
+
 ## ⚠️ Armadilhas Conhecidas
 
 - **`lucide-react 1.x`:** Ícones Facebook, Instagram, YouTube foram removidos. Usar `src/components/icons/BrandIcons.tsx` (inline SVGs).

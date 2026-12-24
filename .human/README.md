@@ -20,6 +20,8 @@ histórico datado. Fatos públicos canônicos vivem em
 - `ZOUK_AUTHORITY_HUMAN_ACTIONS.md` — ações humanas de autoridade
   (revisar data; última atualização registrada: 2026-05-17).
 - `ZOUK_AUTHORITY_OFF_PAGE_SEO.md` — checklist off-page.
+- `WIKIPEDIA_ROADMAP.md` — passo a passo até a Wikipédia; agentes não
+  recomendam artigo antes dos pré-requisitos.
 - `VIDEO_SCHEMA_STRATEGY.md` — estratégia de VideoObject.
 - `WEB_BACKLOG_SEO_PERF.md` — backlog web SEO/perf.
 

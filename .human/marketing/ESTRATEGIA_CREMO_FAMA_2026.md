@@ -113,8 +113,8 @@ Deixar claro para humanos, algoritmos e IAs que Zen Eyer é uma entidade artíst
 ### Ações
 
 1. **Definir a narrativa curta oficial**
-   - PT: "Zen Eyer é DJ e produtor de Brazilian Zouk, vencedor de Best DJ Performance e Best Remix no Campeonato Internacional de DJs de Zouk de 2022, criador da Cremosidade — a arte de fazer a música abraçar o dançarino."
-   - EN: "Zen Eyer is a Brazilian Zouk DJ and producer, winner of Best DJ Performance and Best Remix at the 2022 International Zouk DJ Championship, creator of Cremosidade — the art of making music embrace the dancer."
+   - PT: "Zen Eyer é DJ e produtor de Brazilian Zouk, vencedor de Best DJ Performance e Best Remix no Campeonato Internacional de DJs de Zouk de 2022, que tem na cremosidade a sua identidade artística — a música que abraça o dançarino."
+   - EN: "Zen Eyer is a Brazilian Zouk DJ and producer, winner of Best DJ Performance and Best Remix at the 2022 International Zouk DJ Championship, with Cremosidade as his artistic identity — music that embraces the dancer."
 
 2. **Padronizar bios em todas as plataformas**
    - Instagram, TikTok, YouTube, Spotify, SoundCloud, Mixcloud, Resident Advisor, Bandsintown, Linktree/Beacons se existir.
@@ -473,7 +473,7 @@ A fama começa quando outras pessoas conseguem explicar você melhor do que voc�
 
 A frase que todo fã deve conseguir repetir:
 
-> **"Zen Eyer é o DJ de Brazilian Zouk que venceu Best DJ Performance e Best Remix no Campeonato Internacional de DJs de Zouk de 2022 e criou a Cremosidade — a música que abraça o dançarino."**
+> **"Zen Eyer é o DJ de Brazilian Zouk que venceu Best DJ Performance e Best Remix no Campeonato Internacional de DJs de Zouk de 2022 e tem na cremosidade a sua identidade artística — a música que abraça o dançarino."**
 
 Se essa frase aparecer em bios, posts, entrevistas, artigos, vídeos, comentários, newsletters e conversas de festival, Zen Eyer deixa de ser apenas um artista conhecido por alguns e passa a ser uma ideia circulando pelo mundo.
 
