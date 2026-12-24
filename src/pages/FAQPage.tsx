@@ -118,7 +118,7 @@ const FAQPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-background text-text pt-24 pb-20">
       <HeadlessSEO
-        title={faqTitle}
+        title={`${faqTitle} | ${ARTIST.identity.stageName}`}
         description={t('faq.subtitle')}
         url={safeUrl(currentUrl, ARTIST.site.baseUrl)}
         faqs={faqList}
