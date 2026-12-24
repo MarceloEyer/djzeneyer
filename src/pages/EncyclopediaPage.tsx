@@ -15,6 +15,7 @@ import {
   type EncyclopediaTerm,
 } from '../data/zoukEncyclopedia';
 import { safeUrl } from '../utils/sanitize';
+import { getDateTimeFormatter } from '../utils/date';
 
 const HERO_VARIANTS = {
   hidden: { opacity: 0, y: 20 },
@@ -271,6 +272,14 @@ const EncyclopediaTermPage: React.FC<EncyclopediaTermPageProps> = ({ term }) => 
   const shortAnswer = t(`terms.${term.key}.short`, { ns: 'encyclopedia' });
   const body = t(`terms.${term.key}.body`, { ns: 'encyclopedia' });
   const question = t(`terms.${term.key}.question`, { ns: 'encyclopedia' });
+  const rawSections: unknown = t(`terms.${term.key}.sections`, { ns: 'encyclopedia', returnObjects: true });
+  const sections = Array.isArray(rawSections) ? (rawSections as Array<{ heading: string; text: string }>) : [];
+  const updatedLabel = term.updated
+    ? t('detail.updated', {
+        ns: 'encyclopedia',
+        date: getDateTimeFormatter(currentLang, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(term.updated)),
+      })
+    : '';
   const completeAnswer = `${shortAnswer} ${body}`;
   const enUrl = `${ARTIST.site.baseUrl}${getLocalizedRoute('encyclopedia', 'en')}/${termSlug}/`;
   const ptUrl = `${ARTIST.site.baseUrl}${getLocalizedRoute('encyclopedia', 'pt')}/${termSlug}/`;
@@ -307,6 +316,7 @@ const EncyclopediaTermPage: React.FC<EncyclopediaTermPageProps> = ({ term }) => 
         url: pageUrl,
         name: `${termName} | ${t('seo.title', { ns: 'encyclopedia' })}`,
         description: shortAnswer,
+        ...(term.updated ? { dateModified: term.updated } : {}),
         isPartOf: { '@id': `${ARTIST.site.baseUrl}/#website` },
         mainEntity: { '@id': `${pageUrl}#defined-term` },
         about: { '@id': `${pageUrl}#defined-term` },
@@ -320,7 +330,7 @@ const EncyclopediaTermPage: React.FC<EncyclopediaTermPageProps> = ({ term }) => 
         },
       },
     ],
-  }), [completeAnswer, hubUrl, pageUrl, question, shortAnswer, t, termName]);
+  }), [completeAnswer, hubUrl, pageUrl, question, shortAnswer, t, term.updated, termName]);
 
   return (
     <>
@@ -367,6 +377,15 @@ const EncyclopediaTermPage: React.FC<EncyclopediaTermPageProps> = ({ term }) => 
               <p className="mb-5 text-lg font-semibold leading-relaxed text-text/85" data-speakable>{shortAnswer}</p>
               <p className="text-base leading-relaxed text-text/65 md:text-lg">{body}</p>
             </section>
+
+            {sections.map((section) => (
+              <section key={section.heading} className="mt-8">
+                <h2 className="mb-3 font-display text-xl font-black text-text md:text-2xl">{section.heading}</h2>
+                <p className="text-base leading-relaxed text-text/65 md:text-lg">{section.text}</p>
+              </section>
+            ))}
+
+            {updatedLabel && <p className="mt-8 text-sm text-text/50">{updatedLabel}</p>}
 
             {term.relatedTerms && term.relatedTerms.length > 0 && (
               <section className="mt-10 border-t border-border/10 pt-6" aria-labelledby="related-terms">

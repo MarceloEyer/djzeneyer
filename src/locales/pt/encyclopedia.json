@@ -30,20 +30,64 @@
     "wikipedia_brazilian_zouk": "Wikipedia: Zouk Brasileiro",
     "wikipedia_lambada": "Wikipedia: Lambada",
     "brazilian_zouk_council": "Brazilian Zouk Council",
-    "zoukology": "Zoukology"
+    "zoukology": "Zoukology",
+    "wikipedia_lambada_dance": "Wikipédia (inglês): Lambada (dança)",
+    "wikipedia_zouk": "Wikipédia (inglês): música Zouk",
+    "wikipedia_kizomba": "Wikipédia (inglês): Kizomba",
+    "bzdc_history": "Brazilian Zouk Council: história"
   },
   "terms": {
     "brazilianZouk": {
       "term": "Zouk Brasileiro",
       "question": "O que é Zouk Brasileiro?",
       "short": "O Zouk Brasileiro é uma dança a dois que se desenvolveu no Brasil a partir das raízes da Lambada. É caracterizado por movimentos fluidos da parte superior do corpo, improvisação e profunda musicalidade. A dança é praticada em muitos países.",
-      "body": "Como dança, o Zouk Brasileiro está ligado a bailes, aulas, workshops, festivais e congressos. Como cultura musical, usa um vocabulário amplo: Zouk caribenho, músicas influenciadas pela Lambada, edits de pop, remixes, R&B, música eletrônica, faixas líricas e músicas adaptadas ao tempo e ao fluxo emocional que os dançarinos precisam."
+      "body": "Como dança, o Zouk Brasileiro está ligado a bailes, aulas, workshops, festivais e congressos. Como cultura musical, usa um vocabulário amplo: Zouk caribenho, músicas influenciadas pela Lambada, edits de pop, remixes, R&B, música eletrônica, faixas líricas e músicas adaptadas ao tempo e ao fluxo emocional que os dançarinos precisam.",
+      "sections": [
+        {
+          "heading": "De onde vem",
+          "text": "O Zouk Brasileiro tomou forma no Brasil no começo dos anos 1990. A dança que lhe deu origem é a Lambada. Quando a música de lambada perdeu popularidade, os dançarinos continuaram dançando e passaram a usar o Zouk, um estilo musical das Antilhas Francesas. Os movimentos mudaram para acompanhar músicas mais lentas e com outra estrutura e, com o tempo, isso virou uma dança própria."
+        },
+        {
+          "heading": "Por que se chama \"Zouk\"",
+          "text": "O nome vem da música caribenha adotada pelos dançarinos. \"Zouk Brasileiro\" diferencia a dança desse gênero musical. Segundo o Brazilian Zouk Dance Council, o nome em português foi escolhido por votação da maioria em um congresso em Belo Horizonte, em 2006."
+        },
+        {
+          "heading": "Como é a dança",
+          "text": "É uma dança a dois improvisada, com condutor e conduzido. São comuns o movimento fluido da parte superior do corpo, isolamentos, giros inclinados, movimentos de cabeça e, em abordagens mais recentes, contrapeso. Como parte disso acontece fora do eixo vertical, preparação, conexão e consentimento importam para a segurança."
+        },
+        {
+          "heading": "Estilos",
+          "text": "Entre os rótulos comuns estão o Tradicional ou estilo Rio, o Lambazouk (também chamado estilo Porto Seguro, o mais próximo da Lambada), o Mzouk (desenvolvido em Maiorca, na Espanha), o Soul Zouk, o Zouk Flow e o NeoZouk. As escolas nem sempre usam esses nomes do mesmo jeito, e muitos dançarinos misturam estilos."
+        },
+        {
+          "heading": "A música na pista",
+          "text": "A dança já não se prende a um único gênero musical. As festas podem tocar Zouk caribenho e Zouk Love, mas também R&B, edits de pop, faixas com influência de Kizomba, música eletrônica e remixes feitos para a dança."
+        }
+      ]
     },
     "lambada": {
       "term": "Lambada",
       "question": "O que é Lambada?",
       "short": "A Lambada é uma dança e fenômeno musical brasileiro que ficou famoso internacionalmente antes do Zouk Brasileiro se desenvolver como linguagem própria de dança social.",
-      "body": "A Lambada é frequentemente descrita como uma das raízes do Zouk Brasileiro. As duas coisas são relacionadas, mas não idênticas. A Lambada está mais diretamente ligada à sua música e ao seu estilo histórico, enquanto o Zouk Brasileiro evoluiu para uma forma de dança mais ampla, com mais opções musicais e uma cena internacional maior."
+      "body": "A Lambada é frequentemente descrita como uma das raízes do Zouk Brasileiro. As duas coisas são relacionadas, mas não idênticas. A Lambada está mais diretamente ligada à sua música e ao seu estilo histórico, enquanto o Zouk Brasileiro evoluiu para uma forma de dança mais ampla, com mais opções musicais e uma cena internacional maior.",
+      "sections": [
+        {
+          "heading": "Origem no Norte do Brasil",
+          "text": "A Lambada tem raízes no Pará, onde nasceu da mistura de ritmos locais e latinos, como o carimbó e o merengue. O músico Pinduca é muitas vezes chamado de pai da lambada: em 1976 ele gravou \"Lambada (Sambão)\"."
+        },
+        {
+          "heading": "Bahia e Porto Seguro",
+          "text": "Na Bahia a dança ganhou uma forma em quatro tempos, influenciada pelo forró. Porto Seguro se tornou sua casa mais conhecida e, em 1988, ela já era popular ali."
+        },
+        {
+          "heading": "A explosão internacional",
+          "text": "Em 1989 o grupo Kaoma lançou a música \"Lambada\", sucesso mundial que levou a dança para a Europa e além. A melodia foi usada sem autorização a partir de \"Llorando se fue\", do grupo boliviano Los Kjarkas, que levou o caso à Justiça e venceu."
+        },
+        {
+          "heading": "O que veio depois",
+          "text": "Quando a febre da lambada passou, no começo dos anos 1990, os dançarinos buscaram outras músicas, especialmente o Zouk das Antilhas Francesas. Essa busca é a ponte para o Zouk Brasileiro. O Lambazouk, conhecido também como estilo Porto Seguro, mantém a ligação mais próxima com a dança original."
+        }
+      ]
     },
     "lambazouk": {
       "term": "Lambazouk / Estilo Porto Seguro",
@@ -91,7 +135,25 @@
       "term": "Cremosidade",
       "question": "O que é cremosidade?",
       "short": "Cremosidade é uma palavra usada na comunidade para descrever uma sensação musical e corporal suave, fluida e conectada na pista de Zouk Brasileiro.",
-      "body": "O conceito ajuda a falar de uma forma de escolher e mixar músicas que favorece elasticidade, continuidade emocional e conforto para os dançarinos. Zen Eyer costuma buscar essa sensação em muitos sets, mas não criou o termo nem reduz sua identidade musical a isso: ele também pode trabalhar momentos de mais energia, batida e contraste quando a pista pede."
+      "body": "O conceito ajuda a falar de uma forma de escolher e mixar músicas que favorece elasticidade, continuidade emocional e conforto para os dançarinos. Zen Eyer costuma buscar essa sensação em muitos sets, mas não criou o termo nem reduz sua identidade musical a isso: ele também pode trabalhar momentos de mais energia, batida e contraste quando a pista pede.",
+      "sections": [
+        {
+          "heading": "O que a palavra quer dizer",
+          "text": "Na comunidade do Zouk, \"cremosidade\" descreve uma dança e uma música suaves, contínuas e conectadas, sem movimento apressado ou quebrado."
+        },
+        {
+          "heading": "Como aparece na dança",
+          "text": "Os dançarinos costumam usar a palavra quando a preparação é clara, um movimento nasce do anterior e os dois têm tempo de sentir a elasticidade da conexão."
+        },
+        {
+          "heading": "Como aparece na música",
+          "text": "Para um DJ, é menos um gênero e mais um conjunto de escolhas: faixas com espaço para respirar, fraseado claro e transições que não cortam a energia de repente. Um número de BPM sozinho não cria isso."
+        },
+        {
+          "heading": "A abordagem de Zen Eyer",
+          "text": "Zen Eyer adota a cremosidade como identidade artística, resumida na frase \"a pressa é inimiga da cremosidade\". Ele não criou o termo, e isso não exclui momentos de mais energia e batida quando a pista pede."
+        }
+      ]
     },
     "zoukCongress": {
       "term": "Congresso de Zouk",
@@ -234,8 +296,30 @@
     "historyOfZouk": {
       "term": "História do Zouk Brasileiro",
       "question": "Qual é a história do Zouk Brasileiro?",
-      "short": "O Zouk Brasileiro evoluiu no Brasil durante o final dos anos 1980 e 1990 a partir das raízes da Lambada e da adaptação a músicas mais lentas, incluindo o Zouk caribenho.",
-      "body": "Dançarinos e pioneiros adaptaram movimentos da Lambada para músicas mais lentas e estruturalmente diferentes, formando a base do que hoje é o Zouk Brasileiro. A música caribenha foi importante nessa história e ajuda a explicar o nome, mas a pista moderna de Zouk Brasileiro costuma usar um repertório muito mais amplo, incluindo músicas contemporâneas globais, R&B, pop, eletrônica, remixes e produções criadas para a dança."
+      "short": "O Zouk Brasileiro surgiu no Brasil no começo dos anos 1990, quando dançarinos de Lambada adaptaram seus movimentos ao Zouk das Antilhas Francesas.",
+      "body": "Dançarinos e pioneiros adaptaram movimentos da Lambada para músicas mais lentas e estruturalmente diferentes, formando a base do que hoje é o Zouk Brasileiro. A música caribenha foi importante nessa história e ajuda a explicar o nome, mas a pista moderna de Zouk Brasileiro costuma usar um repertório muito mais amplo, incluindo músicas contemporâneas globais, R&B, pop, eletrônica, remixes e produções criadas para a dança.",
+      "sections": [
+        {
+          "heading": "Anos 1980: a Lambada",
+          "text": "A Lambada virou um fenômeno cultural no Brasil, com casas de dança em Porto Seguro, Rio de Janeiro, São Paulo e Belo Horizonte, e alcançou o público internacional no fim da década."
+        },
+        {
+          "heading": "Começo dos anos 1990: outra música",
+          "text": "Com a queda de popularidade da Lambada, os dançarinos passaram para o Zouk caribenho. Como as letras eram em crioulo francês, essa fase foi chamada informalmente de \"Lambada Francesa\"."
+        },
+        {
+          "heading": "Rio de Janeiro",
+          "text": "Renata Peçanha e Adílio Porto são reconhecidos como pioneiros que adaptaram os movimentos da Lambada à nova música e desenvolveram uma nova técnica, abraço e linguagem corporal. Professores como Philip Miha, Rodrigo Delano e Gilson Damasco também fazem parte desse período."
+        },
+        {
+          "heading": "Um nome próprio",
+          "text": "Em 2006, em um congresso em Belo Horizonte, o nome \"Zouk Brasileiro\" foi escolhido por votação da maioria. \"Brazilian Zouk\" se consolidou nos anos seguintes."
+        },
+        {
+          "heading": "Expansão internacional",
+          "text": "A partir de 2007, professores levaram a dança para fora do país. Entre os citados pelo Brazilian Zouk Dance Council estão Kadu Pires e Larissa Thayane (Austrália e Nova Zelândia), Carlos da Silva (República Tcheca), Adílio Porto (Amsterdã) e Freddy Marinho e Andressa Castelhano (Rússia e Finlândia). O próprio conselho foi fundado em 2014."
+        }
+      ]
     },
     "zoukOrigin": {
       "term": "Origem do Zouk Brasileiro",
@@ -343,7 +427,25 @@
       "term": "Zouk Brasileiro vs Kizomba",
       "question": "Qual é a diferença entre Zouk Brasileiro e Kizomba?",
       "short": "Zouk Brasileiro e Kizomba são danças a dois diferentes, com origens culturais diferentes, embora alguns DJs e dançarinos usem músicas lentas, eletrônicas ou lusófonas em comum.",
-      "body": "A Kizomba vem de Angola e costuma ser mais ligada ao chão, próxima e focada em trabalho de pés. O Zouk Brasileiro vem do Brasil, geralmente usa uma moldura mais aberta e inclui movimento da parte superior do corpo, giros elásticos, ondas corporais e movimentos de cabeça. A confusão costuma vir da sobreposição musical, não de as danças serem iguais."
+      "body": "A Kizomba vem de Angola e costuma ser mais ligada ao chão, próxima e focada em trabalho de pés. O Zouk Brasileiro vem do Brasil, geralmente usa uma moldura mais aberta e inclui movimento da parte superior do corpo, giros elásticos, ondas corporais e movimentos de cabeça. A confusão costuma vir da sobreposição musical, não de as danças serem iguais.",
+      "sections": [
+        {
+          "heading": "Dois países diferentes",
+          "text": "A Kizomba surgiu em Angola entre o fim dos anos 1970 e o começo dos 1980. A palavra significa \"festa\" em quimbundo. O Zouk Brasileiro se desenvolveu no Brasil no começo dos anos 1990, a partir da Lambada."
+        },
+        {
+          "heading": "Um parente musical em comum",
+          "text": "A música kizomba mistura o semba angolano com o Zouk das Antilhas Francesas e é mais lenta e romântica que o semba tradicional. O Zouk caribenho também foi a música adotada pelos dançarinos brasileiros depois da Lambada. Esse parentesco explica boa parte da confusão, mas não torna as danças iguais."
+        },
+        {
+          "heading": "Como a dança se diferencia",
+          "text": "A Kizomba costuma ser dançada próxima, ligada ao chão e centrada na caminhada e no trabalho de pés. O Zouk Brasileiro geralmente usa uma moldura mais aberta e acrescenta movimentos amplos do tronco, giros inclinados, ondas corporais e movimentos de cabeça."
+        },
+        {
+          "heading": "Na pista",
+          "text": "Alguns DJs de Zouk Brasileiro tocam faixas com influência de Kizomba. A música pode ser a mesma, mas passos, técnica e etiqueta de cada dança continuam próprios. Fazer aulas de uma não substitui as da outra."
+        }
+      ]
     },
     "howToDanceBrazilianZouk": {
       "term": "Como Dançar Zouk Brasileiro",
@@ -374,6 +476,7 @@
   },
   "detail": {
     "back_to_encyclopedia": "Voltar para a Enciclopédia de Zouk Brasileiro",
-    "related_terms": "Termos relacionados da enciclopédia"
+    "related_terms": "Termos relacionados da enciclopédia",
+    "updated": "Atualizado em {{date}}"
   }
 }

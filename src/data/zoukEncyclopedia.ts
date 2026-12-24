@@ -4,6 +4,8 @@ export interface EncyclopediaTerm {
   key: string;
   category: EncyclopediaCategory;
   relatedTerms?: string[];
+  /** ISO date of the last editorial revision; shown on the page and sent as dateModified. */
+  updated?: string;
   sources?: Array<{
     labelKey: string;
     url: string;
@@ -13,9 +15,11 @@ export interface EncyclopediaTerm {
 export const ZOUK_ENCYCLOPEDIA: EncyclopediaTerm[] = [
   {
     key: 'brazilianZouk',
+    updated: '2026-12-24',
     category: 'fundamentals',
     relatedTerms: ['lambada', 'lambazouk', 'zoukMusic'],
     sources: [
+      { labelKey: 'bzdc_history', url: 'https://www.brazilianzoukcouncil.com/educational/history/origin-bzdc' },
       { labelKey: 'wikipedia_brazilian_zouk', url: 'https://en.wikipedia.org/wiki/Brazilian_zouk' },
       { labelKey: 'brazilian_zouk_council', url: 'https://www.brazilianzoukcouncil.com/' },
       { labelKey: 'zoukology', url: 'https://www.zoukology.com/' },
@@ -23,11 +27,12 @@ export const ZOUK_ENCYCLOPEDIA: EncyclopediaTerm[] = [
   },
   {
     key: 'lambada',
+    updated: '2026-12-24',
     category: 'fundamentals',
     relatedTerms: ['brazilianZouk', 'lambazouk'],
     sources: [
-      { labelKey: 'wikipedia_lambada', url: 'https://en.wikipedia.org/wiki/Lambada' },
-      { labelKey: 'brazilian_zouk_council', url: 'https://www.brazilianzoukcouncil.com/' },
+      { labelKey: 'wikipedia_lambada_dance', url: 'https://en.wikipedia.org/wiki/Lambada_(dance)' },
+      { labelKey: 'bzdc_history', url: 'https://www.brazilianzoukcouncil.com/educational/history/origin-bzdc' },
     ],
   },
   {
@@ -51,8 +56,14 @@ export const ZOUK_ENCYCLOPEDIA: EncyclopediaTerm[] = [
   },
   {
     key: 'brazilianZoukVsKizomba',
+    updated: '2026-12-24',
     category: 'fundamentals',
     relatedTerms: ['brazilianZouk', 'zoukMusic', 'kizombaInfluence'],
+    sources: [
+      { labelKey: 'wikipedia_kizomba', url: 'https://en.wikipedia.org/wiki/Kizomba' },
+      { labelKey: 'wikipedia_zouk', url: 'https://en.wikipedia.org/wiki/Zouk' },
+      { labelKey: 'bzdc_history', url: 'https://www.brazilianzoukcouncil.com/educational/history/origin-bzdc' },
+    ],
   },
   {
     key: 'howToDanceBrazilianZouk',
@@ -150,6 +161,7 @@ export const ZOUK_ENCYCLOPEDIA: EncyclopediaTerm[] = [
   },
   {
     key: 'cremosidade',
+    updated: '2026-12-24',
     category: 'culture',
     relatedTerms: ['musicality', 'zoukMusic', 'zoukRemix', 'flow'],
   },
@@ -215,6 +227,7 @@ export const ZOUK_ENCYCLOPEDIA: EncyclopediaTerm[] = [
   },
   {
     key: 'historyOfZouk',
+    updated: '2026-12-24',
     category: 'history',
     relatedTerms: ['lambada', 'lambazouk', 'brazilianZouk'],
     sources: [
