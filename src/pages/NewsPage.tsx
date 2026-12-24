@@ -293,9 +293,10 @@ const NewsPage: React.FC = () => {
       <div className="min-h-screen bg-background text-text pt-24 pb-20 relative overflow-hidden">
         {/* Background Decorations - Premium Glows */}
         <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none -z-0">
-          <div className="absolute top-[10%] left-[-5%] w-[40%] h-[40%] bg-primary/5 blur-[100px] rounded-full" />
-          <div className="absolute top-[40%] right-[-5%] w-[35%] h-[35%] bg-blue-500/5 blur-[120px] rounded-full" />
-          <div className="absolute bottom-[10%] left-[20%] w-[30%] h-[30%] bg-secondary/5 blur-[100px] rounded-full" />
+          {/* Topo fixo: em porcentagem, os brilhos se movem quando a altura muda (CLS). */}
+          <div className="absolute top-40 left-[-5%] w-[40%] h-[40%] bg-primary/5 blur-[100px] rounded-full" />
+          <div className="absolute top-[640px] right-[-5%] w-[35%] h-[35%] bg-blue-500/5 blur-[120px] rounded-full" />
+          <div className="absolute top-[1280px] left-[20%] w-[30%] h-[30%] bg-secondary/5 blur-[100px] rounded-full" />
         </div>
 
         <div className="container mx-auto px-4 relative z-10">
@@ -322,7 +323,8 @@ const NewsPage: React.FC = () => {
             </div>
           </header>
 
-          {!slug && taxonomiesData && (
+          {/* Busca e "Todos" não dependem da API: renderizar já evita empurrar a lista depois. */}
+          {!slug && (
             <section className="mb-10 space-y-5" aria-label={t('news.filters_label')}>
               <form onSubmit={handleSearchSubmit} className="relative max-w-md">
                 <Search className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-text/35" size={16} aria-hidden="true" />
@@ -347,7 +349,7 @@ const NewsPage: React.FC = () => {
                 >
                   {t('news.filters_all')}
                 </button>
-                {taxonomiesData.categories.map(term => (
+                {taxonomiesData?.categories.map(term => (
                   <button
                     key={term.id}
                     type="button"
@@ -362,7 +364,7 @@ const NewsPage: React.FC = () => {
                   </button>
                 ))}
               </div>
-              {taxonomiesData.tags.length > 0 && (
+              {taxonomiesData && taxonomiesData.tags.length > 0 && (
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="text-xs font-bold uppercase tracking-widest text-text/35">
                     {t('news.tags')}
