@@ -95,6 +95,17 @@ describe('buildDynamicGraph — MusicEvent', () => {
     expect(graph.find((n) => n['@type'] === 'MusicEvent')).toBeDefined();
   });
 
+  it('keeps a start time without offset local in the fallback endDate', () => {
+    const graph = buildDynamicGraph({
+      ...baseOpts,
+      pathname: '/events',
+      events: [{ ...futureEvent, starts_at: '2099-12-01T22:00:00' }],
+    });
+    const ev = graph.find((n) => n['@type'] === 'MusicEvent') as Record<string, unknown>;
+    expect(ev.startDate).toBe('2099-12-01T22:00:00');
+    expect(ev.endDate).toBe('2099-12-02T02:00:00');
+  });
+
   it('defaults a missing endDate to four hours after startDate across midnight', () => {
     const graph = buildDynamicGraph({ ...baseOpts, events: [futureEvent] });
     const ev = graph.find((n) => n['@type'] === 'MusicEvent')!;

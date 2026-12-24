@@ -435,7 +435,7 @@ class Zen_BIT_API_V2
         $include_raw = (bool) \get_option('zen_bit_include_raw_debug', false);
 
         // ── Tier 1: Dedicated detail transient ───────────────────────────────
-        $detail_key = Zen_BIT_Cache::make_key(['event_id' => $event_id, 'det' => 1]);
+        $detail_key = Zen_BIT_Cache::make_key(['event_id' => $event_id, 'det' => 1, 'nv' => Zen_BIT_Normalizer::VERSION]);
 
         $result = Zen_BIT_Cache::get_with_swr(
             $detail_key,
