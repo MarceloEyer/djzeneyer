@@ -59,3 +59,12 @@ describe('zouk encyclopedia detail routes', () => {
     expect(messages.schema_topics.zouk_music.length).toBeGreaterThan(0);
   });
 });
+
+describe('encyclopedia questions', () => {
+  it.each([['en', enEncyclopedia], ['pt', ptEncyclopedia]])('every %s term has its own natural question', (_lang, locale) => {
+    const terms = locale.terms as Record<string, { question?: string }>;
+    for (const { key } of ZOUK_ENCYCLOPEDIA) {
+      expect(terms[key]?.question, key).toMatch(/\?$/);
+    }
+  });
+});
