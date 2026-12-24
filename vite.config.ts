@@ -73,7 +73,7 @@ export default defineConfig(({ command, mode }) => {
           // das rotas lazy que a importam. Um grupo "vendor" genérico, ou casar
           // por substring ('react'), puxaria essas libs para o carregamento inicial.
           manualChunks(id) {
-            const pkg = id.match(/.*node_modules[\\/]((?:@[^\\/]+[\\/])?[^\\/]+)/)?.[1]?.replace('\\', '/');
+            const pkg = id.match(/.*node_modules[\\/]((?:@[^\\/]+[\\/])?[^\\/]+)/)?.[1]?.replaceAll('\\', '/');
             if (!pkg) return;
             if (['react', 'react-dom', 'react-router', 'react-router-dom', 'scheduler'].includes(pkg)) return 'vendor-react';
             if (pkg === 'i18next' || pkg === 'react-i18next') return 'vendor-i18n';
