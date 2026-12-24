@@ -25,17 +25,21 @@ const AddCalendarMenu = ({ event, variant = 'primary', className = '', eventUrl 
 
             // Validação de data v2 (starts_at)
             const rawDate = event.starts_at || '';
-            const dateObj = new Date(rawDate);
+            // Sem offset, o horário é o local do evento: tratamos como UTC só para
+            // calcular, e exportamos sem "Z" para não converter pelo fuso do visitante.
+            const isLocalTime = /T[\d:.]+$/.test(rawDate);
+            const dateObj = new Date(isLocalTime ? `${rawDate}Z` : rawDate);
 
             // Verifica se a data é válida antes de qualquer outra operação
             if (!rawDate || isNaN(dateObj.getTime())) {
                 return null;
             }
 
-            // Formato ICS/Google: AAAAMMDDTHHMMSSZ
+            // Formato ICS/Google: AAAAMMDDTHHMMSSZ (sem o Z para horário local)
             const formatICS = (d: Date) => {
                 if (isNaN(d.getTime())) throw new Error("Invalid Date");
-                return d.toISOString().replace(/-|:|\.\d\d\d/g, "");
+                const stamp = d.toISOString().replace(/-|:|\.\d\d\d/g, "");
+                return isLocalTime ? stamp.replace('Z', '') : stamp;
             };
 
             const start = formatICS(dateObj);
