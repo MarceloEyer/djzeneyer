@@ -42,7 +42,9 @@ export const getRouteFallbackHeight = (pathname: string) => {
     return 'min-h-[1600px]';
   }
 
-  return 'min-h-[60vh]';
+  // Empurra o footer para fora da primeira dobra: com 60vh ele aparecia e saltava
+  // quando o chunk carregava (CLS 0,31 em /faq/ e /work-with-me/ no desktop).
+  return 'min-h-screen';
 };
 
 const RouteFallback = () => {

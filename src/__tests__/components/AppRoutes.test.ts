@@ -16,8 +16,8 @@ describe('route fallback height', () => {
     expect(getRouteFallbackHeight('/pt/musica-zouk/')).toBe('min-h-[2200px] sm:min-h-[1600px]');
   });
 
-  it('uses the compact fallback for regular pages', () => {
-    expect(getRouteFallbackHeight('/about-dj-zen-eyer/')).toBe('min-h-[60vh]');
-    expect(getRouteFallbackHeight('/zouk-musicality-guide/')).toBe('min-h-[60vh]');
+  it('keeps the footer below the fold for regular pages', () => {
+    expect(getRouteFallbackHeight('/about-dj-zen-eyer/')).toBe('min-h-screen');
+    expect(getRouteFallbackHeight('/zouk-musicality-guide/')).toBe('min-h-screen');
   });
 });
