@@ -270,7 +270,7 @@ const EncyclopediaTermPage: React.FC<EncyclopediaTermPageProps> = ({ term }) => 
   const termName = t(`terms.${term.key}.term`, { ns: 'encyclopedia' });
   const shortAnswer = t(`terms.${term.key}.short`, { ns: 'encyclopedia' });
   const body = t(`terms.${term.key}.body`, { ns: 'encyclopedia' });
-  const question = t('detail.question', { ns: 'encyclopedia', term: termName });
+  const question = t(`terms.${term.key}.question`, { ns: 'encyclopedia' });
   const completeAnswer = `${shortAnswer} ${body}`;
   const enUrl = `${ARTIST.site.baseUrl}${getLocalizedRoute('encyclopedia', 'en')}/${termSlug}/`;
   const ptUrl = `${ARTIST.site.baseUrl}${getLocalizedRoute('encyclopedia', 'pt')}/${termSlug}/`;
