@@ -32,9 +32,11 @@ interface FestivalCardProps {
   festival: Festival;
   year: string;
   opensInNewTab: string;
+  about?: string;
 }
 
-const FestivalCard: React.FC<FestivalCardProps> = React.memo(({ festival, year, opensInNewTab }) => {
+const FestivalCard: React.FC<FestivalCardProps> = React.memo(({ festival, year, opensInNewTab, about }) => {
+  const aboutId = about ? `festival-${festival.aboutKey}` : undefined;
   const className = 'group flex items-center gap-4 rounded-2xl border border-border/10 bg-surface/35 p-5 transition-colors';
   const content = (
     <>
@@ -50,6 +52,11 @@ const FestivalCard: React.FC<FestivalCardProps> = React.memo(({ festival, year, 
           {festival.country}
           {year && <span className="ml-1">· {year}</span>}
         </p>
+        {about && (
+          <p id={aboutId} className="mt-2 text-sm leading-relaxed text-text/60">
+            {about}
+          </p>
+        )}
       </div>
     </>
   );
@@ -65,6 +72,7 @@ const FestivalCard: React.FC<FestivalCardProps> = React.memo(({ festival, year, 
       target="_blank"
       rel="noopener noreferrer"
       aria-label={`${festival.name} (${opensInNewTab})`}
+      aria-describedby={aboutId}
       className={`${className} hover:border-primary/35`}
     >
       {content}
@@ -136,7 +144,7 @@ const ZoukFestivalsPage: React.FC = () => {
               {t('hub_pages.zouk_festivals.h1')}
             </h1>
             <p className="max-w-2xl text-lg leading-relaxed text-text/65">
-              {t('hub_pages.zouk_festivals.seo_description')}
+              {t('hub_pages.zouk_festivals.intro')}
             </p>
           </motion.header>
 
@@ -152,11 +160,23 @@ const ZoukFestivalsPage: React.FC = () => {
                     festival={festival}
                     year={formatYear(festival.date)}
                     opensInNewTab={opensInNewTab}
+                    about={festival.aboutKey ? t(`hub_pages.zouk_festivals.about.${festival.aboutKey}`) : undefined}
                   />
                 ))}
               </div>
             </section>
           )}
+
+          <section className="mb-12" aria-labelledby="festival-formats">
+            <h2 id="festival-formats" className="mb-5 font-display text-2xl font-black text-text">
+              {t('hub_pages.zouk_festivals.guide_title')}
+            </h2>
+            <div className="max-w-2xl space-y-3 leading-relaxed text-text/65">
+              <p>{t('hub_pages.zouk_festivals.guide_congress')}</p>
+              <p>{t('hub_pages.zouk_festivals.guide_marathon')}</p>
+              <p>{t('hub_pages.zouk_festivals.guide_festival')}</p>
+            </div>
+          </section>
 
           <section aria-labelledby="past-festivals">
             <h2 id="past-festivals" className="mb-5 font-display text-2xl font-black text-text">
@@ -169,6 +189,7 @@ const ZoukFestivalsPage: React.FC = () => {
                   festival={festival}
                   year={formatYear(festival.date)}
                   opensInNewTab={opensInNewTab}
+                  about={festival.aboutKey ? t(`hub_pages.zouk_festivals.about.${festival.aboutKey}`) : undefined}
                 />
               ))}
             </div>

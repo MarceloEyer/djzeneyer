@@ -67,6 +67,7 @@ export const ARTIST = {
   festivals: [
     {
       name: 'One Zouk Congress',
+      aboutKey: 'one_zouk',
       country: 'Australia',
       flag: '🇦🇺',
       url: 'https://www.onezoukcongress.com/',
@@ -74,6 +75,7 @@ export const ARTIST = {
     },
     {
       name: 'Dutch Zouk',
+      aboutKey: 'dutch_zouk',
       country: 'Netherlands',
       flag: '🇳🇱',
       url: 'https://www.dutchzouk.nl/',
@@ -81,6 +83,7 @@ export const ARTIST = {
     },
     {
       name: 'Prague Zouk Congress',
+      aboutKey: 'prague',
       country: 'Czech Republic',
       flag: '🇨🇿',
       url: 'https://www.carlosfernanda.com/aboutpzc',
@@ -117,6 +120,7 @@ export const ARTIST = {
     },
     {
       name: 'Rio Zouk Congress',
+      aboutKey: 'rio',
       country: 'Brazil',
       flag: '🇧🇷',
       url: 'https://renatapecanha.wixsite.com/riozoukcongress',
