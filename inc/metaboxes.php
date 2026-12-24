@@ -7,6 +7,53 @@
 if (!defined('ABSPATH')) exit;
 
 /**
+ * Metabox HTML
+ */
+function djz_music_links_html($post) {
+    $download   = get_post_meta($post->ID, 'audio_url', true);
+    $soundcloud = get_post_meta($post->ID, 'soundcloud_url', true);
+    $youtube    = get_post_meta($post->ID, 'youtube_url', true);
+
+    wp_nonce_field('zen_save_music', 'zen_music_nonce');
+    ?>
+    <div style="display:grid;gap:15px;padding:15px;background:#f0f6fc;border:1px solid #cce5ff;border-radius:5px;">
+
+        <div style="border-bottom:1px solid #ddd;padding-bottom:15px;">
+            <label for="audio_url" style="font-weight:bold;display:block;margin-bottom:5px;">
+                📥 Link de Download (Principal)
+            </label>
+            <input type="url" id="audio_url" name="audio_url" value="<?php echo esc_attr($download); ?>"
+                   style="width:100%;padding:10px;"
+                   placeholder="https://drive.google.com/file/d/..." />
+            <p style="color:#666;font-size:12px;margin-top:4px;">
+                Link que o botão "Download Grátis" vai abrir
+            </p>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+            <div>
+                <label for="soundcloud_url" style="font-weight:bold;display:block;margin-bottom:5px;">
+                    ☁️ SoundCloud
+                </label>
+                <input type="url" id="soundcloud_url" name="soundcloud_url" value="<?php echo esc_attr($soundcloud); ?>"
+                       style="width:100%;padding:8px;"
+                       placeholder="https://soundcloud.com/djzeneyer/..." />
+            </div>
+
+            <div>
+                <label for="youtube_url" style="font-weight:bold;display:block;margin-bottom:5px;">
+                    ▶️ YouTube
+                </label>
+                <input type="url" id="youtube_url" name="youtube_url" value="<?php echo esc_attr($youtube); ?>"
+                       style="width:100%;padding:8px;"
+                       placeholder="https://youtube.com/watch?v=..." />
+            </div>
+        </div>
+    </div>
+    <?php
+}
+
+/**
  * Add metabox
  */
 if (is_admin()) {
