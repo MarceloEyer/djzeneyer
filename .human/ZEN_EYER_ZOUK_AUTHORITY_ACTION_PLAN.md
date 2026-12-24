@@ -29,7 +29,7 @@ As IAs (ChatGPT, Perplexity, etc.) buscam "respostas prontas".
 ## 5. Manutenção Técnica (Bots)
 
 - [ ] **LLMs Context:** A cada 3 meses, revise o arquivo `public/llms-full.txt` para adicionar novos prêmios ou turnês importantes. As IAs cacheiam essas informações por longos períodos.
-- [ ] **Wikipedia:** Não force a criação da página ainda. Foque em conseguir 3 menções em veículos de mídia *independentes* (que não sejam press releases pagos) para garantir a "notabilidade" exigida pelos editores da Wikipedia.
+- [ ] **Wikipedia:** não criar por enquanto. Ver [WIKIPEDIA_ROADMAP.md](WIKIPEDIA_ROADMAP.md).
 
 ## 6. Plano de fontes de terceiros
 

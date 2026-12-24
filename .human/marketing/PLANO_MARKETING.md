@@ -44,7 +44,7 @@ Tour internacional com performance confirmada na **República Tcheca (Praga)** �
 3. **TikTok/Reels sem estratégia** — o formato que mais cresce na dança está subaproveitado
 4. **Newsletter sem funil** — MailPoet ativo mas sem sequência de boas-vindas
 5. **Página de booking sem urgência** — não comunica escassez nem valor premium
-6. **Wikipedia EN ausente** — o gap mais perigoso para autoridade em IA
+6. **Poucas fontes independentes** — ver [WIKIPEDIA_ROADMAP.md](../WIKIPEDIA_ROADMAP.md)
 
 ---
 
@@ -126,24 +126,9 @@ Publicar em PT e EN no WordPress (`djzeneyer.com/news`). Estes artigos preenchem
 - Primeiro parágrafo responde à pergunta do título — sem enrolação
 - Link interno para `djzeneyer.com/about-dj-zen-eyer` e `djzeneyer.com/zouk-music`
 
-#### 1.2 Wikipedia EN — criar entrada oficial (🔴 AÇÃO MANUAL — URGENTE)
+#### 1.2 Wikipedia — adiada
 
-Este é o maior gap de autoridade. IAs (ChatGPT, Gemini, Perplexity) priorizam fontes Wikipedia quando disponíveis. Sem um artigo, a IA pode não ter base para citar Zen Eyer com confiança.
-
-Fontes já disponíveis para embasar o artigo:
-- 2022 International Zouk DJ Championship / evento-sede oficial (danceplace.com documenta o contexto histórico de 2022)
-- Wikidata Q136551855 (já existe — o Wikipedia pode linkar)
-- CarryOnHarry.com (cobertura independente)
-
-> **Nota sobre press releases (PR.com, IssueWire):** São plataformas legítimas que não penalizam nem prejudicam o SEO. Os links gerados são quase todos `nofollow`, então não transferem autoridade diretamente — mas contribuem com indexação rápida e brand mentions (sinais E-E-A-T). Para fins de **Wikipedia**, press releases são considerados fontes primárias do próprio interessado e não qualificam como fontes independentes. Use-os para visibilidade de marca, não como base para artigos enciclopédicos.
-
-**Processo:**
-1. Redigir em tom neutro (sem linguagem promocional)
-2. Citar apenas fontes independentes (não o próprio site)
-3. Submeter via Wikipedia:Articles for Creation (`WP:AFC`)
-4. Linkar o artigo ao Wikidata Q136551855 após aprovação
-
-**Títulos sugeridos:** "Zen Eyer" ou "DJ Zen Eyer" (seguindo convenção de DJs no Wikipedia)
+Não criar por enquanto. Ver [WIKIPEDIA_ROADMAP.md](../WIKIPEDIA_ROADMAP.md).
 
 #### 1.3 Wikidata — atualizar com festivais recentes (🔴 AÇÃO MANUAL)
 
@@ -422,7 +407,6 @@ Os itens abaixo já estão ativos no site e funcionando:
 | Verificar perfil no Google Search Console | search.google.com/search-console | Alto — confirma propriedade do site para o Google |
 | Adicionar foto oficial ao Wikidata | Wikidata Q136551855 → `P18` (image) | Alto — aparece no painel |
 | Completar Wikidata com festivais recentes | Wikidata Q136551855 | Médio — enriquece o painel |
-| Publicar artigo Wikipedia EN | en.wikipedia.org/wiki/Zen_Eyer | Muito alto — fonte mais confiável para o Google |
 | Manter `sameAs` consistente | Já implementado no código | Médio — fortalece a entidade canônica |
 
 ---
@@ -434,7 +418,7 @@ Serviços gratuitos que alimentam diretamente IAs e Knowledge Graphs:
 | Serviço | URL | Prioridade | Status |
 |---|---|---|---|
 | **Wikidata** | wikidata.org/wiki/Q136551855 | 🔴 Alta | Existe — precisa de atualização |
-| **Wikipedia EN** | en.wikipedia.org | 🔴 Alta — URGENTE | **NÃO EXISTE** |
+| Wikipedia | — | Adiada | Não criar por enquanto |
 | **MusicBrainz** | musicbrainz.org | 🟡 Média | Existe — verificar completude |
 | **Discogs** | discogs.com/artist/16872046 | 🟡 Média | Existe — verificar completude |
 | **Last.fm** | last.fm/music/Zen+Eyer | 🟡 Média | Ativo — verificar bio e foto |
@@ -505,33 +489,9 @@ IAs aprendem com conteúdo estruturado, citável e com autoria clara:
 
 ---
 
-#### 6.9 Wikipedia — passo a passo realista (🔴 AÇÃO MANUAL — longo prazo)
+#### 6.9 Wikipedia — adiada
 
-**Contexto importante:** O Zouk Brasileiro é um nicho muito específico. Os maiores eventos do mundo têm 1.500 pessoas. Nem Renata Peçanha (a maior referência técnica do estilo) tem artigo na Wikipedia EN. Isso significa que o caminho para a Wikipedia EN é mais longo, mas não impossível — é um caminho de construção de fontes primeiro.
-
-**O que o Wikipedia EN exige:** Fontes secundárias, independentes, não-triviais. Artigos de jornais/revistas contam. Sites de press release pagos (PR.com, IssueWire) **não contam**. Perfis em sites de eventos de dança **não contam**.
-
-**Fase A — EverybodyWiki (já existe, completar agora)**
-- https://pt.everybodywiki.com/DJ_Zen_Eyer e https://en.everybodywiki.com/Djzeneyer já existem
-- Completar com: foto atual, títulos 2022, lista de festivais, links externos, KGMID
-- Custo: R$0. Indexado pelo Google, alimenta IAs.
-
-**Fase B — Fontes verificáveis (meses 1–6)**
-O objetivo é conseguir 3–5 fontes independentes publicadas que o Wikipedia aceite. Foco em portais que têm histórico editorial real:
-- Blogs especializados em dança social com histórico (Dança em Foco, DanceUK, Dance Magazine)
-- Entrevistas em podcasts COM TRANSCRIÇÃO publicada no site
-- Reportagem em jornal/portal (G1 Cultura, R7, Folha) sobre "DJ brasileiro vence Best DJ Performance e Best Remix em campeonato internacional de DJs de Zouk"
-- Páginas de artistas em festivais internacionais com descrição editorial (não só lista de DJs)
-
-**Fase C — Wikipedia PT (meses 4–8)**
-Com 3 fontes em mãos, criar em `pt.wikipedia.org`. Critérios são similares ao EN mas a comunidade é menor e menos agressiva na remoção. Uma vez publicado em PT, fortalece o caso para o EN.
-
-**Fase D — Wikipedia EN (meses 8–18)**
-Com Wikipedia PT existindo + fontes em EN + artigos de blog publicados e indexados:
-- Contratar editor especializado em Wikipedia (R$800–2.000 uma única vez)
-- Serviços: WikiExperts, WikiStrategies, ou freelancers brasileiros especializados
-
-**Custo estimado total:** R$0–2.500 ao longo de 12–18 meses, sendo o grosso apenas na fase D.
+Não criar por enquanto. Ver [WIKIPEDIA_ROADMAP.md](../WIKIPEDIA_ROADMAP.md).
 
 ---
 
@@ -572,7 +532,6 @@ Aparições em podcasts geram backlinks de autoridade e conteúdo transcrito que
 | Artigos de blog publicados | 0 | 5 | 15 | WordPress |
 | Aparições em podcasts | 0 | 3 | 8 | Manual |
 | Países com presença em festivais | 14 | 18 | 22+ | Wikidata/Agenda |
-| Wikipedia EN | ❌ Não existe | ✅ Publicado | ✅ Expandido | Wikipedia |
 | IMDb entry | ❌ Não existe | ✅ Criado | ✅ Verificado | IMDb |
 | Google Knowledge Panel reivindicado | ✅ Reivindicado | ✅ Foto oficial | ✅ Completo | Google |
 
@@ -583,7 +542,7 @@ Aparições em podcasts geram backlinks de autoridade e conteúdo transcrito que
 Em ordem de impacto:
 
 1. **Publicar primeiro artigo de blog** — "O que é Cremosidade no Zouk Brasileiro?" em PT e EN. O mais urgente porque alimenta IAs com autoridade duradoura.
-2. **Criar/expandir Wikipedia EN** — maior gap de autoridade. Sem isso, IAs têm base fraca para citar Zen Eyer.
+2. **Juntar fontes independentes** — ver [WIKIPEDIA_ROADMAP.md](../WIKIPEDIA_ROADMAP.md).
 3. **Configurar sequência de 5 e-mails no MailPoet** — cada dia sem isso, inscritos entram sem boas-vindas.
 4. **Completar Google Knowledge Panel** — já reivindicado (KGMID `/g/11ff3mhh10`). Focar em adicionar foto oficial ao Wikidata (`P18`) para aparecer no painel.
 5. **Criar 3 vídeos TikTok/Reels** no formato "antes e depois" — testar o formato antes de escalar.
@@ -679,7 +638,7 @@ A estratégia de IA não é um truque técnico. É garantir que quando alguém p
 
 - [ ] 🔴 Submeter videoclipe para 2–3 festivais no FilmFreeway ($5–$15 cada)
 - [ ] 🔴 Criar entrada no IMDb após aceite no festival
-- [ ] 🔴 Iniciar rascunho da Wikipedia PT com base nas entrevistas publicadas
+- [ ] Wikipedia: adiada, ver [WIKIPEDIA_ROADMAP.md](../WIKIPEDIA_ROADMAP.md)
 - [ ] 🔴 Iniciar sequência de outreach com organizadores europeus
 - [ ] 🔴 Aparecer em 1–2 podcasts de Zouk/dança (com transcrição publicada no site)
 - [x] ✅ Lançar faixa no Beatport (via distribuidora compatível, sem migrar da Soundrop)

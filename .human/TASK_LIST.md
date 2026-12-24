@@ -105,16 +105,9 @@ Este diretório contém tarefas que exigem acesso humano a plataformas externas,
 
 ---
 
-### Wikipedia — Pesquisar e avaliar oportunidade
+### Wikipedia — não criar por enquanto
 
-**Por quê:** Wikipedia é uma das fontes mais citadas por LLMs e uma das principais âncoras do Knowledge Panel do Google. Um artigo sobre o **campeonato** (não sobre Zen Eyer diretamente) que mencione o vencedor de 2022 seria o sinal GEO mais forte possível.
-
-**Passos:**
-1. Pesquisar no Wikipedia em inglês e português: "International Zouk DJ Championship", "I Campeonato Internacional de DJs", "Campeonato Internacional de DJs de Zouk".
-2. Se **não existir artigo**: avaliar criar um artigo sobre o campeonato em si — focado nos fatos do evento, não em você. Um artigo neutro sobre o campeonato que mencione "o vencedor de 2022, Zen Eyer" tem maior chance de ser aceito do que um artigo biográfico.
-3. Se **já existir artigo**: verificar se menciona o resultado de 2022 e se o nome está correto.
-4. Qualquer artigo no Wikipedia sobre o campeonato deve citar fontes externas verificáveis (site do campeonato, notícia, etc.) — não pode citar apenas o próprio site do artista.
-5. Antes de criar, consultar as políticas de notoriedade do Wikipedia para artistas musicais e eventos.
+Seguir o passo a passo de [WIKIPEDIA_ROADMAP.md](WIKIPEDIA_ROADMAP.md), um item por vez.
 
 ---
 
