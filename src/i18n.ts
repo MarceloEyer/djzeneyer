@@ -1,6 +1,5 @@
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
-import LanguageDetector from 'i18next-browser-languagedetector';
 
 type SupportedLang = 'en' | 'pt';
 type SupportedNamespace =
@@ -76,10 +75,12 @@ i18n
       }
     },
   })
-  .use(LanguageDetector)
   .use(initReactI18next)
   .init({
-    fallbackLng: 'en',
+    // A URL é a única fonte do idioma: `/pt` e `/pt/...` são português, o resto é inglês.
+    lng: /^\/pt(\/|$)/.test(window.location.pathname) ? 'pt' : 'en',
+    // EN e PT têm paridade de chaves (checada no CI); um fallback baixaria os dois idiomas.
+    fallbackLng: false,
     debug: false,
     showSupportNotice: false,
     supportedLngs: ['en', 'pt'],
@@ -88,12 +89,6 @@ i18n
     load: 'languageOnly',
     nonExplicitSupportedLngs: true,
     cleanCode: true,
-    detection: {
-      order: ['path', 'localStorage', 'navigator', 'htmlTag'],
-      lookupFromPathIndex: 0,
-      caches: ['localStorage'],
-      convertDetectedLanguage: (lng: string) => normalizeLanguage(lng),
-    },
     returnNull: false,
     returnEmptyString: false,
     interpolation: { escapeValue: false },
