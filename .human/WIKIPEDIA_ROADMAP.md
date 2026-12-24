@@ -55,6 +55,9 @@ Releia antes de decidir: as regras mudam.
   Ajuda na consistência, mas sozinha não comprova notoriedade.
 - [ ] **3.2** (Marcelo, rascunho por agente) Procurar veículos que escrevam
   sobre o campeonato ou sobre o artista.
+- Onde tentar: veículos de dança social com histórico editorial (Dança em Foco,
+  DanceUK, Dance Magazine), podcasts com transcrição publicada e portais de
+  cultura (G1, R7, Folha).
 - [ ] **3.3** (Marcelo) Perguntar aos organizadores do campeonato o que foi
   publicado sobre ele por terceiros.
 
