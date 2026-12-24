@@ -1161,7 +1161,8 @@
       "copied": "Link copied!",
       "meta_title": "Zouk Persona Quiz | {{stageName}}",
       "meta_desc": "Who are you on the dance floor? Take the Zouk Persona Quiz to find out if you're a Lambadeiro, Technician, or the Creamy One!",
-      "you_are": "You are..."
+      "you_are": "You are...",
+      "h1": "Zouk Persona Quiz"
     }
   },
   "quiz_you_are": "You are...",

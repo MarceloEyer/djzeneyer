@@ -472,6 +472,7 @@ const ZoukPersonaQuizPage: React.FC = () => {
                 transition={QUESTION_TRANSITION}
                 className="bg-surface/80 backdrop-blur-md p-5 sm:p-8 rounded-2xl shadow-2xl border border-border/10"
               >
+                <h1 className="sr-only">{t('quiz.ui.h1')}</h1>
                 <div className="flex justify-between items-center mb-6 text-sm text-text/50 font-mono">
                   <span>{t('quiz.ui.question_count', { current: currentQuestion + 1, total: QUESTIONS.length })}</span>
                   <span>{t('quiz.ui.complete', { percent: Math.round((currentQuestion / QUESTIONS.length) * 100) })}</span>

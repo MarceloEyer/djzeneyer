@@ -111,7 +111,7 @@ const EventDetailContent = ({ id, lang }: { id: string; lang: string }) => {
   return (
     <div className="max-w-6xl mx-auto animate-in fade-in slide-in-from-bottom-4 duration-700">
       <HeadlessSEO
-        title={eventSeoTitle}
+        title={`${eventSeoTitle} | ${ARTIST.identity.stageName}`}
         description={cleanDescription.substring(0, 160)}
         url={`${origin}${getLocalizedRoute('events', lang as Language)}/${id}`}
         image={event.image || undefined}
