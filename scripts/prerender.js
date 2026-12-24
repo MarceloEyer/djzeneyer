@@ -791,6 +791,9 @@ async function prerender() {
     };
 
     let successCount = 0;
+    // dist/index.html é o molde que o vite preview entrega às rotas ainda não
+    // geradas. A home só é gravada no fim para o <head> dela (preloads) não vazar.
+    let homeHtml = null;
     const BATCH_SIZE = 5; // Process 5 routes concurrently to speed up CI/CD without blowing up memory
     const PRERENDER_WAIT_MS = Math.max(1, parseInt(process.env.PRERENDER_WAIT_MS || '3000', 10) || 3000);
 
@@ -885,7 +888,11 @@ async function prerender() {
             finalHtml = applyPrerenderScriptHashes(finalHtml, route);
             assertNoLocalhostUrls(finalHtml, route);
 
-            writeFileSync(outputPath, finalHtml, 'utf8');
+            if (route === '/' || route === '') {
+              homeHtml = finalHtml;
+            } else {
+              writeFileSync(outputPath, finalHtml, 'utf8');
+            }
             console.log(`✅ ${route} (${finalHtml.length}b)`);
             successCount++;
           }
@@ -902,6 +909,10 @@ async function prerender() {
           }
         }
       }));
+    }
+
+    if (homeHtml !== null) {
+      writeFileSync(join(CONFIG.distDir, 'index.html'), homeHtml, 'utf8');
     }
 
     console.log(`\n🎉 Prerender concluído: ${successCount}/${CONFIG.routes.length} rotas.`);
