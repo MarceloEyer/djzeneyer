@@ -110,10 +110,14 @@ export function buildDynamicGraph(opts: BuildDynamicGraphOpts): Record<string, u
       const endDateRaw = (event.ends_at as string) || (event.end_date as string);
 
       const parsedStartDate = Date.parse(startDate);
+      // A start time without offset is venue-local: keep the fallback end that way too,
+      // instead of converting it through the runtime's timezone.
+      const isLocalTime = /T[\d:.]+$/.test(startDate);
+      const endBase = isLocalTime ? Date.parse(`${startDate}Z`) : parsedStartDate;
       const endDate =
         endDateRaw ||
-        (!isNaN(parsedStartDate)
-          ? new Date(parsedStartDate + fourHoursMs).toISOString()
+        (!isNaN(endBase)
+          ? new Date(endBase + fourHoursMs).toISOString().slice(0, isLocalTime ? 19 : undefined)
           : undefined);
 
       const isPast = !isNaN(parsedStartDate) ? parsedStartDate < now : false;

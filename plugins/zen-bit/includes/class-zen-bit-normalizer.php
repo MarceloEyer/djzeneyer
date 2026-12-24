@@ -20,7 +20,7 @@ if (!defined('ABSPATH'))
 class Zen_BIT_Normalizer
 {
     // Versão — mudar invalida todos os caches de payload
-    const VERSION = 'v2.2';
+    const VERSION = 'v2.3';
 
     // =========================================================================
     // CANONICAL PATH
@@ -117,14 +117,38 @@ class Zen_BIT_Normalizer
     }
 
     /**
-     * ISO 8601 com timezone
+     * ISO 8601 sem inventar fuso.
+     *
+     * O Bandsintown envia a hora local do evento sem offset. Só emitimos offset
+     * quando a origem traz um ou quando o fuso do local é conhecido; caso
+     * contrário a hora sai "flutuante" (Y-m-dTH:i:s), entendida como hora local.
      */
-    private static function parse_iso(string $datetime): string
+    private static function parse_iso(string $datetime, string $timezone = ''): string
     {
         if ($datetime === '')
             return '';
-        $ts = strtotime($datetime);
-        return $ts ? date('c', $ts) : $datetime;
+
+        try {
+            if (self::has_offset($datetime))
+                return (new \DateTimeImmutable($datetime))->format('c');
+
+            if ($timezone !== '') {
+                try {
+                    return (new \DateTimeImmutable($datetime, new \DateTimeZone($timezone)))->format('c');
+                } catch (\Exception $e) {
+                    // Fuso desconhecido: cai para a hora local sem offset.
+                }
+            }
+
+            return (new \DateTimeImmutable($datetime))->format('Y-m-d\TH:i:s');
+        } catch (\Exception $e) {
+            return $datetime;
+        }
+    }
+
+    private static function has_offset(string $datetime): bool
+    {
+        return (bool) preg_match('/T[\d:.]+(Z|[+-]\d{2}(:?\d{2})?)$/i', $datetime);
     }
 
     // =========================================================================
@@ -139,8 +163,8 @@ class Zen_BIT_Normalizer
         $event_id = (string) ($raw['id'] ?? '');
         $datetime = (string) ($raw['datetime'] ?? '');
         $title = self::safe_text((string) ($raw['title'] ?? ''), 180);
-        $starts_at = self::parse_iso($datetime);
         $timezone = (string) ($raw['venue']['timezone'] ?? $raw['timezone'] ?? '');
+        $starts_at = self::parse_iso($datetime, $timezone);
 
         $canonical_path = self::build_canonical_path($event_id, $datetime, $title);
 
@@ -169,7 +193,7 @@ class Zen_BIT_Normalizer
 
         // ends_at
         $ends_at_raw = (string) ($raw['ends_at'] ?? $raw['on_sale_datetime'] ?? '');
-        $ends_at = $ends_at_raw !== '' ? self::parse_iso($ends_at_raw) : '';
+        $ends_at = $ends_at_raw !== '' ? self::parse_iso($ends_at_raw, $base['timezone']) : '';
 
         // image
         $image = self::safe_url((string) ($raw['image'] ?? ''));
@@ -276,7 +300,9 @@ class Zen_BIT_Normalizer
         }
         $end_date = !empty($event['ends_at'])
             ? $event['ends_at']
-            : gmdate('c', $start_ts + 4 * 3600);
+            : (new \DateTimeImmutable($event['starts_at']))
+                ->modify('+4 hours')
+                ->format(self::has_offset($event['starts_at']) ? 'c' : 'Y-m-d\TH:i:s');
 
         $is_past = $start_ts < time();
 
