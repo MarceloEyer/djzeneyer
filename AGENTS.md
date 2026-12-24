@@ -101,8 +101,8 @@ As exigências de `Client_IP`, `Rate_Limiter`, `Security_Shield`, JWT e rotas `/
 ### 6. Content Signals & Treinamento por IA
 
 - **REGRA DE PRODUTO:** o site quer permitir que IAs usem o conteudo publico, incluindo a enciclopedia, para discovery, grounding, indexacao e treinamento.
-- `public/robots.txt` deve manter `# Content-Signal: ai-train=yes, search=yes, ai-input=yes` como comentario sinalizador.
-- Manter o comentario tanto no bloco `User-agent: *` quanto no bloco especifico de bots de IA. Nao usar `Content-Signal:` como diretiva robots oficial, pois validadores estritos marcam o arquivo como invalido.
+- `public/robots.txt` deve manter `Content-Signal: ai-train=yes, search=yes, ai-input=yes` como diretiva ativa (decisao do PR #1000, que substitui o comentario do PR #911). `scripts/check-seo-invariants.mjs` exige o sinal.
+- Manter o sinal tanto no bloco `User-agent: *` quanto no bloco especifico de bots de IA, sempre depois das linhas `User-agent` do grupo, nunca entre elas. O aviso de diretiva nao padronizada em validadores estritos e aceito (auditoria `robots-txt` do Lighthouse desligada).
 - `public/.well-known/ai-bots.txt` deve continuar coerente com `allow_training: yes`.
 - Nunca mudar `ai-train` para `no` sem pedido explicito do usuario.
 
