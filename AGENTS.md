@@ -29,6 +29,14 @@ Leia também `.context/CANONICAL_FACTS.md` antes de qualquer texto público, dad
 - **Auto-merge:** habilitar em PRs pequenos/baixo risco quando os checks obrigatórios do GitHub forem suficientes.
 - **Documentação de setup:** ver `.github/AUTOMATION_SETUP.md`.
 
+### 0.1 Cache longo é decisão de produto (leia antes de mexer em qualquer cache)
+
+- **O site muda pouco.** Eventos são atualizados menos de uma vez por semana e anunciados com muita antecedência; o restante muda ainda menos. Não há notícias nem conteúdo urgente.
+- **Cache longo e conteúdo desatualizado por horas são aceitáveis e desejados**, inclusive para eventos, `/wp-json/`, `/feed/`, `/api/`, HTML, sitemaps e `llms*.txt`.
+- **Não reduza TTL, `staleTime` ou `Cache-Control`, não adicione NOCACHE, purga automática nem busca em tempo real** para "manter os dados frescos". Também não abra PR nem marque isso como bug em review.
+- Exceções: rotas privadas ou por usuário (carrinho, checkout, conta, autenticação, gamificação) continuam sem cache compartilhado. Quando o **formato** dos dados mudar, versionar a chave de cache é correto.
+- Só altere a política de cache se o mantenedor pedir explicitamente. Detalhes: `.context/OPERATIONS.md` (seção "Cache e Deploy") e `LEARNINGS.md`.
+
 ### 1. Sanitização de URLs (`safeUrl`)
 
 A função `safeUrl(url)` retorna `'#'` (que é truthy).
