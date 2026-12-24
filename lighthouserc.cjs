@@ -1,3 +1,6 @@
+const { execFileSync } = require('node:child_process');
+const { readFileSync } = require('node:fs');
+
 const target = process.env.LIGHTHOUSE_TARGET === 'production' ? 'production' : 'local';
 const profile = process.env.LIGHTHOUSE_PROFILE === 'mobile' ? 'mobile' : 'desktop';
 
@@ -8,12 +11,41 @@ const runCacheKey = [process.env.GITHUB_RUN_ID, process.env.GITHUB_RUN_ATTEMPT]
   .filter(Boolean)
   .join('-') || 'local';
 
+// Eventos saem do ar depois da data, então a página de evento auditada vem do
+// sitemap a cada execução. Sem sitemap ou sem evento futuro, ela fica de fora.
+function findUpcomingEventPath() {
+  try {
+    const xml = isProduction
+      ? execFileSync(
+          process.execPath,
+          [
+            '-e',
+            'fetch(process.argv[1]).then((r) => (r.ok ? r.text() : Promise.reject())).then((t) => process.stdout.write(t)).catch(() => process.exit(1))',
+            new URL('/sitemap-events.xml', baseUrl).toString(),
+          ],
+          { encoding: 'utf8', timeout: 20000 },
+        )
+      : readFileSync('dist/sitemap-events.xml', 'utf8');
+    const today = new Date().toISOString().slice(0, 10);
+    return [...xml.matchAll(/<loc>[^<]*?(\/zouk-events\/(\d{4}-\d{2}-\d{2})-[^<]+)<\/loc>/g)]
+      .filter(([, , date]) => date > today)
+      .sort((a, b) => a[2].localeCompare(b[2]))[0]?.[1];
+  } catch {
+    return undefined;
+  }
+}
+
+const eventPath = findUpcomingEventPath();
+if (!eventPath) {
+  console.error('[lighthouserc] nenhum evento futuro no sitemap; página de evento não auditada.');
+}
+
 const urls = [
   '/',
   '/pt/eventos-zouk/',
   '/faq/',
   '/work-with-me/',
-  '/zouk-events/2026-12-18-one-zouk-brazilian-congress-2026-109206275/',
+  ...(eventPath ? [eventPath] : []),
   '/releases/',
   '/zouk-music/',
   `/shop/?lhci=${runCacheKey}`,
