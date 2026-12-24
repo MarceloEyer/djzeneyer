@@ -320,7 +320,6 @@
   },
   "detail": {
     "question": "What is {{term}} in Brazilian Zouk?",
-    "question_standalone": "What is {{term}}?",
     "back_to_encyclopedia": "Back to the Brazilian Zouk Encyclopedia",
     "related_terms": "Related encyclopedia terms"
   }

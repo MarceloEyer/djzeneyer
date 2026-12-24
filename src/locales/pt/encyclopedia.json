@@ -320,7 +320,6 @@
   },
   "detail": {
     "question": "O que é {{term}} no Zouk Brasileiro?",
-    "question_standalone": "O que é {{term}}?",
     "back_to_encyclopedia": "Voltar para a Enciclopédia de Zouk Brasileiro",
     "related_terms": "Termos relacionados da enciclopédia"
   }
