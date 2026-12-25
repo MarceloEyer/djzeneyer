@@ -1199,10 +1199,21 @@
     },
     "zouk_festivals": {
       "seo_title": "Global Brazilian Zouk Festivals Directory | DJ Zen Eyer",
-      "seo_description": "Discover the best Brazilian Zouk festivals and congresses around the world.",
+      "seo_description": "Brazilian Zouk congresses, marathons and festivals around the world, with official links.",
       "breadcrumb": "Festivals",
       "h1": "Global Zouk Festivals",
-      "past_editions": "Past Editions"
+      "past_editions": "Past Editions",
+      "intro": "A directory of Brazilian Zouk congresses, marathons and festivals, with links to the organizers. Dates, lineups and prices change, so always confirm them on the official page before buying a ticket or a flight.",
+      "guide_title": "Congress, marathon or festival?",
+      "guide_congress": "A congress combines workshops during the day with parties at night, often with guest teachers, performances and Jack and Jill competitions. It suits dancers who want to learn and dance on the same trip.",
+      "guide_marathon": "A marathon is mostly social dancing, with long parties, several DJs and few or no classes. It suits dancers who are already comfortable on the floor.",
+      "guide_festival": "Organizers use \"festival\" for many formats, so read the program. Check the schedule, class levels, the venue, what each pass includes and the refund policy.",
+      "about": {
+        "one_zouk": "Four days at McLaren Vale, South Australia, with on-site accommodation. The program includes longer courses, a Brazilian Zouk marathon, Jack and Jill competitions, performances and social dancing every night.",
+        "dutch_zouk": "A four-day congress in the Netherlands run by a non-profit volunteer foundation, with workshops, masterclasses, intensives, Jack and Jill in three levels and parties with DJs in several rooms.",
+        "prague": "Held in Prague by Carlos and Fernanda da Silva. It brings together the congress, a Zouk marathon and a teacher training course, with workshops, Jack and Jill, parties and a boat party.",
+        "rio": "A congress linked to Renata Peçanha, one of the pioneers of Brazilian Zouk, with workshops, themed dance parties and Jack and Jill, alongside the Lamba Rio Congress."
+      }
     },
     "artist_collaborations": {
       "seo_title": "Artist Collaborations & Interviews | DJ Zen Eyer",

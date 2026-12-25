@@ -2,6 +2,8 @@
 // Central type definitions for the Zen Eyer application
 
 export interface Festival {
+  /** Key under hub_pages.zouk_festivals.about; only for events whose official page was checked. */
+  aboutKey?: string;
   name: string;
   country: string;
   flag: string;

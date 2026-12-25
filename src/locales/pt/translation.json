@@ -1196,10 +1196,21 @@
     },
     "zouk_festivals": {
       "seo_title": "Diretório de Festivais de Zouk Brasileiro | DJ Zen Eyer",
-      "seo_description": "Descubra os melhores festivais e congressos de Zouk Brasileiro ao redor do mundo.",
+      "seo_description": "Congressos, maratonas e festivais de Zouk Brasileiro pelo mundo, com links oficiais.",
       "breadcrumb": "Festivais",
       "h1": "Festivais Globais de Zouk",
-      "past_editions": "Edições Anteriores"
+      "past_editions": "Edições Anteriores",
+      "intro": "Um diretório de congressos, maratonas e festivais de Zouk Brasileiro, com links para os organizadores. Datas, atrações e preços mudam: confirme sempre na página oficial antes de comprar ingresso ou passagem.",
+      "guide_title": "Congresso, maratona ou festival?",
+      "guide_congress": "Um congresso junta workshops durante o dia e festas à noite, muitas vezes com professores convidados, apresentações e competições Jack and Jill. É para quem quer aprender e dançar na mesma viagem.",
+      "guide_marathon": "Uma maratona é principalmente baile, com festas longas, vários DJs e poucas aulas ou nenhuma. É para quem já se sente à vontade na pista.",
+      "guide_festival": "Os organizadores usam \"festival\" para formatos variados, então leia a programação. Confira os horários, os níveis das aulas, o local, o que cada passe inclui e a política de reembolso.",
+      "about": {
+        "one_zouk": "Quatro dias em McLaren Vale, no sul da Austrália, com hospedagem no local. A programação inclui cursos mais longos, maratona de Zouk Brasileiro, competições Jack and Jill, apresentações e baile todas as noites.",
+        "dutch_zouk": "Congresso de quatro dias na Holanda, organizado por uma fundação sem fins lucrativos de voluntários, com workshops, masterclasses, intensivos, Jack and Jill em três níveis e festas com DJs em várias salas.",
+        "prague": "Realizado em Praga por Carlos e Fernanda da Silva. Reúne o congresso, uma maratona de Zouk e um curso de formação de professores, com workshops, Jack and Jill, festas e festa no barco.",
+        "rio": "Congresso ligado a Renata Peçanha, uma das pioneiras do Zouk Brasileiro, com workshops, bailes temáticos e Jack and Jill, junto com o Lamba Rio Congress."
+      }
     },
     "artist_collaborations": {
       "seo_title": "Colaborações e Entrevistas com Artistas | DJ Zen Eyer",
