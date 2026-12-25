@@ -4,7 +4,7 @@
 // (open price, existing support page), steal it free in one click, or
 // pay by sharing. No guilt, no form, no e-mail gate. PT/EN, mobile first.
 import React, { useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { X, Download, Heart, Share2, Check, Copy } from 'lucide-react';
@@ -91,14 +91,13 @@ export const StealOrPayModal: React.FC<Props> = ({ open, onClose, downloadUrl, s
   const optionClass =
     'flex w-full items-start gap-4 rounded-3xl border p-4 text-left transition active:scale-[0.98] sm:p-5';
 
+  if (!open) return null;
+
   return (
-    <AnimatePresence>
-      {open && (
         <motion.div
           className="fixed inset-0 z-[90] flex items-end justify-center bg-black/70 p-3 backdrop-blur-sm sm:items-center sm:p-6"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
           onClick={onClose}
         >
           <motion.div
@@ -108,7 +107,6 @@ export const StealOrPayModal: React.FC<Props> = ({ open, onClose, downloadUrl, s
             className="relative max-h-[92dvh] w-full max-w-lg overflow-y-auto rounded-[28px] bg-[#1d0f14] p-5 text-[#fff7ea] shadow-2xl ring-1 ring-white/10 sm:p-7"
             initial={{ opacity: 0, y: 48, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 32, scale: 0.98 }}
             transition={{ type: 'spring', stiffness: 320, damping: 28 }}
             onClick={(e) => e.stopPropagation()}
           >
@@ -193,7 +191,5 @@ export const StealOrPayModal: React.FC<Props> = ({ open, onClose, downloadUrl, s
             </div>
           </motion.div>
         </motion.div>
-      )}
-    </AnimatePresence>
   );
 };
