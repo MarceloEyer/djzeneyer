@@ -2,6 +2,8 @@
 // Authenticated queries — require JWT token or WP nonce. Short-to-medium TTLs.
 
 import { useQuery } from '@tanstack/react-query';
+import { storeApiFetch } from '../lib/storeApi';
+import { StoreCartSchema } from '../lib/storeCart';
 
 /** Extracts a stable user ID from a ZenEyer JWT without verifying the signature.
  *  ZenEyer tokens store the user ID at `data.user_id` (not the standard `sub`).
@@ -21,7 +23,7 @@ const jwtSub = (token: string | undefined): string => {
   }
 };
 import { z } from 'zod';
-import { buildApiUrl, getAuthHeaders } from '../config/api';
+import { buildApiUrl } from '../config/api';
 import { fetchWithAuthRetry } from '../lib/fetchWithAuthRetry';
 import { QUERY_KEYS, STALE_TIME } from '../config/queryClient';
 import type { ZenGameUserData } from '../types/gamification';
@@ -142,14 +144,9 @@ export const useCartQuery = () =>
   useQuery({
     queryKey: QUERY_KEYS.cart.current,
     queryFn: async () => {
-      const apiUrl = buildApiUrl('wc/store/v1/cart');
-      const nonce = window.wpData?.nonce ?? '';
-      const res = await fetch(apiUrl, {
-        headers: { 'Content-Type': 'application/json', 'X-WP-Nonce': nonce },
-        credentials: 'include',
-      });
+      const res = await storeApiFetch('cart');
       if (!res.ok) throw new Error('Failed to fetch cart');
-      return res.json();
+      return StoreCartSchema.parse(await res.json());
     },
     staleTime: STALE_TIME.CART,
     refetchOnWindowFocus: true,
@@ -287,7 +284,6 @@ export const downloadPrivateMusicTrack = async (trackId: number, token: string):
 };
 
 interface CheckoutData {
-  payment_methods: Array<{ id: string; title: string; description: string }>;
   billing_address: {
     first_name?: string;
     last_name?: string;
@@ -305,11 +301,7 @@ export const useCheckoutQuery = () =>
   useQuery<CheckoutData>({
     queryKey: QUERY_KEYS.checkout.current,
     queryFn: async (): Promise<CheckoutData> => {
-      const apiUrl = buildApiUrl('wc/store/v1/checkout');
-      const res = await fetch(apiUrl, {
-        headers: getAuthHeaders() as HeadersInit,
-        credentials: 'include',
-      });
+      const res = await storeApiFetch('checkout');
       if (!res.ok) throw new Error(`Failed to fetch checkout data: HTTP ${res.status}`);
       return res.json() as Promise<CheckoutData>;
     },
