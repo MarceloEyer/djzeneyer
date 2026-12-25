@@ -36,13 +36,14 @@ const renderApp = () => {
 
 // O createRoot substitui o HTML prerenderizado. Se o chunk e as traduções da rota
 // ainda não chegaram, o conteúdo pronto vira spinner; por isso esperamos por eles.
-const PREPARE_TIMEOUT_MS = 8000;
+const PREPARE_TIMEOUT_MS = 1500;
 
 if (isPrerenderedFor(window.location.pathname)) {
-  const timeout = new Promise<void>((resolve) => window.setTimeout(resolve, PREPARE_TIMEOUT_MS));
+  let timeoutId: number | undefined;
+  const timeout = new Promise<void>((resolve) => { timeoutId = window.setTimeout(resolve, PREPARE_TIMEOUT_MS); });
   void Promise.race([prepareInitialRoute(window.location.pathname), timeout])
     .catch(() => undefined) // Sem preparo, o Suspense e o retry de chunk assumem.
-    .finally(renderApp);
+    .finally(() => { window.clearTimeout(timeoutId); renderApp(); });
 } else {
   renderApp();
 }
