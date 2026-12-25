@@ -4,7 +4,7 @@
 // downloads (Grab & Go) right below it, visible without scrolling.
 // Ideology leads (Cremosidade), not awards.
 
-import React, { useMemo } from 'react';
+import React, { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import { Link, Navigate, useLocation } from 'react-router-dom';
@@ -13,6 +13,7 @@ import {
   Calendar, Mail, Download, ArrowUpRight, MessageCircle, Sparkles, Play,
 } from 'lucide-react';
 import { HeadlessSEO } from '../components/HeadlessSEO';
+import { StealOrPayModal } from '../components/StealOrPayModal';
 import { useBranding } from '../contexts/BrandingContext';
 import { ARTIST } from '../data/artistData';
 import { getLocalizedRoute } from '../config/routes';
@@ -75,6 +76,7 @@ const ZenLinkPageComponent = () => {
   const { artist } = useBranding();
   const location = useLocation();
   const lang = i18n.language.startsWith('pt') ? 'pt' : 'en';
+  const [stealOpen, setStealOpen] = useState(false);
 
 
   const blocks = useMemo<MainBlock[]>(() => {
@@ -208,7 +210,18 @@ const ZenLinkPageComponent = () => {
 
     return (
       <motion.div key={block.key} variants={itemVariants}>
-        {block.internal ? (
+        {block.key === 'grab-go' ? (
+          <motion.button
+            type="button"
+            onClick={() => setStealOpen(true)}
+            whileHover={HOVER}
+            whileTap={TAP}
+            className={className}
+            aria-label={`${block.title} — ${block.subtitle}`}
+          >
+            {inner}
+          </motion.button>
+        ) : block.internal ? (
           <motion.div whileHover={HOVER} whileTap={TAP}>
             <Link to={block.url} className={className} aria-label={`${block.title} — ${block.subtitle}`}>
               {inner}
@@ -344,6 +357,12 @@ const ZenLinkPageComponent = () => {
             <p className="mt-2 text-xs italic text-[#f7e8d5]/45">{t('zenlink.footer_slogan')}</p>
           </motion.footer>
         </motion.div>
+        <StealOrPayModal
+          open={stealOpen}
+          onClose={() => setStealOpen(false)}
+          downloadUrl="https://download.djzeneyer.com"
+          supportPath={getLocalizedRoute('support', lang)}
+        />
       </main>
     </>
   );

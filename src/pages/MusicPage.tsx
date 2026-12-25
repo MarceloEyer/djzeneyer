@@ -1,8 +1,9 @@
 // src/pages/MusicPage.tsx
-import React, { useMemo } from 'react';
+import React, { useMemo, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { useTranslation, Trans } from 'react-i18next';
 import { HeadlessSEO } from '../components/HeadlessSEO';
+import { StealOrPayModal } from '../components/StealOrPayModal';
 import { Breadcrumb } from '../components/Breadcrumb';
 import { Music2, Cloud, ExternalLink, Download, Coffee } from 'lucide-react';
 import { YouTubeIcon } from '../components/icons/BrandIcons';
@@ -86,6 +87,7 @@ const MusicPage: React.FC = () => {
   const prefersReducedMotion = useReducedMotion();
   const enableEntryMotion = !prefersReducedMotion;
   const trackInteraction = useTrackInteraction(user?.token);
+  const [stealOpen, setStealOpen] = useState(false);
 
   const handleTrackInteraction = (action: string, objectId?: number, url?: string) => {
     trackInteraction.mutate({ action, objectId });
@@ -256,7 +258,7 @@ const MusicPage: React.FC = () => {
               </h2>
               <p className="text-text/75 sm:text-text/60 mb-8 max-w-xs">{t('music.steal_desc')}</p>
               <button
-                onClick={() => handleTrackInteraction('download_hub', 0, 'https://download.djzeneyer.com')}
+                onClick={() => { trackInteraction.mutate({ action: 'steal_modal_open', objectId: 0 }); setStealOpen(true); }}
                 className="inline-flex items-center gap-2 bg-error hover:bg-error/80 text-white font-black px-8 py-3 rounded-full transition-all hover:scale-105 active:scale-95 shadow-lg shadow-error/20"
               >
                 {t('music.steal_cta')} <ExternalLink size={16} />
@@ -331,6 +333,13 @@ const MusicPage: React.FC = () => {
 
         </div>
       </div>
+      <StealOrPayModal
+        open={stealOpen}
+        onClose={() => setStealOpen(false)}
+        downloadUrl="https://download.djzeneyer.com"
+        supportPath={getLocalizedRoute('support', currentLang)}
+        onChoice={(choice) => trackInteraction.mutate({ action: `steal_modal_${choice}`, objectId: 0 })}
+      />
     </>
   );
 };
