@@ -10,43 +10,6 @@ import { Link } from 'react-router-dom';
 import { X, Download, Heart, Share2, Check, Copy } from 'lucide-react';
 import { ARTIST } from '../data/artistData';
 
-const COPY = {
-  en: {
-    eyebrow: 'Hold on. Security alert.',
-    title: "You're about to steal from me.",
-    body: 'Good news: I left the door open on purpose. The price is whatever you feel like — including zero. No guilt, no forms, no "are you sure?" popups. Well… except this one.',
-    payTitle: 'Pay what you want',
-    paySub: 'Any amount, any currency. Even the price of a coffee you were going to spill anyway.',
-    stealTitle: 'Steal it — free',
-    stealSub: 'One click and it\'s yours. I insist. Tell no one. Or tell everyone: that also counts as paying.',
-    shareTitle: 'Pay by sharing',
-    shareSub: 'Post it, tag me, send it to a dancer friend. Fame is also currency. Allegedly.',
-    phrase: 'I stole this from Zen Eyer and he let me. @djzeneyer',
-    copy: 'Copy the confession',
-    copied: 'Copied. No take-backs.',
-    instagram: 'Open Instagram',
-    footer: 'Haste is the enemy of creaminess. Guilt too.',
-    close: 'Close',
-  },
-  pt: {
-    eyebrow: 'Peraí. Alerta de segurança.',
-    title: 'Você está prestes a me roubar.',
-    body: 'Boa notícia: deixei a porta aberta de propósito. O preço é o que você quiser — inclusive zero. Sem culpa, sem formulário, sem pop-up de "tem certeza?". Bom… exceto este aqui.',
-    payTitle: 'Pague quanto quiser',
-    paySub: 'Qualquer valor, qualquer moeda. Até o preço de um café que você ia derramar mesmo.',
-    stealTitle: 'Roubar — de graça',
-    stealSub: 'Um clique e é seu. Eu insisto. Não conta pra ninguém. Ou conta pra todo mundo: isso também conta como pagar.',
-    shareTitle: 'Pagar compartilhando',
-    shareSub: 'Posta, me marca, manda pra um amigo dançarino. Fama também é moeda. Dizem.',
-    phrase: 'Roubei isso do Zen Eyer e ele deixou. @djzeneyer',
-    copy: 'Copiar a confissão',
-    copied: 'Copiado. Sem devolução.',
-    instagram: 'Abrir Instagram',
-    footer: 'A pressa é inimiga da cremosidade. A culpa também.',
-    close: 'Fechar',
-  },
-} as const;
-
 export type StealChoice = 'pay' | 'steal' | 'share';
 
 interface Props {
@@ -58,33 +21,55 @@ interface Props {
 }
 
 export const StealOrPayModal: React.FC<Props> = ({ open, onClose, downloadUrl, supportPath, onChoice }) => {
-  const { i18n } = useTranslation();
-  const lang = i18n.language.startsWith('pt') ? 'pt' : 'en';
-  const c = COPY[lang];
+  const { t } = useTranslation();
+  const c = {
+    eyebrow: t('steal_modal.eyebrow'),
+    title: t('steal_modal.title'),
+    body: t('steal_modal.body'),
+    payTitle: t('steal_modal.payTitle'),
+    paySub: t('steal_modal.paySub'),
+    stealTitle: t('steal_modal.stealTitle'),
+    stealSub: t('steal_modal.stealSub'),
+    shareTitle: t('steal_modal.shareTitle'),
+    shareSub: t('steal_modal.shareSub'),
+    phrase: t('steal_modal.phrase'),
+    copy: t('steal_modal.copy'),
+    copied: t('steal_modal.copied'),
+    instagram: t('steal_modal.instagram'),
+    footer: t('steal_modal.footer'),
+    close: t('steal_modal.close'),
+  };
   const [copied, setCopied] = useState(false);
   const closeRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const [copyFailed, setCopyFailed] = useState(false);
 
   useEffect(() => {
-    if (!open) return;
+    const dialog = dialogRef.current;
+    if (!open || !dialog) return;
+    const trigger = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     setCopied(false);
+    setCopyFailed(false);
+    dialog.showModal();
     closeRef.current?.focus();
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
-    document.addEventListener('keydown', onKey);
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     return () => {
-      document.removeEventListener('keydown', onKey);
+      dialog.close();
       document.body.style.overflow = prevOverflow;
+      if (trigger?.isConnected) trigger.focus();
     };
-  }, [open, onClose]);
+  }, [open]);
 
   const copyPhrase = async () => {
-    onChoice?.('share');
     try {
       await navigator.clipboard.writeText(c.phrase);
       setCopied(true);
+      setCopyFailed(false);
+      onChoice?.('share');
     } catch {
       setCopied(false);
+      setCopyFailed(true);
     }
   };
 
@@ -94,11 +79,11 @@ export const StealOrPayModal: React.FC<Props> = ({ open, onClose, downloadUrl, s
   if (!open) return null;
 
   return (
-        <motion.div
-          className="fixed inset-0 z-[90] flex items-end justify-center bg-black/70 p-3 backdrop-blur-sm sm:items-center sm:p-6"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          onClick={onClose}
+        <dialog
+          ref={dialogRef}
+          className="fixed inset-0 m-0 h-full max-h-none w-full max-w-none items-end justify-center bg-black/70 p-3 backdrop:bg-transparent sm:items-center sm:p-6 open:flex"
+          onCancel={(event) => { event.preventDefault(); onClose(); }}
+          onClick={(event) => { if (event.target === event.currentTarget) onClose(); }}
         >
           <motion.div
             role="dialog"
@@ -164,6 +149,7 @@ export const StealOrPayModal: React.FC<Props> = ({ open, onClose, downloadUrl, s
                   <span className="min-w-0 flex-1">
                     <span className="block text-lg font-extrabold leading-tight">{c.shareTitle}</span>
                     <span className="mt-0.5 block text-[13px] font-medium leading-snug text-[#f7e8d5]/75">{c.shareSub}</span>
+                    {copyFailed && <span role="alert" className="mt-2 block text-sm">{t('steal_modal.copyFailed')} {c.phrase}</span>}
                     <span className="mt-3 flex flex-wrap gap-2">
                       <button
                         type="button"
@@ -190,6 +176,6 @@ export const StealOrPayModal: React.FC<Props> = ({ open, onClose, downloadUrl, s
               <p className="mt-6 text-center text-xs italic text-[#f7e8d5]/50">{c.footer}</p>
             </div>
           </motion.div>
-        </motion.div>
+        </dialog>
   );
 };
