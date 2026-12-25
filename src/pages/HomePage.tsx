@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { HeadlessSEO } from '../components/HeadlessSEO';
 import { HomeDjFaq } from '../components/HomeDjFaq';
+import { LazyEventsList } from '../components/LazyEventsList';
 import { ARTIST } from '../data/artistData';
 import { ARTIST_SCHEMA_BASE, MUSICGROUP_SCHEMA } from '../data/artist.schema';
 import { useZenSeoSettings } from '../hooks/useQueries';
@@ -55,10 +56,6 @@ const FEATURES_DATA = [
 ] as const;
 
 const STATS_BASE = [{ value: '2×', labelKey: 'stat_champion', icon: Trophy }] as const;
-
-const LazyEventsList = React.lazy(() =>
-  import('../components/EventsList').then((module) => ({ default: module.EventsList }))
-);
 
 const HOME_HERO_IMAGES: Record<SiteTheme, {
   defaultSrc: string;
