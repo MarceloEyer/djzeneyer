@@ -68,16 +68,16 @@ export default defineConfig(({ command, mode }) => {
           assetFileNames: 'assets/[name]-[hash].[ext]',
           chunkFileNames: 'assets/[name]-[hash].js',
           entryFileNames: 'assets/[name]-[hash].js',
+          // Só agrupa o que toda página usa, casando o nome exato do pacote.
+          // O resto fica a cargo do Rolldown, que mantém cada dependência junto
+          // das rotas lazy que a importam. Um grupo "vendor" genérico, ou casar
+          // por substring ('react'), puxaria essas libs para o carregamento inicial.
           manualChunks(id) {
-            if (id.includes('framer-motion')) return;
-            if (id.includes('node_modules')) {
-              if (id.includes('react-dom') || id.includes('react-router')) return 'vendor-react';
-              if (id.includes('react')) return 'vendor-react';
-              if (id.includes('i18next')) return 'vendor-i18n';
-              if (id.includes('@tanstack')) return 'vendor-query';
-              if (id.includes('lucide')) return 'vendor-icons';
-              return 'vendor';
-            }
+            const pkg = id.match(/.*node_modules[\\/]((?:@[^\\/]+[\\/])?[^\\/]+)/)?.[1]?.replaceAll('\\', '/');
+            if (!pkg) return;
+            if (['react', 'react-dom', 'react-router', 'react-router-dom', 'scheduler'].includes(pkg)) return 'vendor-react';
+            if (pkg === 'i18next' || pkg === 'react-i18next') return 'vendor-i18n';
+            if (pkg === '@tanstack/react-query' || pkg === '@tanstack/query-core') return 'vendor-query';
           },
         },
       },
