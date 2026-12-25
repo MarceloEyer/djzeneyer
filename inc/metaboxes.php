@@ -15,6 +15,9 @@ function djz_music_links_html($post) {
     $youtube    = get_post_meta($post->ID, 'youtube_url', true);
 
     wp_nonce_field('zen_save_music', 'zen_music_nonce');
+    foreach (['audio_url' => $download, 'soundcloud_url' => $soundcloud, 'youtube_url' => $youtube] as $key => $value) {
+        echo '<input type="hidden" name="zen_original_' . esc_attr($key) . '" value="' . esc_attr($value) . '">';
+    }
     ?>
     <div style="display:grid;gap:15px;padding:15px;background:#f0f6fc;border:1px solid #cce5ff;border-radius:5px;">
 
@@ -81,9 +84,12 @@ if (is_admin()) {
         $fields = ['audio_url', 'soundcloud_url', 'youtube_url'];
         
         foreach ($fields as $field) {
-            if (isset($_POST[$field])) {
-                update_post_meta($post_id, $field, esc_url_raw($_POST[$field]));
-            }
+            $original_key = 'zen_original_' . $field;
+            if (!isset($_POST[$field], $_POST[$original_key]) || !is_string($_POST[$field]) || !is_string($_POST[$original_key])) continue;
+            $value = esc_url_raw(wp_unslash($_POST[$field]));
+            $original = esc_url_raw(wp_unslash($_POST[$original_key]));
+            // Preserve edits made in the native custom fields panel when this field was unchanged.
+            if ($value !== $original) update_post_meta($post_id, $field, $value);
         }
     });
 }
