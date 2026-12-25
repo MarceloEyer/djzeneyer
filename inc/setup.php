@@ -304,6 +304,16 @@ function djz_remove_query_strings($src)
 
 add_filter('wp_lazy_loading_enabled', '__return_true');
 
+// Miniaturas de PNG saem em WebP (a arte dos produtos é enviada em PNG).
+// Vale para novos uploads; imagens antigas precisam ter as miniaturas regeradas.
+add_filter('image_editor_output_format', function ($formats) {
+    if (wp_image_editor_supports(['mime_type' => 'image/webp'])) {
+        $formats['image/png'] = 'image/webp';
+    }
+
+    return $formats;
+});
+
 add_filter('wp_get_attachment_image_attributes', function ($attr) {
     static $first = true;
 
