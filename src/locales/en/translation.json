@@ -1250,5 +1250,23 @@
   "tickets": {
     "tbd": "TBD",
     "location_online_tbd": "Online/TBD"
+  },
+  "steal_modal": {
+    "eyebrow": "Hold on. Security alert.",
+    "title": "You're about to steal from me.",
+    "body": "Good news: I left the door open on purpose. The price is whatever you feel like — including zero. No guilt, no forms, no \"are you sure?\" popups. Well… except this one.",
+    "payTitle": "Pay what you want",
+    "paySub": "Any amount, any currency. Even the price of a coffee you were going to spill anyway.",
+    "stealTitle": "Steal it — free",
+    "stealSub": "One click and it's yours. I insist. Tell no one. Or tell everyone: that also counts as paying.",
+    "shareTitle": "Pay by sharing",
+    "shareSub": "Post it, tag me, send it to a dancer friend. Fame is also currency. Allegedly.",
+    "phrase": "I stole this from Zen Eyer and he let me. @djzeneyer",
+    "copy": "Copy the confession",
+    "copied": "Copied. No take-backs.",
+    "instagram": "Open Instagram",
+    "footer": "Haste is the enemy of creaminess. Guilt too.",
+    "close": "Close",
+    "copyFailed": "Could not copy. Select the phrase below."
   }
 }
