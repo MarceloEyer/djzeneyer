@@ -1250,5 +1250,23 @@
   "tickets": {
     "tbd": "A definir",
     "location_online_tbd": "Online/a definir"
+  },
+  "steal_modal": {
+    "eyebrow": "Peraí. Alerta de segurança.",
+    "title": "Você está prestes a me roubar.",
+    "body": "Boa notícia: deixei a porta aberta de propósito. O preço é o que você quiser — inclusive zero. Sem culpa, sem formulário, sem pop-up de \"tem certeza?\". Bom… exceto este aqui.",
+    "payTitle": "Pague quanto quiser",
+    "paySub": "Qualquer valor, qualquer moeda. Até o preço de um café que você ia derramar mesmo.",
+    "stealTitle": "Roubar — de graça",
+    "stealSub": "Um clique e é seu. Eu insisto. Não conta pra ninguém. Ou conta pra todo mundo: isso também conta como pagar.",
+    "shareTitle": "Pagar compartilhando",
+    "shareSub": "Posta, me marca, manda pra um amigo dançarino. Fama também é moeda. Dizem.",
+    "phrase": "Roubei isso do Zen Eyer e ele deixou. @djzeneyer",
+    "copy": "Copiar a confissão",
+    "copied": "Copiado. Sem devolução.",
+    "instagram": "Abrir Instagram",
+    "footer": "A pressa é inimiga da cremosidade. A culpa também.",
+    "close": "Fechar",
+    "copyFailed": "Não foi possível copiar. Selecione a frase abaixo."
   }
 }
