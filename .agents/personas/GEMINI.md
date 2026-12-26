@@ -22,7 +22,7 @@ Este arquivo nao tenta repetir toda a base do projeto. Ele serve para ajustes de
 
 ## Stack
 
-Ver `package.json` para versoes exatas. Tecnologias principais: React, TypeScript, Vite (OXC minifier padrao), Tailwind, React Query v5, React Router, i18next | Backend: WordPress, PHP 8.3+, WooCommerce (HPOS ativo), GamiPress | Infra: Hostinger VPS, LiteSpeed, Cloudflare, GitHub Actions | Node: ver `package.json#engines`.
+Ver `package.json` para versoes exatas. Tecnologias principais: React, TypeScript, Vite (OXC minifier padrao), Tailwind, React Query v5, React Router, i18next | Backend: WordPress/PHP atuais (atualização automática no servidor), WooCommerce (HPOS ativo), GamiPress | Infra: Hostinger VPS, LiteSpeed, Cloudflare, GitHub Actions | Node: ver `package.json#engines`.
 
 ## Pontos que se repetem no projeto
 
