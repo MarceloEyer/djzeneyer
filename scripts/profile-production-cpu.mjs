@@ -23,7 +23,8 @@ function summarize(profile) {
   });
 }
 
-const sourceUrls = new Set();
+const sourceDir = path.join(output, 'public-sources');
+await fs.mkdir(sourceDir, { recursive: true });
 const browser = await puppeteer.launch({
   executablePath: process.env.CHROME_PATH || undefined,
   headless: true,
@@ -35,6 +36,11 @@ try {
       const context = await browser.createBrowserContext();
       try {
         const page = await context.newPage();
+        const responses = new Map();
+        page.on('response', (response) => {
+          const url = new URL(response.url());
+          if (url.origin === 'https://djzeneyer.com' && url.pathname.startsWith('/wp-content/themes/zentheme/dist/assets/') && url.pathname.endsWith('.js') && response.ok()) responses.set(url.href, response);
+        });
         await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 3, isMobile: true, hasTouch: true });
         const client = await page.createCDPSession();
         await client.send('Emulation.setCPUThrottlingRate', { rate: 4 });
@@ -52,7 +58,13 @@ try {
         const topSelfTime = summarize(profile);
         for (const item of topSelfTime) {
           const asset = new URL(item.url);
-          if (asset.origin === 'https://djzeneyer.com' && asset.pathname.startsWith('/wp-content/themes/zentheme/dist/assets/') && asset.pathname.endsWith('.js')) sourceUrls.add(asset.href);
+          const response = responses.get(asset.href);
+          if (!response) continue;
+          try {
+            await fs.writeFile(path.join(sourceDir, path.basename(asset.pathname)), await response.text());
+          } catch (error) {
+            console.warn('Could not retain browser response', asset.pathname, String(error));
+          }
         }
         const name = 'page-' + index + '-run-' + run;
         await fs.writeFile(path.join(output, name + '.cpuprofile'), JSON.stringify(profile));
@@ -69,16 +81,3 @@ try {
   await browser.close();
 }
 
-const sourceDir = path.join(output, 'public-sources');
-await fs.mkdir(sourceDir, { recursive: true });
-for (const url of sourceUrls) {
-  try {
-    const response = await fetch(url, { signal: AbortSignal.timeout(15000) });
-    if (!response.ok) throw new Error('HTTP ' + response.status);
-    const body = await response.text();
-    if (body.length > 2_000_000) throw new Error('asset too large');
-    await fs.writeFile(path.join(sourceDir, path.basename(new URL(url).pathname)), body);
-  } catch (error) {
-    console.warn('Could not fetch public source', url, String(error));
-  }
-}
