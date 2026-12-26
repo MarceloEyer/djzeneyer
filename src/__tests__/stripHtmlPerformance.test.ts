@@ -12,7 +12,7 @@ describe('stripHtml', () => {
     }
   });
 
-  it.each(['<b>Rio Zouk</b>', 'Rio &amp; Zouk', '&#x5A;ouk', '  Rio Zouk', 'Rio\\r\\nZouk'])(
+  it.each(['<b>Rio Zouk</b>', 'Rio &amp; Zouk', '&#x5A;ouk', '  Rio Zouk', 'Rio\r\nZouk'])(
     'preserves HTML parser behavior for %s',
     (title) => {
       const expected = new DOMParser().parseFromString(title, 'text/html').body.textContent || '';
