@@ -221,6 +221,13 @@ const PressKitPage: React.FC = () => {
         url={currentUrl}
         image={`${artist.site.baseUrl}/images/og/zen-eyer-press-og.jpg`}
         imageAlt={t('og.image_alt.press')}
+        preload={[
+          {
+            href: '/images/artist/dj-zen-eyer-smiling-at-deck.jpg',
+            as: 'image',
+            fetchPriority: 'high',
+          },
+        ]}
       />
 
       <div className="min-h-screen bg-background text-text">
