@@ -23,7 +23,7 @@ Versoes exatas em `package.json`. Tecnologias principais:
 | Frontend | React, TypeScript, Vite (OXC minifier padrao), Tailwind, React Query v5, React Router, i18next, react-i18next, Framer Motion |
 | Build e qualidade | ESLint, Prettier, Puppeteer |
 | Dependencias basicas | dompurify, zod, lucide-react |
-| Backend | WordPress / PHP 8.3+ / WooCommerce com HPOS ativo / GamiPress |
+| Backend | WordPress / PHP / WooCommerce (versões atuais do servidor, atualização automática) com HPOS ativo / GamiPress |
 | Infra | Hostinger VPS + LiteSpeed + Cloudflare + GitHub Actions |
 | Node | ver `package.json#engines` |
 

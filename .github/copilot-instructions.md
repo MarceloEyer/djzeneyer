@@ -12,7 +12,7 @@ Responda em Português Brasileiro.
 - Frontend: React 19 + TypeScript 6 strict + Vite 8 + Tailwind 4
 - Estado/dados: React Query v5
 - Roteamento: React Router 7 + i18next
-- Backend: WordPress 6.9+ + PHP 8.3 + WooCommerce 10.5+ + GamiPress
+- Backend: WordPress + PHP + WooCommerce, nas versões atuais do servidor (atualização automática) + GamiPress
 - Infra: Hostinger VPS + LiteSpeed + Cloudflare + GitHub Actions
 
 ## Regras importantes
