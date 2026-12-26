@@ -23,6 +23,7 @@ function summarize(profile) {
   });
 }
 
+const sourceUrls = new Set();
 const browser = await puppeteer.launch({
   executablePath: process.env.CHROME_PATH || undefined,
   headless: true,
@@ -48,10 +49,15 @@ try {
           const nav = performance.getEntriesByType('navigation')[0];
           return { domContentLoadedMs: nav?.domContentLoadedEventEnd, resources: performance.getEntriesByType('resource').length };
         });
+        const topSelfTime = summarize(profile);
+        for (const item of topSelfTime) {
+          const asset = new URL(item.url);
+          if (asset.origin === 'https://djzeneyer.com' && asset.pathname.startsWith('/wp-content/themes/zentheme/dist/assets/') && asset.pathname.endsWith('.js')) sourceUrls.add(asset.href);
+        }
         const name = 'page-' + index + '-run-' + run;
         await fs.writeFile(path.join(output, name + '.cpuprofile'), JSON.stringify(profile));
         await fs.writeFile(path.join(output, name + '.json'), JSON.stringify({
-          url, run, cpuThrottle: 4, timing, topSelfTime: summarize(profile),
+          url, run, cpuThrottle: 4, timing, topSelfTime,
         }, null, 2));
         console.log(name, url, 'profile saved');
       } finally {
@@ -61,4 +67,18 @@ try {
   }
 } finally {
   await browser.close();
+}
+
+const sourceDir = path.join(output, 'public-sources');
+await fs.mkdir(sourceDir, { recursive: true });
+for (const url of sourceUrls) {
+  try {
+    const response = await fetch(url, { signal: AbortSignal.timeout(15000) });
+    if (!response.ok) throw new Error('HTTP ' + response.status);
+    const body = await response.text();
+    if (body.length > 2_000_000) throw new Error('asset too large');
+    await fs.writeFile(path.join(sourceDir, path.basename(new URL(url).pathname)), body);
+  } catch (error) {
+    console.warn('Could not fetch public source', url, String(error));
+  }
 }
