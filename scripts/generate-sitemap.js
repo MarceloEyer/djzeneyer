@@ -77,7 +77,7 @@ function buildUrlEntry(url, date, priority = '0.8', altUrl = null, imageUrl = nu
   let entry = `
   <url>
     <loc>${escapeXml(url)}</loc>
-    <lastmod>${escapeXml(date)}</lastmod>
+    ${date ? `<lastmod>${escapeXml(date)}</lastmod>` : ''}
     <changefreq>weekly</changefreq>
     <priority>${escapeXml(priority)}</priority>`;
 
@@ -411,11 +411,13 @@ async function generateSitemaps() {
       const enUrl = getSitemapUrl('en', route.en);
       const ptUrl = getSitemapUrl('pt', route.pt);
       const priority = getStaticRoutePriority(route);
+      // The encyclopedia manifest has no per-page revision timestamps.
+      const pageDate = route.key === 'encyclopedia' ? null : date;
 
       // EN entry: x-default points to EN
-      pagesXml += buildUrlEntry(enUrl, date, priority, ptUrl, DEFAULT_IMAGE, true);
+      pagesXml += buildUrlEntry(enUrl, pageDate, priority, ptUrl, DEFAULT_IMAGE, true);
       // PT entry: x-default still points to EN (canonical language)
-      pagesXml += buildUrlEntry(ptUrl, date, priority, enUrl, DEFAULT_IMAGE, false);
+      pagesXml += buildUrlEntry(ptUrl, pageDate, priority, enUrl, DEFAULT_IMAGE, false);
       pageCount += 2;
     }
 
@@ -440,8 +442,8 @@ async function generateSitemaps() {
         }
         const enUrl = getSitemapUrl('en', `${encyclopediaRoute.en}/${term}`);
         const ptUrl = getSitemapUrl('pt', `${encyclopediaRoute.pt}/${term}`);
-        pagesXml += buildUrlEntry(enUrl, date, '0.7', ptUrl, DEFAULT_IMAGE, true);
-        pagesXml += buildUrlEntry(ptUrl, date, '0.7', enUrl, DEFAULT_IMAGE, false);
+        pagesXml += buildUrlEntry(enUrl, null, '0.7', ptUrl, DEFAULT_IMAGE, true);
+        pagesXml += buildUrlEntry(ptUrl, null, '0.7', enUrl, DEFAULT_IMAGE, false);
         pageCount += 2;
       }
     }
