@@ -15,7 +15,7 @@ const PROFILE = process.env.LIGHTHOUSE_PROFILE || 'desktop';
 
 // Mirrors the minScore assertions in lighthouserc.cjs (used only for the icons).
 const THRESHOLDS = {
-  performance: PROFILE === 'mobile' ? 0.55 : 0.75,
+  performance: 0.85,
   accessibility: 0.85,
   'best-practices': 0.85,
   seo: 0.8,
@@ -170,11 +170,36 @@ function buildSummary(lhrs) {
     lines.push(`| \`${shortUrl(url)}\` | ${cell('performance')} | ${cell('accessibility')} | ${cell('best-practices')} | ${cell('seo')} |`);
   }
 
-  lines.push('', '### Core Web Vitals (mediana)', '', `| Página | ${VITALS.map((v) => v.label).join(' | ')} |`, `| --- | ${VITALS.map(() => '---:').join(' | ')} |`);
+  lines.push('', '### Métricas de carregamento (mediana)', '', `| Página | ${VITALS.map((v) => v.label).join(' | ')} |`, `| --- | ${VITALS.map(() => '---:').join(' | ')} |`);
   for (const [url, runs] of groups) {
     const cells = VITALS.map((v) => vitalCell(median(runs.map((r) => r.audits?.[v.id]?.numericValue)), v));
     lines.push(`| \`${shortUrl(url)}\` | ${cells.join(' | ')} |`);
   }
+
+  lines.push('', '### Diagnóstico de bloqueio', '',
+    '| Página | TBT mediano | TBT máximo | Índice de CPU mínimo–máximo |',
+    '| --- | ---: | ---: | ---: |');
+  for (const [url, runs] of groups) {
+    const tbt = runs.map((r) => r.audits?.['total-blocking-time']?.numericValue).filter(Number.isFinite);
+    const cpu = runs.map((r) => r.environment?.benchmarkIndex).filter(Number.isFinite);
+    const range = cpu.length ? Math.round(Math.min(...cpu)) + '–' + Math.round(Math.max(...cpu)) : 'n/a';
+    lines.push('| ' + shortUrl(url) + ' | ' + (tbt.length ? Math.round(median(tbt)) + ' ms' : 'n/a') +
+      ' | ' + (tbt.length ? Math.round(Math.max(...tbt)) + ' ms' : 'n/a') + ' | ' + range + ' |');
+  }
+  for (const [url, runs] of groups) {
+    const worst = [...runs].sort((a, b) =>
+      (b.audits?.['total-blocking-time']?.numericValue ?? 0) - (a.audits?.['total-blocking-time']?.numericValue ?? 0))[0];
+    const tasks = worst?.audits?.['long-tasks']?.details?.items ?? [];
+    if (!tasks.length) continue;
+    lines.push('', 'Tarefas longas observadas na execução de maior TBT em ' + shortUrl(url) + ' (durações do trace):');
+    for (const task of [...tasks].sort((a, b) => b.duration - a.duration).slice(0, 3)) {
+      let source = 'Sem atribuição';
+      try { source = new URL(task.url).pathname.split('/').pop() || 'Documento'; } catch { /* sem URL */ }
+      source = source.replace(/[\\`|\r\n]/g, '_');
+      lines.push('- ' + source + ' · ' + Math.round(task.duration) + ' ms');
+    }
+  }
+  lines.push('', '_TBT pode usar simulação; durações de tarefas são observadas e a URL não identifica a função culpada._', '');
 
   const problems = [];
   for (const [url, runs] of groups) {
