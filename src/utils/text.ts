@@ -5,6 +5,10 @@
 export const stripHtml = (html: string): string => {
     if (!html) return '';
 
+    // Plain text needs no HTML parsing. Preserve parser behavior for entities,
+    // markup, leading whitespace, CR normalization and null characters.
+    if (!/[<&\r\u0000]/.test(html) && !/^\s/.test(html)) return html;
+
     // If in a browser environment, use DOMParser for accurate stripping (handles entities)
     if (typeof window !== 'undefined' && typeof DOMParser !== 'undefined') {
         try {
