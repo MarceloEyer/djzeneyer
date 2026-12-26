@@ -5,7 +5,7 @@
 ## Stack do Projeto
 
 React 19 + TypeScript 6 strict + Vite 8 (OXC) + Tailwind 4 + React Query v5 + React Router 7 + i18next.
-Backend: WordPress 6.9 Headless + PHP 8.3 + WooCommerce 10.5+ (HPOS ativo) + GamiPress.
+Backend: WordPress Headless + PHP + WooCommerce, nas versões atuais do servidor (atualização automática) (HPOS ativo) + GamiPress.
 
 ## Regras Críticas — Bugs Confirmados
 
