@@ -12,7 +12,29 @@ function djz_frontend_url(string $path = '/'): string
 
 add_action('wp_head', function () {
     if (is_admin()) return;
-    if (function_exists('djz_is_native_woocommerce_page') && djz_is_native_woocommerce_page()) return;
+
+    // Native WooCommerce pages (shop, product, category) skip the headless
+    // schema below, but they still need a canonical: without one, /shop/ and
+    // its PT duplicate /pt/shop/ were reported by Search Console as
+    // "Duplicate without user-selected canonical". Cart, checkout and
+    // account stay canonical-free (private, noindex territory).
+    if (function_exists('djz_is_native_woocommerce_page') && djz_is_native_woocommerce_page()) {
+        $is_private_woo = (function_exists('is_cart') && is_cart())
+            || (function_exists('is_checkout') && is_checkout())
+            || (function_exists('is_account_page') && is_account_page());
+        if (!$is_private_woo) {
+            $woo_base = preg_replace('#/pt$#', '', untrailingslashit(home_url()));
+            $woo_path = strtok($_SERVER['REQUEST_URI'] ?? '/', '?') ?: '/';
+            // The PT shop canonical slug is /pt/loja/ (sitemap + routeMap);
+            // /pt/shop/ is the WooCommerce/Polylang duplicate of /shop/.
+            if (rtrim($woo_path, '/') === '/pt/shop') {
+                $woo_path = '/pt/loja';
+            }
+            $woo_canonical = $woo_base . rtrim($woo_path, '/') . '/';
+            echo '<link rel="canonical" href="' . esc_url($woo_canonical) . '">' . "\n";
+        }
+        return;
+    }
 
     // On PT requests home_url() already ends in /pt, and REQUEST_URI carries it too.
     // Use the site root so canonical and schema URLs never become /pt/pt/.

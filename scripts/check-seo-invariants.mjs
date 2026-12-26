@@ -170,6 +170,13 @@ if (htaccess) {
   }
 }
 
+// Native WooCommerce pages must emit a canonical (Search Console flagged
+// /shop/ + /pt/shop/ as duplicate without user-selected canonical).
+const seoHead = read('inc/seo-head.php');
+if (!seoHead.includes("'/pt/loja'") || !seoHead.includes('is_cart')) {
+  failures.push('inc/seo-head.php: native WooCommerce canonical (with /pt/shop/ -> /pt/loja/) must remain');
+}
+
 if (failures.length > 0) {
   console.error('\nSEO invariant check failed:\n');
   for (const failure of failures) console.error(`- ${failure}`);
