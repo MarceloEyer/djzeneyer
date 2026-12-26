@@ -173,7 +173,8 @@ if (htaccess) {
 // Native WooCommerce pages must emit a canonical (Search Console flagged
 // /shop/ + /pt/shop/ as duplicate without user-selected canonical).
 const seoHead = read('inc/seo-head.php');
-if (!seoHead.includes("'/pt/loja'") || !seoHead.includes('is_cart')) {
+const canonicalEchoes = seoHead.split('rel="canonical"').length - 1;
+if (!seoHead.includes("'/pt/loja'") || !seoHead.includes('is_cart') || canonicalEchoes < 2) {
   failures.push('inc/seo-head.php: native WooCommerce canonical (with /pt/shop/ -> /pt/loja/) must remain');
 }
 
