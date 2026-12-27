@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - 'scripts/profile-production-cpu.mjs'
+      - 'scripts/summarize-lighthouse-results.mjs'
       - '.github/workflows/lighthouse-cpu-diagnostic.yml'
   workflow_dispatch:
 

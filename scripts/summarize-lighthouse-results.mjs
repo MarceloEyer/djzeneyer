@@ -15,7 +15,7 @@ const PROFILE = process.env.LIGHTHOUSE_PROFILE || 'desktop';
 
 // Mirrors the minScore assertions in lighthouserc.cjs (used only for the icons).
 const THRESHOLDS = {
-  performance: 0.85,
+  performance: PROFILE === 'mobile' ? 0.55 : 0.75,
   accessibility: 0.85,
   'best-practices': 0.85,
   seo: 0.8,
