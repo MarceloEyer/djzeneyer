@@ -38,11 +38,14 @@ export const StealOrPayModal: React.FC<Props> = ({ open, onClose, downloadUrl, s
     instagram: t('steal_modal.instagram'),
     footer: t('steal_modal.footer'),
     close: t('steal_modal.close'),
+    afterTitle: t('steal_modal.afterTitle'),
+    afterSub: t('steal_modal.afterSub'),
   };
   const [copied, setCopied] = useState(false);
   const closeRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [copyFailed, setCopyFailed] = useState(false);
+  const [downloaded, setDownloaded] = useState(false);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -50,6 +53,7 @@ export const StealOrPayModal: React.FC<Props> = ({ open, onClose, downloadUrl, s
     const trigger = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     setCopied(false);
     setCopyFailed(false);
+    setDownloaded(false);
     dialog.showModal();
     closeRef.current?.focus();
     const prevOverflow = document.body.style.overflow;
@@ -107,40 +111,40 @@ export const StealOrPayModal: React.FC<Props> = ({ open, onClose, downloadUrl, s
             </button>
 
             <div className="relative">
-              <p className="text-[11px] font-black uppercase tracking-[0.25em] text-[#f5b942]">{c.eyebrow}</p>
+              <p className="inline-flex items-center gap-2 rounded-full bg-[#f5b942] px-3 py-1 text-[11px] font-black uppercase tracking-[0.18em] text-[#3d2403]"><span aria-hidden="true" className="h-2 w-2 animate-pulse rounded-full bg-[#7f1d3a]" />{c.eyebrow}</p>
               <h2 className="mt-2 pr-10 text-3xl font-black leading-tight tracking-tight sm:text-4xl">{c.title}</h2>
               <p className="mt-3 text-[15px] leading-relaxed text-[#f7e8d5]/85">{c.body}</p>
 
               <div className="mt-6 space-y-3">
-                <Link
-                  to={supportPath}
-                  onClick={() => onChoice?.('pay')}
-                  className={`${optionClass} border-[#f5b942]/40 bg-gradient-to-br from-[#fff3d6] via-[#ffd98a] to-[#f5b942] text-[#3d2403] shadow-[0_16px_36px_-12px_rgba(245,185,66,0.7)]`}
-                >
-                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#3d2403]/10">
-                    <Heart className="h-6 w-6" />
-                  </span>
-                  <span>
-                    <span className="block text-lg font-extrabold leading-tight">{c.payTitle}</span>
-                    <span className="mt-0.5 block text-[13px] font-medium leading-snug text-[#3d2403]/75">{c.paySub}</span>
-                  </span>
-                </Link>
-
                 <a
                   href={downloadUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  onClick={() => { onChoice?.('steal'); onClose(); }}
-                  className={`${optionClass} border-white/15 bg-white/5 text-[#fff7ea] hover:bg-white/10`}
+                  onClick={() => { onChoice?.('steal'); setDownloaded(true); }}
+                  className={`${optionClass} border-[#f5b942]/40 bg-gradient-to-br from-[#fff3d6] via-[#ffd98a] to-[#f5b942] text-[#3d2403] shadow-[0_16px_36px_-12px_rgba(245,185,66,0.7)]`}
                 >
-                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white/10">
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#3d2403]/10">
                     <Download className="h-6 w-6" />
                   </span>
                   <span>
                     <span className="block text-lg font-extrabold leading-tight">{c.stealTitle}</span>
-                    <span className="mt-0.5 block text-[13px] font-medium leading-snug text-[#f7e8d5]/75">{c.stealSub}</span>
+                    <span className="mt-0.5 block text-[13px] font-medium leading-snug text-[#3d2403]/80">{c.stealSub}</span>
                   </span>
                 </a>
+
+                <Link
+                  to={supportPath}
+                  onClick={() => onChoice?.('pay')}
+                  className={`${optionClass} border-[#ec4899]/40 bg-[#7f1d3a]/40 text-[#fff7ea] hover:bg-[#7f1d3a]/60`}
+                >
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#ec4899]/25">
+                    <Heart className="h-6 w-6" />
+                  </span>
+                  <span>
+                    <span className="block text-lg font-extrabold leading-tight">{c.payTitle}</span>
+                    <span className="mt-0.5 block text-[13px] font-medium leading-snug text-[#f7e8d5]/85">{c.paySub}</span>
+                  </span>
+                </Link>
 
                 <div className={`${optionClass} border-white/15 bg-white/5 text-[#fff7ea]`}>
                   <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white/10">
@@ -173,7 +177,15 @@ export const StealOrPayModal: React.FC<Props> = ({ open, onClose, downloadUrl, s
                 </div>
               </div>
 
-              <p className="mt-6 text-center text-xs italic text-[#f7e8d5]/50">{c.footer}</p>
+              {downloaded && (
+                <div role="status" className="mt-4 rounded-3xl border border-[#f5b942]/40 bg-[#f5b942]/10 p-4 text-center">
+                  <p className="text-base font-extrabold leading-snug text-[#fff7ea]">{c.afterTitle}</p>
+                  <p className="mt-1 text-[13px] font-medium leading-snug text-[#f7e8d5]/85">{c.afterSub}</p>
+                  <a href={ARTIST.social.instagram.url} target="_blank" rel="noopener noreferrer" onClick={() => onChoice?.('share')} className="mt-3 inline-flex items-center rounded-full bg-[#f5b942] px-5 py-2.5 text-sm font-bold text-[#3d2403] transition active:scale-95">{c.instagram}</a>
+                </div>
+              )}
+
+              <p className="mt-6 text-center text-xs italic text-[#f7e8d5]/75">{c.footer}</p>
             </div>
           </motion.div>
         </dialog>

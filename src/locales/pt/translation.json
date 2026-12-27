@@ -1252,21 +1252,23 @@
     "location_online_tbd": "Online/a definir"
   },
   "steal_modal": {
-    "eyebrow": "Peraí. Alerta de segurança.",
+    "eyebrow": "Peraí. Alerta de roubo.",
     "title": "Você está prestes a me roubar.",
-    "body": "Boa notícia: deixei a porta aberta de propósito. O preço é o que você quiser — inclusive zero. Sem culpa, sem formulário, sem pop-up de \"tem certeza?\". Bom… exceto este aqui.",
-    "payTitle": "Pague quanto quiser",
-    "paySub": "Qualquer valor, qualquer moeda. Até o preço de um café que você ia derramar mesmo.",
-    "stealTitle": "Roubar — de graça",
-    "stealSub": "Um clique e é seu. Eu insisto. Não conta pra ninguém. Ou conta pra todo mundo: isso também conta como pagar.",
-    "shareTitle": "Pagar compartilhando",
+    "body": "Boa notícia: deixei a porta aberta. Baixa sem culpa. Se a música te fizer dançar, apoia com o que quiser, inclusive zero.",
+    "payTitle": "Roubar e apoiar",
+    "paySub": "Valor livre, qualquer moeda. Até o preço de um café que você ia derramar mesmo.",
+    "stealTitle": "Baixar grátis",
+    "stealSub": "Um clique e é seu. Sem culpa, sem formulário, sem e-mail. Eu insisto.",
+    "shareTitle": "Roubar e compartilhar",
     "shareSub": "Posta, me marca, manda pra um amigo dançarino. Fama também é moeda. Dizem.",
-    "phrase": "Roubei isso do Zen Eyer e ele deixou. @djzeneyer",
+    "phrase": "Roubei do Zen Eyer e ele deixou. Músicas: djzeneyer.com/music Instagram: instagram.com/djzeneyer",
     "copy": "Copiar a confissão",
     "copied": "Copiado. Sem devolução.",
     "instagram": "Abrir Instagram",
     "footer": "A pressa é inimiga da cremosidade. A culpa também.",
     "close": "Fechar",
-    "copyFailed": "Não foi possível copiar. Selecione a frase abaixo."
+    "copyFailed": "Não foi possível copiar. Selecione a frase abaixo.",
+    "afterTitle": "Roubou? Pelo menos me segue no Instagram @djzeneyer.",
+    "afterSub": "E se compartilhar a confissão, conta como pagar. Sem pressão, só cremosidade."
   }
 }

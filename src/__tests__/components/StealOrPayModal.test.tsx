@@ -40,4 +40,14 @@ describe('StealOrPayModal', () => {
     await waitFor(() => expect(screen.getByRole('alert').textContent).toContain('steal_modal.phrase'));
     expect(onChoice).not.toHaveBeenCalled();
   });
+
+  it('keeps the modal open after download and asks for a follow', () => {
+    const onChoice = vi.fn();
+    const onClose = vi.fn();
+    render(<MemoryRouter><StealOrPayModal open onClose={onClose} onChoice={onChoice} downloadUrl="https://example.com/file" supportPath="/support" /></MemoryRouter>);
+    fireEvent.click(screen.getByRole('link', { name: /steal_modal\.stealTitle/ }));
+    expect(onChoice).toHaveBeenCalledWith('steal');
+    expect(onClose).not.toHaveBeenCalled();
+    expect(screen.getByRole('status').textContent).toContain('steal_modal.afterTitle');
+  });
 });
