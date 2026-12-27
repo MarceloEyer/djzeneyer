@@ -145,9 +145,9 @@ jobs:
           const fs = require('node:fs');
           const xml = fs.readFileSync('public/sitemap-pages.xml', 'utf8');
           const entries = [...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((match) => match[1]);
-          const encyclopedia = entries.filter((entry) => /<loc>https:\/\/djzeneyer\.com\/(?:zouk-encyclopedia|enciclopedia-zouk)(?:\/|<)/.test(entry));
-          const en = encyclopedia.filter((entry) => /<loc>https:\/\/djzeneyer\.com\/zouk-encyclopedia(?:\/|<)/.test(entry));
-          const pt = encyclopedia.filter((entry) => /<loc>https:\/\/djzeneyer\.com\/enciclopedia-zouk(?:\/|<)/.test(entry));
+          const encyclopedia = entries.filter((entry) => /<loc>https:\/\/djzeneyer\.com\/(?:pt\/)?(?:zouk-encyclopedia|enciclopedia-zouk)(?:\/|<)/.test(entry));
+          const en = encyclopedia.filter((entry) => /<loc>https:\/\/djzeneyer\.com\/(?:en\/)?zouk-encyclopedia(?:\/|<)/.test(entry));
+          const pt = encyclopedia.filter((entry) => /<loc>https:\/\/djzeneyer\.com\/pt\/enciclopedia-zouk(?:\/|<)/.test(entry));
           if (en.length !== 55 || pt.length !== 55) {
             throw new Error(`Expected 55 encyclopedia URLs per language, got EN=${en.length} PT=${pt.length}`);
           }
@@ -159,7 +159,7 @@ jobs:
               }
             }
           }
-          const nonEncyclopedia = entries.filter((entry) => !/<loc>https:\/\/djzeneyer\.com\/(?:zouk-encyclopedia|enciclopedia-zouk)(?:\/|<)/.test(entry));
+          const nonEncyclopedia = entries.filter((entry) => !/<loc>https:\/\/djzeneyer\.com\/(?:pt\/)?(?:zouk-encyclopedia|enciclopedia-zouk)(?:\/|<)/.test(entry));
           if (!nonEncyclopedia.some((entry) => /<lastmod>[^<]+<\/lastmod>/.test(entry))) {
             throw new Error('Non-encyclopedia sitemap entries lost their lastmod values');
           }
