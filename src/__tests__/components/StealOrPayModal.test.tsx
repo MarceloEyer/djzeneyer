@@ -5,7 +5,7 @@ import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { StealOrPayModal } from '../../components/StealOrPayModal';
 
 vi.mock('react-i18next', () => ({
-  useTranslation: () => ({ t: (key: string) => key }),
+  useTranslation: () => ({ t: (key: string) => key, i18n: { language: 'pt' } }),
 }));
 
 beforeAll(() => {
@@ -39,5 +39,15 @@ describe('StealOrPayModal', () => {
     fireEvent.click(screen.getByRole('button', { name: 'steal_modal.copy' }));
     await waitFor(() => expect(screen.getByRole('alert').textContent).toContain('steal_modal.phrase'));
     expect(onChoice).not.toHaveBeenCalled();
+  });
+
+  it('keeps the modal open after download and asks for a follow', () => {
+    const onChoice = vi.fn();
+    const onClose = vi.fn();
+    render(<MemoryRouter><StealOrPayModal open onClose={onClose} onChoice={onChoice} downloadUrl="https://example.com/file" supportPath="/support" /></MemoryRouter>);
+    fireEvent.click(screen.getByRole('link', { name: /steal_modal\.stealTitle/ }));
+    expect(onChoice).toHaveBeenCalledWith('steal');
+    expect(onClose).not.toHaveBeenCalled();
+    expect(screen.getByRole('status').textContent).toContain('steal_modal.afterTitle');
   });
 });
