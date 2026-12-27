@@ -1261,7 +1261,7 @@
     "stealSub": "Um clique e é seu. Sem culpa, sem formulário, sem e-mail. Eu insisto.",
     "shareTitle": "Roubar e compartilhar",
     "shareSub": "Posta, me marca, manda pra um amigo dançarino. Fama também é moeda. Dizem.",
-    "phrase": "Roubei do Zen Eyer e ele deixou. Músicas: djzeneyer.com/music Instagram: instagram.com/djzeneyer",
+    "phrase": "Roubei do Zen Eyer e ele deixou. Músicas: {{musicUrl}} Instagram: instagram.com/djzeneyer",
     "copy": "Copiar a confissão",
     "copied": "Copiado. Sem devolução.",
     "instagram": "Abrir Instagram",

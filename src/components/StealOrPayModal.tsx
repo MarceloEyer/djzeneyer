@@ -9,6 +9,7 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { X, Download, Heart, Share2, Check, Copy } from 'lucide-react';
 import { ARTIST } from '../data/artistData';
+import { getLocalizedRoute, normalizeLanguage } from '../config/routes';
 
 export type StealChoice = 'pay' | 'steal' | 'share';
 
@@ -21,7 +22,7 @@ interface Props {
 }
 
 export const StealOrPayModal: React.FC<Props> = ({ open, onClose, downloadUrl, supportPath, onChoice }) => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const c = {
     eyebrow: t('steal_modal.eyebrow'),
     title: t('steal_modal.title'),
@@ -32,7 +33,7 @@ export const StealOrPayModal: React.FC<Props> = ({ open, onClose, downloadUrl, s
     stealSub: t('steal_modal.stealSub'),
     shareTitle: t('steal_modal.shareTitle'),
     shareSub: t('steal_modal.shareSub'),
-    phrase: t('steal_modal.phrase'),
+    phrase: t('steal_modal.phrase', { musicUrl: `djzeneyer.com${getLocalizedRoute('music', normalizeLanguage(i18n.language))}` }),
     copy: t('steal_modal.copy'),
     copied: t('steal_modal.copied'),
     instagram: t('steal_modal.instagram'),

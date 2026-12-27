@@ -1261,7 +1261,7 @@
     "stealSub": "One click and it is yours. No guilt, no forms, no e-mail. I insist.",
     "shareTitle": "Steal and share",
     "shareSub": "Post it, tag me, send it to a dancer friend. Fame is also currency. Allegedly.",
-    "phrase": "I stole this from Zen Eyer and he let me. Music: djzeneyer.com/music Instagram: instagram.com/djzeneyer",
+    "phrase": "I stole this from Zen Eyer and he let me. Music: {{musicUrl}} Instagram: instagram.com/djzeneyer",
     "copy": "Copy the confession",
     "copied": "Copied. No take-backs.",
     "instagram": "Open Instagram",
