@@ -141,6 +141,31 @@ jobs:
           grep -q 'https://djzeneyer.com' public/sitemap.xml
           grep -q 'https://djzeneyer.com' public/sitemap-pages.xml
 
+          node <<'NODE'
+          const fs = require('node:fs');
+          const xml = fs.readFileSync('public/sitemap-pages.xml', 'utf8');
+          const entries = [...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((match) => match[1]);
+          const encyclopedia = entries.filter((entry) => /<loc>https:\/\/djzeneyer\.com\/(?:encyclopedia|enciclopedia)(?:\/|<)/.test(entry));
+          const en = encyclopedia.filter((entry) => /<loc>https:\/\/djzeneyer\.com\/encyclopedia(?:\/|<)/.test(entry));
+          const pt = encyclopedia.filter((entry) => /<loc>https:\/\/djzeneyer\.com\/enciclopedia(?:\/|<)/.test(entry));
+          if (en.length !== 55 || pt.length !== 55) {
+            throw new Error(`Expected 55 encyclopedia URLs per language, got EN=${en.length} PT=${pt.length}`);
+          }
+          for (const [language, languageEntries] of [['EN', en], ['PT', pt]]) {
+            for (const entry of languageEntries) {
+              if (/<lastmod>/.test(entry)) throw new Error(`${language} encyclopedia entry has unsupported lastmod`);
+              if (!/<xhtml:link[^>]+hreflang="(?:en|pt-BR)"/.test(entry)) {
+                throw new Error(`${language} encyclopedia entry is missing an alternate`);
+              }
+            }
+          }
+          const nonEncyclopedia = entries.filter((entry) => !/<loc>https:\/\/djzeneyer\.com\/(?:encyclopedia|enciclopedia)(?:\/|<)/.test(entry));
+          if (!nonEncyclopedia.some((entry) => /<lastmod>[^<]+<\/lastmod>/.test(entry))) {
+            throw new Error('Non-encyclopedia sitemap entries lost their lastmod values');
+          }
+          console.log(`Sitemap invariant passed: ${en.length} EN + ${pt.length} PT encyclopedia URLs without lastmod.`);
+          NODE
+
       - name: Upload dist artifact on failure
         if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
