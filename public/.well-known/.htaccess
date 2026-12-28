@@ -1,5 +1,6 @@
 # Content-Type for extensionless RFC well-known files
-# Serves api-catalog, oauth-*, agent-registration without .json extension
+# Serves api-catalog and agent-registration without .json extension.
+# oauth-* headers come from the PHP handlers. "Options -Indexes" is inherited from the root .htaccess.
 
 # Route OAuth discovery endpoints to PHP handlers for guaranteed Content-Type
 <IfModule mod_rewrite.c>
@@ -17,21 +18,6 @@
     Header set Access-Control-Allow-Origin "*"
   </Files>
 
-  # OAuth 2.0 metadata (RFC 8414) — served via PHP handlers; short TTL
-  <Files "oauth-authorization-server">
-    ForceType "application/json"
-    Header set Content-Type "application/json; charset=UTF-8"
-    Header set Cache-Control "public, max-age=300, stale-while-revalidate=60"
-    Header set Access-Control-Allow-Origin "*"
-  </Files>
-
-  <Files "oauth-protected-resource">
-    ForceType "application/json"
-    Header set Content-Type "application/json; charset=UTF-8"
-    Header set Cache-Control "public, max-age=300, stale-while-revalidate=60"
-    Header set Access-Control-Allow-Origin "*"
-  </Files>
-
   # Agent registration endpoint listing
   <Files "agent-registration">
     ForceType "application/json"
@@ -40,5 +26,3 @@
     Header set Access-Control-Allow-Origin "*"
   </Files>
 </IfModule>
-
-Options -Indexes
