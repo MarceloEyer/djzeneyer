@@ -4,6 +4,7 @@
 
 import { ComponentType, createElement } from 'react';
 import { lazyWithRetry } from '../utils/lazyWithRetry';
+import releaseSlugs from './release-slugs.json';
 
 // ============================================================================
 // TYPES
@@ -638,8 +639,22 @@ export const getAlternateLinks = (
   const cleanEnSlug = enSlug.startsWith('/') ? enSlug.slice(1) : enSlug;
   const cleanPtSlug = ptSlug.startsWith('/') ? ptSlug.slice(1) : ptSlug;
 
-  alternates.en = buildFullPath(`${cleanEnSlug}${suffix}`, 'en');
-  alternates.pt = buildFullPath(`${cleanPtSlug}${suffix}`, 'pt');
+  // Releases têm slug próprio por idioma: repetir o atual geraria 404.
+  let enSuffix = suffix;
+  let ptSuffix = suffix;
+  if (key === 'release-detail') {
+    const current = suffix.slice(1);
+    const release = releaseSlugs.releases.find(
+      (r) => r.id === current || r.en === current || r.pt === current
+    );
+    if (release) {
+      enSuffix = `/${release.en}`;
+      ptSuffix = `/${release.pt}`;
+    }
+  }
+
+  alternates.en = buildFullPath(`${cleanEnSlug}${enSuffix}`, 'en');
+  alternates.pt = buildFullPath(`${cleanPtSlug}${ptSuffix}`, 'pt');
   alternates['x-default'] = alternates.en;
 
   return alternates;

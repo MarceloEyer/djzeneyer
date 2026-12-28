@@ -10,6 +10,44 @@ function djz_frontend_url(string $path = '/'): string
     return untrailingslashit(home_url()) . '/' . ltrim($path, '/');
 }
 
+// Polylang monta o hreflang das páginas Woo nativas a partir da URL pedida.
+// Como a borda ignora a query no cache, um ?parametro ficaria gravado para
+// todos os visitantes. /pt/shop/ vira /pt/loja/, o mesmo alvo do canonical.
+add_filter('pll_rel_hreflang_attributes', function ($hreflangs) {
+    if (!function_exists('djz_is_native_woocommerce_page') || !djz_is_native_woocommerce_page()) {
+        return $hreflangs;
+    }
+
+    return array_map(static function ($url) {
+        $url = strtok($url, '?');
+        return preg_replace('#/pt/shop/?$#', '/pt/loja/', $url);
+    }, $hreflangs);
+});
+
+// O WordPress publica posts na raiz (/slug/), mas o app os exibe em
+// /releases/ e /pt/lancamentos/. Sem este 301 a raiz responde 404.
+add_action('template_redirect', function () {
+    if (is_admin() || is_preview() || !is_singular('post')) return;
+
+    $slug = get_post_field('post_name', get_queried_object_id());
+    $path = trim((string) strtok($_SERVER['REQUEST_URI'] ?? '/', '?'), '/');
+    if ($slug === '' || preg_replace('#^pt/#', '', $path) !== $slug) return;
+
+    $lang = function_exists('pll_get_post_language') ? pll_get_post_language(get_queried_object_id()) : 'en';
+    $base = preg_replace('#/pt$#', '', untrailingslashit(home_url()));
+    $prefix = $lang === 'pt' ? '/pt/lancamentos/' : '/releases/';
+
+    wp_safe_redirect($base . $prefix . $slug . '/', 301);
+    exit;
+}, 2);
+
+// Impede o "palpite de 404" do WordPress de devolver /releases/slug/ para a
+// raiz, o que formaria um loop com o redirect acima.
+add_filter('do_redirect_guess_404_permalink', function ($do_guess) {
+    $path = (string) strtok($_SERVER['REQUEST_URI'] ?? '/', '?');
+    return preg_match('#^/(?:releases|pt/lancamentos)/#', $path) ? false : $do_guess;
+});
+
 add_action('wp_head', function () {
     if (is_admin()) return;
 
