@@ -564,9 +564,22 @@ async function generateSitemaps() {
     const buildPostUrl = (lang, slug) => getSitemapUrl(lang, `${lang === 'pt' ? newsRoute.pt : newsRoute.en}/${slug}`);
     const getPostUrlByLang = (post, lang) => {
       const hreflang = lang === 'pt' ? 'pt-BR' : 'en';
-      if (post.translations?.[hreflang]) return post.translations[hreflang];
-      if (post.lang === lang && post.slug) return buildPostUrl(lang, post.slug);
-      return '';
+      // O permalink do WordPress aponta para a raiz; o app serve o post sob a
+      // rota de releases, então só o slug é aproveitado.
+      const translated = post.translations?.[hreflang];
+      const slug = translated
+        ? new URL(translated, BASE_URL).pathname.split('/').filter(Boolean).pop()
+        : (post.lang === lang ? post.slug : '');
+      if (!slug || retiredPostSlugs[lang].has(slug)) {
+        if (slug) console.warn(`⚠️ Post fora do sitemap: o slug "${slug}" responde 410 sob a rota de releases (${lang}).`);
+        return '';
+      }
+      return buildPostUrl(lang, slug);
+    };
+    // URLs antigas de release aposentadas com 410 no .htaccess do servidor.
+    const retiredPostSlugs = {
+      en: new Set(releaseData.releases.map((release) => release.en)),
+      pt: new Set(releaseData.releases.map((release) => release.pt)),
     };
 
     for (const post of posts) {
@@ -591,7 +604,7 @@ async function generateSitemaps() {
         continue;
       }
 
-      const fallbackUrl = enUrl || ptUrl || buildPostUrl(post.lang, post.slug);
+      const fallbackUrl = enUrl || ptUrl;
       if (!fallbackUrl || seenPostUrls.has(fallbackUrl)) continue;
 
       postsXml += buildUrlEntry(fallbackUrl, lastmod, '0.7', null, image, post.lang === 'en');
