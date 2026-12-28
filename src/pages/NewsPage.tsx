@@ -220,7 +220,7 @@ const NewsPage: React.FC = () => {
     return (
       <>
         <HeadlessSEO
-          title={`${stripHtml(singlePost?.title?.rendered || '')} | ${t('news.title')}`}
+          title={`${stripHtml(singlePost?.title?.rendered || '')} | ${t('news.label')}`}
           description={stripHtml(singlePost?.excerpt?.rendered || '')}
           url={postUrl}
           image={releaseImage || postImage}
