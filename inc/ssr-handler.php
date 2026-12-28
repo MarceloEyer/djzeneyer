@@ -6,6 +6,8 @@
  * enquanto mantém React SPA para usuários reais
  */
 
+if (!defined('ABSPATH')) exit;
+
 // Detectar se é um bot
 function djz_is_bot()
 {

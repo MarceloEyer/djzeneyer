@@ -4,6 +4,7 @@
  * Configura o cabeçalho HTML, preloads e estilos críticos.
  * @version 3.1.0 (Clean & Final)
  */
+if (!defined('ABSPATH')) exit;
 // get_template_directory_uri() removed (unused)
 ?>
 <!DOCTYPE html>

@@ -4,6 +4,8 @@
  * @package zentheme
  */
 
+if (!defined('ABSPATH')) exit;
+
 // 1. Define a base segura e garante a barra final para evitar colisão de prefixo
 $dist_path = get_template_directory() . '/dist';
 $real_dist_path = realpath($dist_path);

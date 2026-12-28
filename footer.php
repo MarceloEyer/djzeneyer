@@ -3,6 +3,7 @@
  * Footer Template - Zen Eyer Theme
  * Encerra a estrutura HTML e gerencia a transição visual para o React.
  */
+if (!defined('ABSPATH')) exit;
 ?>
 
     </div> <script nonce="<?php echo esc_attr(djz_csp_nonce()); ?>" data-no-optimize="1">
