@@ -13,7 +13,7 @@ import { HomeDjFaq } from '../components/HomeDjFaq';
 import { LazyEventsList } from '../components/LazyEventsList';
 import { ARTIST } from '../data/artistData';
 import { ARTIST_SCHEMA_BASE, MUSICGROUP_SCHEMA } from '../data/artist.schema';
-import { useZenSeoSettings } from '../hooks/useQueries';
+import { useZenSeoSettings } from '../hooks/usePublicQueries';
 import { useBranding } from '../contexts/BrandingContext';
 import { getCanonicalLocalizedRoute, normalizeLanguage } from '../config/routes';
 import { safeUrl, sanitizeHtml } from '../utils/sanitize';

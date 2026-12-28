@@ -1,5 +1,4 @@
 import React, { useState, memo, useMemo, useCallback } from 'react';
-import { motion } from 'framer-motion';
 import { useTranslation, Trans } from 'react-i18next';
 import { useLocation } from 'react-router-dom';
 import { HeadlessSEO } from '../components/HeadlessSEO';
@@ -19,11 +18,8 @@ const FAQItem = memo<{
   isOpen: boolean;
   onToggle: (id: string) => void;
 }>(({ id, question, answer, isOpen, onToggle }: { id: string; question: string; answer: string; isOpen: boolean; onToggle: (id: string) => void }) => (
-  <motion.div
+  <div
     className="bg-surface/30 backdrop-blur-sm rounded-xl overflow-hidden border border-border/10 hover:border-primary/30 transition-all duration-300"
-    initial={{ opacity: 0, y: 10 }}
-    whileInView={{ opacity: 1, y: 0 }}
-    viewport={{ once: true }}
   >
     <button
       onClick={() => onToggle(id)}
@@ -33,30 +29,18 @@ const FAQItem = memo<{
       <h3 className="text-lg font-bold text-text pr-4 group-hover:text-primary transition-colors font-display">
         {question}
       </h3>
-      <motion.div
-        animate={{ rotate: isOpen ? 180 : 0 }}
-        transition={{ duration: 0.3 }}
-        className="flex-shrink-0"
-      >
+      <div className={`flex-shrink-0 transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`}>
         <ChevronDown className="text-primary/70 group-hover:text-primary transition-colors" size={24} />
-      </motion.div>
+      </div>
     </button>
 
-    <motion.div
-      initial={false}
-      animate={{
-        height: isOpen ? 'auto' : 0,
-        opacity: isOpen ? 1 : 0
-      }}
-      transition={{ duration: 0.3, ease: "easeInOut" }}
-      className="overflow-hidden"
-    >
+    <div className={`grid transition-[grid-template-rows,opacity] duration-300 ease-in-out ${isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`}>
       <div
-        className="px-6 pb-6 text-text/80 leading-relaxed prose prose-invert max-w-none prose-a:text-primary prose-a:no-underline hover:prose-a:underline prose-strong:text-text border-t border-border/5 pt-4"
+        className="min-h-0 overflow-hidden px-6 pb-6 text-text/80 leading-relaxed prose prose-invert max-w-none prose-a:text-primary prose-a:no-underline hover:prose-a:underline prose-strong:text-text border-t border-border/5 pt-4"
         dangerouslySetInnerHTML={{ __html: sanitizeHtml(answer) }}
       />
-    </motion.div>
-  </motion.div>
+    </div>
+  </div>
 ));
 FAQItem.displayName = 'FAQItem';
 
@@ -130,12 +114,7 @@ const FAQPage: React.FC = () => {
         <Breadcrumb items={[{ label: faqTitle }]} className="mb-8" />
 
         {/* Header */}
-        <motion.div
-          className="text-center mb-20"
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-        >
+        <div className="text-center mb-20 motion-safe:animate-fade-down">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary border border-primary/20 mb-6 text-sm font-bold tracking-widest uppercase">
             <BookOpen size={16} /> {t('faq.badge')}
           </div>
@@ -149,17 +128,15 @@ const FAQPage: React.FC = () => {
           <p className="text-xl text-text/50 max-w-2xl mx-auto">
             {t('faq.subtitle')}
           </p>
-        </motion.div>
+        </div>
 
         {/* Conteúdo do FAQ */}
         <div className="max-w-4xl mx-auto space-y-16">
           {faqData.map((category, catIndex) => (
-            <motion.div
+            <div
               key={category.category}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: catIndex * 0.1 }}
+              className="motion-safe:animate-fade-up"
+              style={{ animationDelay: `${catIndex * 100}ms` }}
             >
               <div className="flex items-start gap-4 mb-8">
                 <div className="p-3 bg-surface rounded-xl text-primary border border-border/10 shadow-lg shadow-primary/5">
@@ -190,17 +167,12 @@ const FAQPage: React.FC = () => {
                   );
                 })}
               </div>
-            </motion.div>
+            </div>
           ))}
         </div>
 
         {/* CTA Footer */}
-        <motion.div
-          className="mt-24 text-center border-t border-border/10 pt-16"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-        >
+        <div className="mt-24 text-center border-t border-border/10 pt-16 motion-safe:animate-fade-up">
           <h3 className="text-2xl font-display font-bold mb-6">{t('faq.not_found')}</h3>
           <div className="flex flex-col sm:flex-row justify-center gap-4">
             <a href={`https://wa.me/${ARTIST.contact.whatsapp.number}?text=${encodeURIComponent(t('about.cta.whatsapp_msg'))}`} target="_blank" rel="noopener noreferrer" className="btn btn-primary px-8 py-3 rounded-full font-bold flex items-center justify-center gap-2 transition-transform hover:scale-105">
@@ -210,7 +182,7 @@ const FAQPage: React.FC = () => {
               <Globe size={18} /> {t('faq.cta_email')}
             </a>
           </div>
-        </motion.div>
+        </div>
 
       </div>
     </div>
