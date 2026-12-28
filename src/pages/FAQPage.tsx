@@ -36,7 +36,7 @@ const FAQItem = memo<{
 
     <div className={`grid transition-[grid-template-rows,opacity] duration-300 ease-in-out ${isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`}>
       <div
-        className="min-h-0 overflow-hidden px-6 pb-6 text-text/80 leading-relaxed prose prose-invert max-w-none prose-a:text-primary prose-a:no-underline hover:prose-a:underline prose-strong:text-text border-t border-border/5 pt-4"
+        className={`min-h-0 overflow-hidden text-text/80 leading-relaxed prose prose-invert max-w-none prose-a:text-primary prose-a:no-underline hover:prose-a:underline prose-strong:text-text transition-[padding,border-color] duration-300 ${isOpen ? 'px-6 pb-6 pt-4 border-t border-border/5' : 'p-0 border-t border-transparent'}`}
         dangerouslySetInnerHTML={{ __html: sanitizeHtml(answer) }}
       />
     </div>
