@@ -1,16 +1,19 @@
-import { lazy, type ComponentType, type LazyExoticComponent } from 'react';
+import { lazy, type LazyExoticComponent } from 'react';
 import { recoverFromChunkLoadError } from './chunkRecovery';
 
-type LazyComponentModule<T extends ComponentType<never>> = {
+/** Mesma restrição que o React.lazy impõe. */
+type AnyLazyComponent = Awaited<ReturnType<Parameters<typeof lazy>[0]>>['default'];
+
+type LazyComponentModule<T extends AnyLazyComponent> = {
   default: T;
 };
 
-export type PreloadableComponent<T extends ComponentType<never>> = LazyExoticComponent<T> & {
+export type PreloadableComponent<T extends AnyLazyComponent> = LazyExoticComponent<T> & {
   /** Baixa o chunk antes do primeiro render, para o componente não suspender. */
   preload: () => Promise<void>;
 };
 
-export const lazyWithRetry = <T extends ComponentType<never>>(
+export const lazyWithRetry = <T extends AnyLazyComponent>(
   factory: () => Promise<LazyComponentModule<T>>,
   source: string
 ): PreloadableComponent<T> => {

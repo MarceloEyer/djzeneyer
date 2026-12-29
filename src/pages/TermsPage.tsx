@@ -7,7 +7,7 @@ import { getLocalizedRoute, normalizeLanguage } from '../config/routes';
 
 
 const TermsPage: React.FC = () => {
-  const { t, i18n } = useTranslation(['translation', 'legal']);
+  const { t, i18n } = useTranslation(['legal', 'translation']);
   const currentLang = useMemo(() => normalizeLanguage(i18n.language), [i18n.language]);
   const canonicalUrl = useMemo(
     () => `https://djzeneyer.com/${getLocalizedRoute('terms', currentLang).replace(/^\//, '')}`,
@@ -96,7 +96,7 @@ const TermsPage: React.FC = () => {
   return (
     <>
       <HeadlessSEO
-        title={`${t('legal.terms_page.title')} | ${t('common.artist_name')}`}
+        title={`${t('legal.terms_page.title')} | ${t('translation:common.artist_name')}`}
         description={t('legal.terms_page.subtitle')}
         url={canonicalUrl}
       />
@@ -180,9 +180,9 @@ const TermsPage: React.FC = () => {
               {t('legal.terms_page.questions_desc')}
             </p>
             <div className="space-y-2 text-text/80">
-              <p><strong>{t('common.artist_name')}</strong></p>
+              <p><strong>{t('translation:common.artist_name')}</strong></p>
               <p>{t('legal.terms_page.contact_company')}</p>
-              <p>{t('media_page.cnpj')}: {t('common.cnpj')}</p>
+              <p>{t('translation:media_page.cnpj')}: {t('translation:common.cnpj')}</p>
               <p>{t('legal.terms_page.contact_location')}</p>
               <a
                 href="mailto:contact@djzeneyer.com"

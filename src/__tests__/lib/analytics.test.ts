@@ -22,18 +22,24 @@ describe('Analytics Library', () => {
 
   describe('trackEvent', () => {
     it('does nothing if window is undefined', () => {
-      const originalWindow = global.window;
+      const originalWindow = globalThis.window;
       // @ts-expect-error Mocking window
-      delete global.window;
+      delete globalThis.window;
       
       expect(() => trackEvent('test_event')).not.toThrow();
       
-      global.window = originalWindow;
+      globalThis.window = originalWindow;
     });
 
     it('calls gtag if available', () => {
       window.gtag = vi.fn();
-      trackEvent('test_event', { prop: 'value', num: 1, bool: true, obj: {} as Record<string, unknown> });
+      trackEvent('test_event', {
+        prop: 'value',
+        num: 1,
+        bool: true,
+        // @ts-expect-error — objetos não são AnalyticsValue; o teste cobre o descarte em runtime
+        obj: {},
+      });
       
       expect(window.gtag).toHaveBeenCalledWith('event', 'test_event', {
         prop: 'value',

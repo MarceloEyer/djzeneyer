@@ -2,6 +2,7 @@
 
 import React, { useMemo } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
+import type { Variants } from 'framer-motion';
 import {
   Music2,
   Globe,
@@ -61,7 +62,7 @@ const PERFORMED_AT_EVENTS = [
   { name: 'Zouk in Rio', country: 'Brazil', flag: '🇧🇷', url: 'https://renatapecanha.wixsite.com/zoukinrio/c%C3%B3pia-artistas' },
 ] as const;
 
-const MILESTONE_VARIANTS = {
+const MILESTONE_VARIANTS: Variants = {
   hidden: { opacity: 0, y: 18, scale: 0.98 },
   visible: (index: number) => ({
     opacity: 1, y: 0, scale: 1,
@@ -86,7 +87,7 @@ const ITEM_VARIANTS = {
 // ============================================================================
 
 const AboutPage: React.FC = () => {
-  const { t, i18n } = useTranslation(['translation', 'about']);
+  const { t, i18n } = useTranslation(['about', 'translation']);
   const { artist } = useBranding();
   const prefersReducedMotion = useReducedMotion();
   const currentLang = useMemo(() => normalizeLanguage(i18n.language), [i18n.language]);
@@ -217,7 +218,7 @@ const AboutPage: React.FC = () => {
         description={t('about.seo.description')}
         url={currentUrl}
         image={`${artist.site.baseUrl}/images/og/zen-eyer-about-og.jpg`}
-        imageAlt={t('og.image_alt.about')}
+        imageAlt={t('translation:og.image_alt.about')}
         type="profile"
         schema={ABOUT_SCHEMA}
         keywords={t('about.seo.keywords')}
@@ -246,7 +247,7 @@ const AboutPage: React.FC = () => {
             <PageHeader 
               titlePart1={t('about.hero.title_part1', { ns: 'about', defaultValue: 'The' })}
               titlePart2={t('about.hero.title_part2', { ns: 'about', defaultValue: 'Journey' })}
-              breadcrumbs={[{ label: t('nav.about') }]}
+              breadcrumbs={[{ label: t('translation:nav.about') }]}
             />
             <motion.div
               initial={FADE_IN_UP_INITIAL}
@@ -515,7 +516,7 @@ const AboutPage: React.FC = () => {
                 {t('about.cta.desc')}
               </p>
               <motion.a
-                href={getDynamicWhatsAppUrl(artist.identity.whatsapp || ARTIST.contact.whatsapp.number, t('about.cta.whatsapp_msg'))}
+                href={getDynamicWhatsAppUrl(ARTIST.contact.whatsapp.number, t('about.cta.whatsapp_msg'))}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn btn-primary btn-lg inline-flex items-center gap-3 min-h-[44px]"

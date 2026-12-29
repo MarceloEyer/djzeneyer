@@ -8,18 +8,6 @@ import { prepareInitialRoute } from './utils/prepareInitialRoute';
 import './index.css';
 import './i18n';
 
-// Definição global da interface
-declare global {
-  interface Window {
-    wpData?: {
-      rootUrl?: string;
-      siteUrl?: string;
-      restUrl: string;
-      nonce: string;
-    };
-  }
-}
-
 initSiteTheme();
 
 const renderApp = () => {

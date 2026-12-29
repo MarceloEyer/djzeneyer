@@ -53,6 +53,7 @@ export interface WCProduct {
   type: string;
   status: string;
   short_description: string;
+  description?: string;
   images: ProductImage[];
   categories: ProductCategory[];
   stock_status: 'instock' | 'outofstock' | string;
@@ -61,9 +62,7 @@ export interface WCProduct {
   lang?: string;
 }
 
-export interface WCProductDetail extends WCProduct {
-  description?: string;
-}
+export type WCProductDetail = WCProduct;
 
 export interface ShopPageViewModel {
   products: WCProduct[];
@@ -214,7 +213,7 @@ export function extractLastPathSegment(path: string): string {
 const withProcessedEvents = (events: ZenBitEventListItem[], lang?: string): ZenBitEventListItem[] => {
   const eventsDetailRoute = getLocalizedRoute('events-detail', (lang || 'en') as Language);
   return events
-    .map(event => {
+    .map((event): ZenBitEventListItem | null => {
       const eventDate = new Date(event.starts_at);
       if (!Number.isFinite(eventDate.getTime())) return null;
       const identifier = event.canonical_path

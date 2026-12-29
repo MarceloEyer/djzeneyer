@@ -5,7 +5,7 @@ import { HeadlessSEO } from '../components/HeadlessSEO';
 import { getLocalizedRoute, normalizeLanguage } from '../config/routes';
 
 const PrivacyPolicyPage: React.FC = () => {
-  const { t, i18n } = useTranslation(['translation', 'privacy']);
+  const { t, i18n } = useTranslation(['privacy', 'translation']);
   const currentLang = useMemo(() => normalizeLanguage(i18n.language), [i18n.language]);
   const canonicalUrl = useMemo(
     () => `https://djzeneyer.com/${getLocalizedRoute('privacy', currentLang).replace(/^\//, '')}`,
@@ -150,9 +150,9 @@ const PrivacyPolicyPage: React.FC = () => {
               {t('privacy_page.contact_p1')}
             </p>
             <div className="space-y-2 text-text/80">
-              <p><strong>{t('common.legal_name')}</strong></p>
+              <p><strong>{t('translation:common.legal_name')}</strong></p>
               <p>{t('privacy_page.contact_name')}</p>
-              <p>{t('media_page.cnpj')}: {t('common.cnpj')}</p>
+              <p>{t('translation:media_page.cnpj')}: {t('translation:common.cnpj')}</p>
               <p>{t('privacy_page.contact_location')}</p>
               <a
                 href="mailto:contact@djzeneyer.com"

@@ -1,6 +1,6 @@
 export type PublishedWork = {
   type: 'Article' | 'Essay';
-  translationKey: string;
+  translationKey: keyof typeof import('../locales/en/translation.json')['published_works'];
   title: string;
   description: string;
   source: string;

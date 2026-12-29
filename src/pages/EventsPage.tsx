@@ -1,5 +1,7 @@
 import React, { memo, useState, useMemo, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
+import type { TFunction } from 'i18next';
+import type translation from '../locales/en/translation.json';
 import { HeadlessSEO } from '../components/HeadlessSEO';
 import { Breadcrumb } from '../components/Breadcrumb';
 import { useParams, Link, generatePath } from 'react-router-dom';
@@ -18,27 +20,27 @@ import { getDateTimeFormatter } from '../utils/date';
 import { Toast } from '../components/common/Toast';
 import NotFoundPage from './NotFoundPage';
 import type { ZenBitEventListItem, ZenBitEventDetail } from '../types/events';
-import type { EventSchemaData } from '../components/HeadlessSEO';
 
 // Static month keys stay at module scope to avoid reallocation on every render.
 const MONTH_NAMES = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'] as const;
 
-const COUNTRY_TRANSLATION_KEYS: Record<string, string> = {
-  Australia: 'australia',
-  Brazil: 'brazil',
-  Canada: 'canada',
-  Germany: 'germany',
-  Netherlands: 'netherlands',
-  Portugal: 'portugal',
-  Spain: 'spain',
-  Switzerland: 'switzerland',
-  'United States': 'united_states',
-  USA: 'united_states',
+type CountryKey = keyof typeof translation.countries;
+
+const COUNTRY_TRANSLATION_KEYS: Record<string, CountryKey> = {
+  Australia: 'Australia',
+  Brazil: 'Brazil',
+  Canada: 'Canada',
+  Germany: 'Germany',
+  Netherlands: 'Netherlands',
+  Portugal: 'Portugal',
+  Spain: 'Spain',
+  'United States': 'United States',
+  USA: 'United States',
 };
 
 const getLocalizedCountry = (
   country: string | undefined,
-  t: (key: string, options?: { defaultValue?: string }) => string,
+  t: TFunction<'translation'>,
 ): string => {
   if (!country) return '';
   const countryKey = COUNTRY_TRANSLATION_KEYS[country];
@@ -276,7 +278,7 @@ const EventListContent = ({ lang }: { lang: string }) => {
         url={`${origin}${getLocalizedRoute('events', lang as Language)}`}
         image={`${ARTIST.site.baseUrl}/images/og/zen-eyer-events-og.jpg`}
         imageAlt={t('og.image_alt.events_list')}
-        events={events as EventSchemaData[]}
+        events={events}
       />
       <div className="rounded-[2rem] border border-border/10 bg-surface/35 p-4 shadow-2xl shadow-black/10 sm:p-7 md:p-9">
       {/* Filter Bar */}
@@ -312,7 +314,7 @@ const EventListContent = ({ lang }: { lang: string }) => {
           const m = key.slice(5, 7);
 
           const monthShort = MONTH_NAMES[Number(m) - 1];
-          const name = t(`events_month_${monthShort}` as unknown as Parameters<typeof t>[0]);
+          const name = t(`events_month_${monthShort}`);
           return (
             <section key={key} className={groupIndex > 0 ? 'mt-12' : ''}>
               <h2 className="mb-8 flex items-center gap-4 text-xl font-bold text-text sm:text-2xl">

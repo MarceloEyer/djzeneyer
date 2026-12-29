@@ -82,7 +82,6 @@ i18n
     // EN e PT têm paridade de chaves (checada no CI); um fallback baixaria os dois idiomas.
     fallbackLng: false,
     debug: false,
-    showSupportNotice: false,
     supportedLngs: ['en', 'pt'],
     // Load the common namespace at startup. Routes preload their own namespaces.
     ns: ['translation'],

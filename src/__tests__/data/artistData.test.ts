@@ -6,14 +6,12 @@ describe('artistData canonical keys', () => {
   it('has social.YouTube with capital Y (not social.youtube)', () => {
     expect(ARTIST.social.YouTube).toBeDefined();
     expect(ARTIST.social.YouTube.url).toMatch(/youtube\.com/);
-    // @ts-expect-error — intentionally testing the wrong key does not exist
     expect((ARTIST.social as Record<string, unknown>).youtube).toBeUndefined();
   });
 
   it('has social.YouTubeMusic with capital Y and T (not social.youtubeMusic)', () => {
     expect(ARTIST.social.YouTubeMusic).toBeDefined();
     expect(ARTIST.social.YouTubeMusic.url).toMatch(/youtube\.com|music\.youtube/);
-    // @ts-expect-error — intentionally testing the wrong key does not exist
     expect((ARTIST.social as Record<string, unknown>).youtubeMusic).toBeUndefined();
   });
 

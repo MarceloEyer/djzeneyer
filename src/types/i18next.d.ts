@@ -7,6 +7,9 @@ import conduct from '../locales/en/conduct.json';
 import privacy from '../locales/en/privacy.json';
 import about from '../locales/en/about.json';
 import zentribe from '../locales/en/zentribe.json';
+import newsletter from '../locales/en/newsletter.json';
+import home from '../locales/en/home.json';
+import quiz from '../locales/en/quiz.json';
 
 declare module 'i18next' {
   interface CustomTypeOptions {
@@ -20,6 +23,9 @@ declare module 'i18next' {
       privacy: typeof privacy;
       about: typeof about;
       zentribe: typeof zentribe;
+      newsletter: typeof newsletter;
+      home: typeof home;
+      quiz: typeof quiz;
     };
     returnNull: false;
   }

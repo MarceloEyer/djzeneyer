@@ -1,4 +1,4 @@
-import '@testing-library/jest-dom';
+import '@testing-library/jest-dom/vitest';
 import { beforeAll, afterEach, afterAll } from 'vitest';
 import { server } from './mocks/server';
 
@@ -15,6 +15,6 @@ Object.defineProperty(window, 'wpData', {
 // Suppress prerender data so fetch functions always hit the network (MSW)
 Object.defineProperty(window, '__PRERENDER_DATA__', { value: undefined, writable: true });
 
-beforeAll(() => server.listen({ onUnhandledRequest: 'warn' }));
+beforeAll(() => server.listen({ onUnhandledFrame: 'warn' }));
 afterEach(() => server.resetHandlers());
 afterAll(() => server.close());

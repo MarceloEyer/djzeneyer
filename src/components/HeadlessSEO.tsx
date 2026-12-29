@@ -55,13 +55,16 @@ export interface PreloadItem {
   as: 'script' | 'style' | 'font' | 'fetch' | 'image';
   media?: string;
   type?: string;
-  crossOrigin?: string;
+  crossOrigin?: '' | 'anonymous' | 'use-credentials';
   fetchPriority?: 'high' | 'low' | 'auto';
   imageSrcSet?: string;
   imageSizes?: string;
 }
 
 export interface EventSchemaData {
+  event_id?: string;
+  canonical_url?: string;
+  url?: string;
   title?: string | { rendered?: unknown };
   name?: string;
   starts_at?: string;
@@ -77,7 +80,6 @@ export interface EventSchemaData {
   image?: string;
   description?: string;
   desc?: string;
-  [key: string]: unknown;
 }
 
 interface ZenSeoPluginData {

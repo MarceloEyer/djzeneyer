@@ -3,7 +3,7 @@
 
 export interface Festival {
   /** Key under hub_pages.zouk_festivals.about; only for events whose official page was checked. */
-  aboutKey?: string;
+  aboutKey?: keyof typeof import('../locales/en/translation.json')['hub_pages']['zouk_festivals']['about'];
   name: string;
   country: string;
   flag: string;

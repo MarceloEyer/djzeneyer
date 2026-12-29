@@ -12,7 +12,6 @@
 // Meta tags (title, robots, og:*): these ARE written to document.head
 // synchronously by react-helmet-async in jsdom, so we use document queries.
 
-import React from 'react';
 import { render } from '@testing-library/react';
 import { HelmetProvider } from 'react-helmet-async';
 import { MemoryRouter } from 'react-router-dom';
@@ -146,14 +145,14 @@ describe('BreadcrumbList @id generation', () => {
   it('last item @id has trailing slash — regression for LEARNINGS.md rule', () => {
     const items = buildBreadcrumbItems('/about-dj-zen-eyer/');
     expect(items).toHaveLength(1);
-    expect(items[0].item['@id']).toMatch(/\/$/, 'BreadcrumbList @id must end with /');
+    expect(items[0].item['@id'], 'BreadcrumbList @id must end with /').toMatch(/\/$/);
   });
 
   it('all items in a multi-level path have trailing slash', () => {
     const items = buildBreadcrumbItems('/zouk-events/2026-06-01-zen-eyer-12345678/');
     expect(items.length).toBeGreaterThanOrEqual(2);
     items.forEach((item) => {
-      expect(item.item['@id']).toMatch(/\/$/, `@id "${item.item['@id']}" missing trailing slash`);
+      expect(item.item['@id'], `@id "${item.item['@id']}" missing trailing slash`).toMatch(/\/$/);
     });
   });
 
