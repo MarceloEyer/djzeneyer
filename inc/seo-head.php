@@ -77,22 +77,26 @@ add_action('template_redirect', function () {
     $ids = get_posts(['meta_key' => '_wp_old_slug', 'meta_value' => $old, 'post_type' => 'post', 'post_status' => 'publish', 'numberposts' => -1, 'fields' => 'ids', 'lang' => '']);
     if (!$ids) return;
 
-    // Vários posts podem ter usado o slug: vale o do idioma da URL, depois a
-    // tradução dele. Sem nenhum dos dois, o próprio post atende as duas rotas.
+    // Só redireciona para um post publicado no idioma da URL: um dos que usaram
+    // o slug ou a tradução de um deles. Sem nenhum, a requisição segue normal.
     $requested = str_starts_with($path, '/pt/') ? 'pt' : 'en';
-    $same = function_exists('pll_get_post_language')
-        ? array_values(array_filter($ids, static fn($id) => pll_get_post_language($id) === $requested))
-        : [];
-    $target = $same[0] ?? $ids[0];
-    if (!$same && function_exists('pll_get_post')) {
-        $translation = pll_get_post($target, $requested);
-        if ($translation && get_post_status($translation) === 'publish') $target = $translation;
+    $candidates = $ids;
+    if (function_exists('pll_get_post')) {
+        foreach ($ids as $id) $candidates[] = pll_get_post($id, $requested);
     }
+    $target = 0;
+    foreach ($candidates as $id) {
+        if (!$id || get_post_status($id) !== 'publish') continue;
+        $lang = function_exists('pll_get_post_language') ? pll_get_post_language($id) : 'en';
+        if ($lang === $requested) {
+            $target = $id;
+            break;
+        }
+    }
+    if (!$target) return;
 
-    $lang = function_exists('pll_get_post_language') ? pll_get_post_language($target) : 'en';
     $base = preg_replace('#/pt$#', '', untrailingslashit(home_url()));
-    // O post pode servir as duas rotas; mantém o idioma pedido na URL.
-    $prefix = (str_starts_with($path, '/pt/') || $lang === 'pt') ? '/pt/lancamentos/' : '/releases/';
+    $prefix = $requested === 'pt' ? '/pt/lancamentos/' : '/releases/';
 
     wp_safe_redirect($base . $prefix . get_post_field('post_name', $target) . '/', 301);
     exit;
