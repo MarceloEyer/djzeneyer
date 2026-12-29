@@ -189,18 +189,12 @@
         {
             "key": "zouk-history",
             "en": "brazilian-zouk-history",
-            "pt": "historia-zouk-brasileiro",
-            "noindex": true,
-            "excludeFromSitemap": true,
-            "excludeFromPrerender": true
+            "pt": "historia-zouk-brasileiro"
         },
         {
             "key": "zouk-musicality",
             "en": "zouk-musicality-guide",
-            "pt": "guia-musicalidade-zouk",
-            "noindex": true,
-            "excludeFromSitemap": true,
-            "excludeFromPrerender": true
+            "pt": "guia-musicalidade-zouk"
         },
         {
             "key": "zouk-festivals",
@@ -210,10 +204,7 @@
         {
             "key": "artist-collaborations",
             "en": "collaborations",
-            "pt": "colaboracoes",
-            "noindex": true,
-            "excludeFromSitemap": true,
-            "excludeFromPrerender": true
+            "pt": "colaboracoes"
         },
         {
             "key": "release-detail",

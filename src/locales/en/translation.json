@@ -1190,13 +1190,29 @@
       "seo_title": "Brazilian Zouk History & Origins | DJ Zen Eyer",
       "seo_description": "Explore the rich history and origins of Brazilian Zouk dance and music, from Lambada to modern Cremosidade.",
       "breadcrumb": "History",
-      "h1": "Brazilian Zouk History"
+      "h1": "Brazilian Zouk History",
+      "intro": "Brazilian Zouk is a Brazilian partner dance that developed from Lambada roots and grew into its own musical and movement language.",
+      "origins_title": "Lambada roots",
+      "origins": "Brazilian Zouk took shape in Brazil in the early 1990s. Dancers kept elements of Lambada while adapting them to slower, differently structured music, including Zouk from the French Antilles.",
+      "transition_title": "A dance with its own language",
+      "transition": "The transition introduced elastic timing, pauses, body waves, controlled head movement and interpretation across longer musical phrases. The relationship with Lambada is historical, but the two dances are not interchangeable.",
+      "expansion_title": "From Brazil to the world",
+      "expansion": "Pioneers such as Adílio Porto, Renata Peçanha and Jaime Arôxa helped develop the technique, embrace and body language. Teachers later carried Brazilian Zouk to new countries, while the music expanded to contemporary songs, R&B, electronic productions, edits and remixes.",
+      "encyclopedia_link": "Read the Brazilian Zouk Encyclopedia"
     },
     "zouk_musicality": {
       "seo_title": "Brazilian Zouk Musicality & Rhythms | DJ Zen Eyer",
       "seo_description": "A definitive guide to Brazilian Zouk musicality, rhythms, BPM, and the Cremosidade style by DJ Zen Eyer.",
       "breadcrumb": "Musicality",
-      "h1": "Zouk Musicality Guide"
+      "h1": "Zouk Musicality Guide",
+      "intro": "Musicality in Brazilian Zouk is the practice of listening, interpreting and responding to the shape of a song together with a partner.",
+      "listening_title": "Listen beyond the beat",
+      "listening": "A musical response can follow rhythm, melody, vocals, percussion, texture, accents, silence, tension and release. Good DJ choices leave room for dancers to interpret instead of forcing one energy level through the whole set.",
+      "bpm_title": "Timing and BPM",
+      "bpm": "Zen Eyer's usual sets sit around 65–85 BPM, within a broader Brazilian Zouk floor context of roughly 60–95 BPM. BPM is a reference, not a substitute for phrasing, groove, dynamics or the comfort of the people dancing.",
+      "cremosidade_title": "Cremosidade as a listening goal",
+      "cremosidade": "Cremosidade is a community word for a smooth, fluid and connected feeling. In a set, that can mean giving a phrase time to breathe, shaping transitions carefully and choosing music that supports connection on the floor.",
+      "encyclopedia_link": "Explore musicality terms in the Encyclopedia"
     },
     "zouk_festivals": {
       "seo_title": "Global Brazilian Zouk Festivals Directory | DJ Zen Eyer",
@@ -1217,10 +1233,18 @@
       }
     },
     "artist_collaborations": {
-      "seo_title": "Artist Collaborations & Interviews | DJ Zen Eyer",
-      "seo_description": "Interviews and collaborations with Zouk artists, producers, and dancers.",
+      "seo_title": "Artist Collaborations & Remixes | DJ Zen Eyer",
+      "seo_description": "Zen Eyer's collaborations in Brazilian Zouk: the official Kaysha \"Don't Stop\" remix and connections with the wider dance scene.",
       "breadcrumb": "Collaborations",
-      "h1": "Artist Collaborations"
+      "h1": "Artist Collaborations",
+      "intro": "Zen Eyer's collaborations connect DJing, remixing and Brazilian Zouk culture.",
+      "kaysha_title": "Kaysha — Don't Stop Remix",
+      "kaysha": "Zen Eyer remixed Kaysha's \"Don't Stop\" for the official Don't Stop (Remixes) release. The version keeps Kaysha's Caribbean identity while reshaping the track for a smoother Brazilian Zouk partner-dance reading.",
+      "community_title": "A scene built through exchange",
+      "community": "The wider Brazilian Zouk scene is shaped by dancers, DJs, producers, teachers and organizers. Zen Eyer's public biography documents work with Renata Peçanha's DJ team and an ongoing connection to the Rio Zouk Congress.",
+      "work_title": "Music as the meeting point",
+      "work": "A collaboration may be a remix, a release, a set, an interview or a shared dance-floor project. The common thread is practical: respect the original work, understand the dancers' needs and let the music create connection.",
+      "music_link": "Listen to Zen Eyer's music and remixes"
     }
   },
   "published_works": {
