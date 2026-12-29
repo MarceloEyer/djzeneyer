@@ -18,11 +18,32 @@ add_filter('pll_rel_hreflang_attributes', function ($hreflangs) {
         return $hreflangs;
     }
 
-    return array_map(static function ($url) {
+    $hreflangs = array_map(static function ($url) {
         $url = strtok($url, '?');
         return preg_replace('#/pt/shop/?$#', '/pt/loja/', $url);
     }, $hreflangs);
+
+    // Match the headless PT shop, without altering other WooCommerce pages.
+    if (function_exists('is_shop') && is_shop()) {
+        $hreflangs = djz_shop_hreflangs($hreflangs);
+    }
+    return $hreflangs;
 });
+
+/** Align the native shop's labels with the headless PT shop. */
+function djz_shop_hreflangs(array $hreflangs): array
+{
+    if (isset($hreflangs['pt'])) {
+        if (!isset($hreflangs['pt-BR'])) {
+            $hreflangs['pt-BR'] = $hreflangs['pt'];
+        }
+        unset($hreflangs['pt']);
+    }
+    if (!empty($hreflangs['en']) && !empty($hreflangs['pt-BR'])) {
+        $hreflangs['x-default'] = $hreflangs['en'];
+    }
+    return $hreflangs;
+}
 
 // O WordPress publica posts na raiz (/slug/), mas o app os exibe em
 // /releases/ e /pt/lancamentos/. Sem este 301 a raiz responde 404.
