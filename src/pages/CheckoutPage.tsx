@@ -107,9 +107,12 @@ const CheckoutPage: React.FC = () => {
         payment_method: paymentMethod,
       });
 
-      if (data.payment_result?.redirect_url) {
+      // Métodos offline (bacs, cod) apontam para a página "order-received" do
+      // WooCommerce, que o front headless não tem: o sucesso é exibido aqui.
+      const redirectUrl = data.payment_result?.redirect_url;
+      if (redirectUrl && !redirectUrl.includes('/order-received/')) {
         window.location.href = safeRedirect(
-          data.payment_result.redirect_url,
+          redirectUrl,
           getLocalizedRoute('shop', currentLang)
         );
       } else {
@@ -121,6 +124,11 @@ const CheckoutPage: React.FC = () => {
       }
     } catch (error) {
       logger.error('CHECKOUT_PAGE', 'Checkout error', { error: String(error) });
+      // Sem resposta legível (rede caiu, 502 em HTML) o pedido pode ter sido criado.
+      if (error instanceof TypeError || error instanceof SyntaxError) {
+        alert(t('common.checkout.unconfirmed_error'));
+        return;
+      }
       alert(error instanceof Error ? error.message : t('common.checkout.generic_error'));
     }
   };

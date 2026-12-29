@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { StoreCartSchema } from '../../lib/storeCart';
 import CheckoutPage from '../../pages/CheckoutPage';
@@ -19,7 +19,9 @@ vi.mock('../../hooks/useAuthenticatedQueries', () => ({
 }));
 vi.mock('../../hooks/useMutations', () => ({
   useSubmitOrderMutation: () => ({ mutateAsync: submit, isPending: false }),
-  useClearCartMutation: () => ({ mutate: vi.fn() }),
+  useClearCartMutation: () => ({
+    mutate: (_: unknown, options: { onSettled: () => void }) => options.onSettled(),
+  }),
 }));
 
 const buildCart = (methods: string[]) =>
@@ -87,6 +89,28 @@ describe('CheckoutPage', () => {
     expect(screen.queryByDisplayValue('cod')).toBeNull();
     submitForm();
     expect(submit).toHaveBeenLastCalledWith(expect.objectContaining({ payment_method: 'bacs' }));
+  });
+
+  it('mostra o sucesso em vez de navegar para order-received', async () => {
+    submit.mockResolvedValue({
+      payment_result: { redirect_url: 'https://djzeneyer.com/checkout/order-received/7/?key=k' },
+    });
+    state.cart = buildCart(['bacs']);
+    render(view());
+    submitForm();
+
+    expect(await screen.findByText('common.checkout.success_title')).toBeTruthy();
+  });
+
+  it('avisa para conferir o e-mail quando a resposta se perde, sem reenviar', async () => {
+    submit.mockRejectedValue(new TypeError('Failed to fetch'));
+    const alert = vi.spyOn(window, 'alert').mockImplementation(() => {});
+    state.cart = buildCart(['bacs']);
+    render(view());
+    submitForm();
+
+    await waitFor(() => expect(alert).toHaveBeenCalledWith('common.checkout.unconfirmed_error'));
+    expect(submit).toHaveBeenCalledTimes(1);
   });
 
   it('não envia quando não há método disponível', () => {

@@ -132,7 +132,9 @@ export const useSubmitOrderMutation = () =>
       if (!res.ok) throw new Error((data as { message?: string }).message || 'Checkout failed');
       return data as { payment_result?: { redirect_url?: string } };
     },
-    onSuccess: () => {
+    // Também em caso de erro: se o pedido foi criado e a resposta se perdeu, o
+    // carrinho recarregado vem vazio e o botão deixa de permitir um segundo envio.
+    onSettled: () => {
       invalidateQueries.cart();
     },
   });
