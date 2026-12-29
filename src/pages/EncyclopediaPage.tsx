@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowLeft, BookOpen, ChevronRight, ExternalLink, Search, Sparkles } from 'lucide-react';
 import { useTranslation, Trans } from 'react-i18next';
+import encyclopedia from '../locales/en/encyclopedia.json';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { Breadcrumb } from '../components/Breadcrumb';
 import { HeadlessSEO } from '../components/HeadlessSEO';
@@ -24,8 +25,16 @@ const HERO_VARIANTS = {
 
 const CATEGORY_ORDER: EncyclopediaCategory[] = ['fundamentals', 'history', 'styles', 'music', 'eventFormats', 'culture'];
 
+type EncyclopediaTerms = typeof encyclopedia['terms'];
+type SectionedTermKey = {
+  [K in keyof EncyclopediaTerms]: EncyclopediaTerms[K] extends { sections: unknown } ? K : never;
+}[keyof EncyclopediaTerms];
+
+// EN e PT têm paridade de chaves, então o JSON em inglês vale para os dois idiomas.
+const hasSections = (key: keyof EncyclopediaTerms): key is SectionedTermKey => 'sections' in encyclopedia.terms[key];
+
 const EncyclopediaHubPage: React.FC = () => {
-  const { t, i18n } = useTranslation(['translation', 'encyclopedia']);
+  const { t, i18n } = useTranslation(['encyclopedia', 'translation']);
   const [query, setQuery] = useState('');
   const currentLang = useMemo(() => normalizeLanguage(i18n.language), [i18n.language]);
   const prefersReducedMotion = useReducedMotion();
@@ -90,7 +99,7 @@ const EncyclopediaHubPage: React.FC = () => {
         breadcrumb: {
           '@type': 'BreadcrumbList',
           itemListElement: [
-            { '@type': 'ListItem', position: 1, name: t('nav.home'), item: ARTIST.site.baseUrl },
+            { '@type': 'ListItem', position: 1, name: t('translation:nav.home'), item: ARTIST.site.baseUrl },
             { '@type': 'ListItem', position: 2, name: t('nav_label', { ns: 'encyclopedia' }), item: pageUrl },
           ],
         },
@@ -260,7 +269,7 @@ interface EncyclopediaTermPageProps {
 }
 
 const EncyclopediaTermPage: React.FC<EncyclopediaTermPageProps> = ({ term }) => {
-  const { t, i18n } = useTranslation(['translation', 'encyclopedia']);
+  const { t, i18n } = useTranslation(['encyclopedia', 'translation']);
   const currentLang = useMemo(() => normalizeLanguage(i18n.language), [i18n.language]);
   const prefersReducedMotion = useReducedMotion();
   const hubPath = getLocalizedRoute('encyclopedia', currentLang);
@@ -272,7 +281,9 @@ const EncyclopediaTermPage: React.FC<EncyclopediaTermPageProps> = ({ term }) => 
   const shortAnswer = t(`terms.${term.key}.short`, { ns: 'encyclopedia' });
   const body = t(`terms.${term.key}.body`, { ns: 'encyclopedia' });
   const question = t(`terms.${term.key}.question`, { ns: 'encyclopedia' });
-  const rawSections: unknown = t(`terms.${term.key}.sections`, { ns: 'encyclopedia', returnObjects: true });
+  const rawSections: unknown = hasSections(term.key)
+    ? t(`terms.${term.key}.sections`, { ns: 'encyclopedia', returnObjects: true })
+    : undefined;
   const sections = Array.isArray(rawSections) ? (rawSections as Array<{ heading: string; text: string }>) : [];
   const updatedLabel = term.updated
     ? t('detail.updated', {
@@ -323,7 +334,7 @@ const EncyclopediaTermPage: React.FC<EncyclopediaTermPageProps> = ({ term }) => 
         breadcrumb: {
           '@type': 'BreadcrumbList',
           itemListElement: [
-            { '@type': 'ListItem', position: 1, name: t('nav.home'), item: ARTIST.site.baseUrl },
+            { '@type': 'ListItem', position: 1, name: t('translation:nav.home'), item: ARTIST.site.baseUrl },
             { '@type': 'ListItem', position: 2, name: t('nav_label', { ns: 'encyclopedia' }), item: hubUrl },
             { '@type': 'ListItem', position: 3, name: termName, item: pageUrl },
           ],

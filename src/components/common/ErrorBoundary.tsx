@@ -1,4 +1,4 @@
-import React, { Component, ErrorInfo, ReactNode } from 'react';
+import { Component, ErrorInfo, ReactNode } from 'react';
 import { withTranslation, WithTranslation } from 'react-i18next';
 import { recoverFromChunkLoadError } from '../../utils/chunkRecovery';
 
@@ -49,7 +49,7 @@ class ErrorBoundaryBase extends Component<Props, State> {
               <p className="text-muted-foreground mb-4">
                 {t('error_boundary.description')}
               </p>
-              {process.env.NODE_ENV === 'development' && this.state.error && (
+              {import.meta.env.DEV && this.state.error && (
                 <div className="mt-4 p-4 bg-background/50 rounded-lg text-left overflow-auto max-h-48 text-xs text-error font-mono">
                   {this.state.error.message}
                 </div>

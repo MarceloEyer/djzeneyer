@@ -3,6 +3,7 @@
 
 import React, { useMemo, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import type { Transition } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { X, Mail, Lock, User, Loader2, AlertCircle, Eye, EyeOff } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
@@ -23,7 +24,6 @@ interface AuthModalProps {
 interface FormErrors {
   email?: string;
   password?: string;
-  password?: string;
   username?: string;
 }
 
@@ -40,7 +40,7 @@ const OVERLAY_EXIT = { opacity: 0 };
 const MODAL_INITIAL = { opacity: 0, scale: 0.95, y: 20 };
 const MODAL_ANIMATE = { opacity: 1, scale: 1, y: 0 };
 const MODAL_EXIT = { opacity: 0, scale: 0.95, y: 20 };
-const MODAL_TRANSITION = { type: 'spring', duration: 0.5, bounce: 0.3 };
+const MODAL_TRANSITION: Transition = { type: 'spring', duration: 0.5, bounce: 0.3 };
 
 const ERROR_INITIAL = { opacity: 0, height: 0 };
 const ERROR_ANIMATE = { opacity: 1, height: 'auto' };

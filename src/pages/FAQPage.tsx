@@ -60,14 +60,14 @@ const FAQItem = memo<{
 ));
 FAQItem.displayName = 'FAQItem';
 
-const CATEGORIES = ['djzeneyer', 'music', 'booking', 'community'];
-const FAQ_QUESTIONS = ['q1', 'q2', 'q3', 'q4', 'q5'];
+const CATEGORIES = ['djzeneyer', 'music', 'booking', 'community'] as const;
+const FAQ_QUESTIONS = ['q1', 'q2', 'q3', 'q4', 'q5'] as const;
 
 // ============================================================================
 // COMPONENTE PRINCIPAL
 // ============================================================================
 const FAQPage: React.FC = () => {
-  const { t, i18n } = useTranslation(['translation', 'faq', 'about']);
+  const { t, i18n } = useTranslation(['faq', 'about', 'translation']);
   const location = useLocation();
   const [openIndex, setOpenIndex] = useState<string | null>(null);
 
@@ -203,7 +203,7 @@ const FAQPage: React.FC = () => {
         >
           <h3 className="text-2xl font-display font-bold mb-6">{t('faq.not_found')}</h3>
           <div className="flex flex-col sm:flex-row justify-center gap-4">
-            <a href={`https://wa.me/${ARTIST.contact.whatsapp.number}?text=${encodeURIComponent(t('about.cta.whatsapp_msg'))}`} target="_blank" rel="noopener noreferrer" className="btn btn-primary px-8 py-3 rounded-full font-bold flex items-center justify-center gap-2 transition-transform hover:scale-105">
+            <a href={`https://wa.me/${ARTIST.contact.whatsapp.number}?text=${encodeURIComponent(t('about:about.cta.whatsapp_msg'))}`} target="_blank" rel="noopener noreferrer" className="btn btn-primary px-8 py-3 rounded-full font-bold flex items-center justify-center gap-2 transition-transform hover:scale-105">
               <Mic2 size={18} /> {t('faq.cta_whatsapp')}
             </a>
             <a href={`mailto:${ARTIST.contact.email}`} className="btn btn-outline px-8 py-3 rounded-full font-bold flex items-center justify-center gap-2 border border-border/30 hover:bg-text/10 transition-transform hover:scale-105">

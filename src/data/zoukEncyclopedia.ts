@@ -1,13 +1,16 @@
 export type EncyclopediaCategory = 'fundamentals' | 'history' | 'styles' | 'music' | 'eventFormats' | 'culture';
 
+type EncyclopediaLocale = typeof import('../locales/en/encyclopedia.json');
+export type EncyclopediaTermKey = keyof EncyclopediaLocale['terms'];
+
 export interface EncyclopediaTerm {
-  key: string;
+  key: EncyclopediaTermKey;
   category: EncyclopediaCategory;
-  relatedTerms?: string[];
+  relatedTerms?: EncyclopediaTermKey[];
   /** ISO date of the last editorial revision; shown on the page and sent as dateModified. */
   updated?: string;
   sources?: Array<{
-    labelKey: string;
+    labelKey: keyof EncyclopediaLocale['sources'];
     url: string;
   }>;
 }

@@ -38,7 +38,7 @@ const VIEWPORT_ONCE = { once: true, amount: 0.15 };
 
 // ─── Component ────────────────────────────────────────────────────────────────
 const PhilosophyPage: React.FC = () => {
-  const { t, i18n } = useTranslation(['translation', 'about']);
+  const { t, i18n } = useTranslation(['about', 'translation']);
   const currentLang = useMemo(() => normalizeLanguage(i18n.language), [i18n.language]);
   const pageUrl = `${ARTIST.site.baseUrl}${getLocalizedRoute('philosophy', currentLang)}`;
 
@@ -49,8 +49,8 @@ const PhilosophyPage: React.FC = () => {
         '@type': 'Article',
         '@id': `${pageUrl}#article`,
         url: pageUrl,
-        headline: t('philosophy.page_title'),
-        description: t('philosophy.cremosidade_desc'),
+        headline: t('translation:philosophy.page_title'),
+        description: t('translation:philosophy.cremosidade_desc'),
         author: {
           '@type': 'Person',
           '@id': `${ARTIST.site.baseUrl}/#artist`,
@@ -62,7 +62,7 @@ const PhilosophyPage: React.FC = () => {
           name: ARTIST.identity.stageName,
         },
         about: [
-          { '@type': 'Thing', name: 'Cremosidade', description: t('philosophy_page.cremosidade_desc') },
+          { '@type': 'Thing', name: 'Cremosidade', description: t('translation:philosophy_page.cremosidade_desc') },
           { '@type': 'MusicGenre', name: 'Brazilian Zouk' },
         ],
         speakable: {
@@ -73,8 +73,8 @@ const PhilosophyPage: React.FC = () => {
         breadcrumb: {
           '@type': 'BreadcrumbList',
           itemListElement: [
-            { '@type': 'ListItem', position: 1, name: t('nav.home'), item: `${ARTIST.site.baseUrl}${getLocalizedRoute('home', currentLang)}` },
-            { '@type': 'ListItem', position: 2, name: t('philosophy.page_title'), item: pageUrl },
+            { '@type': 'ListItem', position: 1, name: t('translation:nav.home'), item: `${ARTIST.site.baseUrl}${getLocalizedRoute('home', currentLang)}` },
+            { '@type': 'ListItem', position: 2, name: t('translation:philosophy.page_title'), item: pageUrl },
           ],
         },
       },
@@ -84,11 +84,11 @@ const PhilosophyPage: React.FC = () => {
   return (
     <>
       <HeadlessSEO
-        title={`${t('philosophy.page_title')} | ${ARTIST.identity.stageName}`}
-        description={t('philosophy.cremosidade_desc')}
+        title={`${t('translation:philosophy.page_title')} | ${ARTIST.identity.stageName}`}
+        description={t('translation:philosophy.cremosidade_desc')}
         url={pageUrl}
         schema={philosophySchema}
-        leadAnswer={t('philosophy_page.hero_subtitle')}
+        leadAnswer={t('translation:philosophy_page.hero_subtitle')}
       />
 
       <div className="min-h-screen bg-background text-text">
@@ -107,11 +107,11 @@ const PhilosophyPage: React.FC = () => {
             variants={HERO_VARIANTS}
           >
             <div className="flex justify-center">
-              <Breadcrumb items={[{ label: t('philosophy.page_title') }]} className="mb-6" />
+              <Breadcrumb items={[{ label: t('translation:philosophy.page_title') }]} className="mb-6" />
             </div>
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/15 border border-primary/30 text-primary text-xs font-bold uppercase tracking-[0.2em] mb-8">
               <Sparkles className="w-3.5 h-3.5" />
-              {t('philosophy_page.manifesto_badge')}
+              {t('translation:philosophy_page.manifesto_badge')}
             </div>
 
             <h1 className="text-3xl sm:text-5xl md:text-7xl font-black font-display mb-6 leading-none tracking-tight">
@@ -121,7 +121,7 @@ const PhilosophyPage: React.FC = () => {
             </h1>
 
             <p className="text-base sm:text-lg md:text-xl text-text/60 max-w-2xl mx-auto leading-relaxed" data-speakable>
-              {t('philosophy_page.hero_subtitle')}
+              {t('translation:philosophy_page.hero_subtitle')}
             </p>
           </motion.div>
         </section>
@@ -168,10 +168,10 @@ const PhilosophyPage: React.FC = () => {
                 </div>
                 <div className="text-xs font-bold text-primary/50 uppercase tracking-[0.3em] mb-2">01</div>
                 <h2 className="text-xl font-black uppercase tracking-[0.15em] text-text mb-4">
-                  {t('philosophy_page.style_title')}
+                  {t('translation:philosophy_page.style_title')}
                 </h2>
                 <p className="text-text/70 leading-relaxed text-sm sm:text-base">
-                  {t('philosophy_page.style_desc')}
+                  {t('translation:philosophy_page.style_desc')}
                 </p>
               </motion.div>
 
@@ -186,10 +186,10 @@ const PhilosophyPage: React.FC = () => {
                 </div>
                 <div className="text-xs font-bold text-accent/50 uppercase tracking-[0.3em] mb-2">02</div>
                 <h2 className="text-xl font-black uppercase tracking-[0.15em] text-text mb-4">
-                  {t('philosophy_page.connection')}
+                  {t('translation:philosophy_page.connection')}
                 </h2>
                 <p className="text-text/70 leading-relaxed text-sm sm:text-base">
-                  {t('philosophy_page.connection_desc')}
+                  {t('translation:philosophy_page.connection_desc')}
                 </p>
               </motion.div>
 
@@ -204,10 +204,10 @@ const PhilosophyPage: React.FC = () => {
                 </div>
                 <div className="text-xs font-bold text-primary/50 uppercase tracking-[0.3em] mb-2">03</div>
                 <h2 className="text-xl font-black uppercase tracking-[0.15em] text-text mb-4">
-                  {t('philosophy_page.flow')}
+                  {t('translation:philosophy_page.flow')}
                 </h2>
                 <p className="text-text/70 leading-relaxed text-sm sm:text-base">
-                  {t('philosophy_page.flow_desc')}
+                  {t('translation:philosophy_page.flow_desc')}
                 </p>
               </motion.div>
             </motion.div>
@@ -227,11 +227,11 @@ const PhilosophyPage: React.FC = () => {
               <div className="absolute top-0 right-0 w-64 h-64 bg-primary/20 blur-[100px] -mr-32 -mt-32 pointer-events-none" aria-hidden />
               <div className="relative z-10">
                 <h3 className="text-3xl sm:text-4xl md:text-5xl font-black font-display mb-4 tracking-tighter uppercase italic">
-                  {t('philosophy_page.cremosidade_title')}
+                  {t('translation:philosophy_page.cremosidade_title')}
                 </h3>
                 <div className="h-1 w-16 sm:w-20 bg-primary mb-6 sm:mb-8" />
                 <p className="text-lg sm:text-xl md:text-2xl text-text/80 leading-relaxed max-w-3xl">
-                  {t('philosophy_page.cremosidade_desc')}
+                  {t('translation:philosophy_page.cremosidade_desc')}
                 </p>
               </div>
             </motion.div>
@@ -252,11 +252,11 @@ const PhilosophyPage: React.FC = () => {
                 variants={FADE_UP_VARIANTS}
               >
                 <h4 className="text-2xl sm:text-3xl font-black font-display uppercase tracking-widest text-text/90">
-                  {t('philosophy_page.the_source')}
+                  {t('translation:philosophy_page.the_source')}
                 </h4>
                 <div className="h-0.5 w-12 bg-primary/50" />
                 <p className="text-base sm:text-lg text-text/60 leading-relaxed">
-                  {t('philosophy_page.the_source_desc')}
+                  {t('translation:philosophy_page.the_source_desc')}
                 </p>
               </motion.div>
 
@@ -273,11 +273,11 @@ const PhilosophyPage: React.FC = () => {
                   <div className="flex items-center gap-3 mb-4">
                     <span className="w-2.5 h-2.5 rounded-full bg-primary animate-pulse" />
                     <span className="text-xs font-bold text-primary uppercase tracking-[0.25em]">
-                      {t('philosophy_page.coming_soon_title')}
+                      {t('translation:philosophy_page.coming_soon_title')}
                     </span>
                   </div>
                   <p className="text-text/60 leading-relaxed text-sm sm:text-base">
-                    {t('philosophy_page.coming_soon_desc')}
+                    {t('translation:philosophy_page.coming_soon_desc')}
                   </p>
                 </div>
               </motion.div>

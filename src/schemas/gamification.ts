@@ -19,6 +19,7 @@ export const ZenGameRankRequirementSchema = z.object({
 
 const ZenGameRankItemSchema = z.object({
   id: z.number(),
+  menu_order: z.number().catch(0),
   title: z.string(),
   image: phpImageField,
 }).catchall(z.unknown());

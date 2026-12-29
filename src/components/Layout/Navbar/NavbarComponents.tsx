@@ -15,7 +15,7 @@ export interface MenuItemData {
     ID: number;
     safeUrl: string;
     safeTitle: string;
-    visuals: { icon: JSX.Element; color: string; bg: string };
+    visuals: { icon: React.JSX.Element; color: string; bg: string };
     target?: string;
     [key: string]: unknown;
 }

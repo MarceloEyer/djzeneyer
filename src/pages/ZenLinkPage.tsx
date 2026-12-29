@@ -174,7 +174,7 @@ const ZenLinkPageComponent = () => {
       key: 'whatsapp',
       label: 'WhatsApp',
       url: safeUrl(
-        getDynamicWhatsAppUrl(artist.identity.whatsapp || ARTIST.contact.whatsapp.number, t('zenlink.whatsapp_message')),
+        getDynamicWhatsAppUrl(ARTIST.contact.whatsapp.number, t('zenlink.whatsapp_message')),
         '/',
       ),
       internal: false,
@@ -187,7 +187,7 @@ const ZenLinkPageComponent = () => {
       internal: false,
       icon: <Mail className="h-4 w-4" />,
     },
-  ].filter((link) => link.url !== '/'), [artist.identity.whatsapp, lang, t]);
+  ].filter((link) => link.url !== '/'), [lang, t]);
 
   const renderBlock = (block: MainBlock) => {
     const inner = (
