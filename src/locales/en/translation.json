@@ -146,6 +146,7 @@
       "select_payment": "Please select a payment method.",
       "error_failed": "Checkout failed",
       "generic_error": "An error occurred during checkout.",
+      "unconfirmed_error": "We couldn't confirm your order. Before trying again, check your email so you don't buy twice.",
       "success_title": "Order Confirmed!",
       "success_desc": "Thank you for your purchase. You will receive an email confirmation shortly.",
       "back_shop": "Return to Shop",
