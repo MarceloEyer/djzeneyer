@@ -223,7 +223,7 @@ const PressKitPage: React.FC = () => {
         imageAlt={t('og.image_alt.press')}
         preload={[
           {
-            href: '/images/artist/dj-zen-eyer-smiling-at-deck.jpg',
+            href: '/images/artist/dj-zen-eyer-smiling-at-deck.webp',
             as: 'image',
             fetchPriority: 'high',
           },
@@ -285,7 +285,7 @@ const PressKitPage: React.FC = () => {
                     whileHover={SUBTLE_SCALE_HOVER}
                   >
                     <img
-                      src="/images/artist/dj-zen-eyer-smiling-at-deck.jpg"
+                      src="/images/artist/dj-zen-eyer-smiling-at-deck.webp"
                       alt="Zen Eyer"
                       className="h-full w-full object-cover grayscale transition-all duration-700 group-hover:grayscale-0"
                       loading="eager"
