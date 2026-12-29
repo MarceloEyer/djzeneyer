@@ -62,6 +62,30 @@ add_action('template_redirect', function () {
     exit;
 }, 2);
 
+// Slug trocado: /pt/lancamentos/antigo/ passa para o endereço atual. O
+// redirect nativo do WordPress só cobre a URL na raiz, não as rotas do app.
+add_action('template_redirect', function () {
+    if (is_admin() || is_preview()) return;
+
+    $path = (string) strtok($_SERVER['REQUEST_URI'] ?? '/', '?');
+    if (!preg_match('#^/(?:releases|pt/lancamentos)/([^/]+)/?$#', $path, $match)) return;
+
+    $old = sanitize_title($match[1]);
+    // Um post atual com esse slug tem prioridade sobre o histórico.
+    if (get_posts(['name' => $old, 'post_type' => 'post', 'post_status' => 'publish', 'fields' => 'ids', 'lang' => ''])) return;
+
+    $ids = get_posts(['meta_key' => '_wp_old_slug', 'meta_value' => $old, 'post_type' => 'post', 'post_status' => 'publish', 'numberposts' => 1, 'fields' => 'ids', 'lang' => '']);
+    if (!$ids) return;
+
+    $lang = function_exists('pll_get_post_language') ? pll_get_post_language($ids[0]) : 'en';
+    $base = preg_replace('#/pt$#', '', untrailingslashit(home_url()));
+    // O post pode servir as duas rotas; mantém o idioma pedido na URL.
+    $prefix = (str_starts_with($path, '/pt/') || $lang === 'pt') ? '/pt/lancamentos/' : '/releases/';
+
+    wp_safe_redirect($base . $prefix . get_post_field('post_name', $ids[0]) . '/', 301);
+    exit;
+}, 2);
+
 // Impede o "palpite de 404" do WordPress de devolver /releases/slug/ para a
 // raiz, o que formaria um loop com o redirect acima.
 add_filter('do_redirect_guess_404_permalink', function ($do_guess) {
