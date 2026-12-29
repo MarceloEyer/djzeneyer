@@ -74,15 +74,27 @@ add_action('template_redirect', function () {
     // Um post atual com esse slug tem prioridade sobre o histórico.
     if (get_posts(['name' => $old, 'post_type' => 'post', 'post_status' => 'publish', 'fields' => 'ids', 'lang' => ''])) return;
 
-    $ids = get_posts(['meta_key' => '_wp_old_slug', 'meta_value' => $old, 'post_type' => 'post', 'post_status' => 'publish', 'numberposts' => 1, 'fields' => 'ids', 'lang' => '']);
+    $ids = get_posts(['meta_key' => '_wp_old_slug', 'meta_value' => $old, 'post_type' => 'post', 'post_status' => 'publish', 'numberposts' => -1, 'fields' => 'ids', 'lang' => '']);
     if (!$ids) return;
 
-    $lang = function_exists('pll_get_post_language') ? pll_get_post_language($ids[0]) : 'en';
+    // Vários posts podem ter usado o slug: vale o do idioma da URL, depois a
+    // tradução dele. Sem nenhum dos dois, o próprio post atende as duas rotas.
+    $requested = str_starts_with($path, '/pt/') ? 'pt' : 'en';
+    $same = function_exists('pll_get_post_language')
+        ? array_values(array_filter($ids, static fn($id) => pll_get_post_language($id) === $requested))
+        : [];
+    $target = $same[0] ?? $ids[0];
+    if (!$same && function_exists('pll_get_post')) {
+        $translation = pll_get_post($target, $requested);
+        if ($translation && get_post_status($translation) === 'publish') $target = $translation;
+    }
+
+    $lang = function_exists('pll_get_post_language') ? pll_get_post_language($target) : 'en';
     $base = preg_replace('#/pt$#', '', untrailingslashit(home_url()));
     // O post pode servir as duas rotas; mantém o idioma pedido na URL.
     $prefix = (str_starts_with($path, '/pt/') || $lang === 'pt') ? '/pt/lancamentos/' : '/releases/';
 
-    wp_safe_redirect($base . $prefix . get_post_field('post_name', $ids[0]) . '/', 301);
+    wp_safe_redirect($base . $prefix . get_post_field('post_name', $target) . '/', 301);
     exit;
 }, 2);
 
