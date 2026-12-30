@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
   AI_CRAWL_CACHE_EXPRESSION,
+  AI_CRAWL_UNCACHED_PATHS,
   assertAiCrawlCacheRuleSafety,
   buildAiCrawlCacheRule,
   PUBLIC_HTML_CACHE_EXPRESSION,
@@ -33,6 +34,14 @@ test('cache rule respects origin TTL and enables cache deception armor', () => {
   assert.equal(rule.action_parameters.edge_ttl.mode, 'respect_origin');
   assert.equal(rule.action_parameters.browser_ttl.mode, 'respect_origin');
   assert.equal(rule.action_parameters.cache_key.cache_deception_armor, true);
+});
+
+test('AI-Crawl rule skips /pt/shop, whose redirect depends on the query', () => {
+  assert.deepEqual(AI_CRAWL_UNCACHED_PATHS, ['/pt/shop', '/pt/shop/']);
+  assert.ok(AI_CRAWL_CACHE_EXPRESSION.includes('(not http.request.uri.path in {"/pt/shop" "/pt/shop/"})'));
+  assertAiCrawlCacheRuleSafety(buildAiCrawlCacheRule());
+  const previous = AI_CRAWL_CACHE_EXPRESSION.replace(' and (not http.request.uri.path in {"/pt/shop" "/pt/shop/"})', '');
+  assert.throws(() => assertAiCrawlCacheRuleSafety({ expression: previous }), /\/pt\/shop/);
 });
 
 test('prerender replaces the CSP placeholder with hashes for every inline script', () => {

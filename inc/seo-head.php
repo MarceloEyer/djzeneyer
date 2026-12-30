@@ -45,6 +45,67 @@ function djz_shop_hreflangs(array $hreflangs): array
     return $hreflangs;
 }
 
+// /pt/shop/ é a cópia Woo/Polylang de /pt/loja/ (o canonical já aponta para
+// lá). Servida com 200, ela aponta hreflang para /shop/, que não aponta de
+// volta para ela: o Ahrefs acusa "Missing reciprocal hreflang". Um 301 tira a
+// cópia do rastreio. Com query (?add-to-cart, ?orderby) a página segue normal.
+add_action('template_redirect', function () {
+    if (is_admin() || is_preview() || !empty($_GET)) return;
+    if (!in_array($_SERVER['REQUEST_METHOD'] ?? 'GET', ['GET', 'HEAD'], true)) return;
+
+    $path = (string) strtok($_SERVER['REQUEST_URI'] ?? '/', '?');
+    if (rtrim($path, '/') !== '/pt/shop') return;
+
+    // Em requisição PT, home_url() já termina em /pt: usar a raiz do site.
+    $base = preg_replace('#/pt$#', '', untrailingslashit(home_url()));
+    wp_safe_redirect($base . '/pt/loja/', 301);
+    exit;
+}, 1);
+
+// A loja do app linka /pt/loja/produto/{slug} e /shop/product/{slug}, mas
+// essas rotas não são prerenderizadas: acesso direto (e crawler) recebe 404.
+// Envia para a página nativa do produto no idioma da URL. A navegação dentro
+// do app não passa pelo servidor e continua igual.
+add_action('template_redirect', function () {
+    if (is_admin() || is_preview()) return;
+    if (!in_array($_SERVER['REQUEST_METHOD'] ?? 'GET', ['GET', 'HEAD'], true)) return;
+
+    $path = (string) strtok($_SERVER['REQUEST_URI'] ?? '/', '?');
+    if (!preg_match('#^/(pt/loja/produto|shop/product)/([^/]+)/?$#', $path, $match)) return;
+
+    // Slug que vira vazio no sanitize faria get_posts() ignorar o filtro.
+    $slug = sanitize_title($match[2]);
+    if ($slug === '') return;
+
+    $requested = $match[1] === 'pt/loja/produto' ? 'pt' : 'en';
+    $ids = get_posts([
+        'name' => $slug,
+        'post_type' => 'product',
+        'post_status' => 'publish',
+        'numberposts' => 1,
+        'fields' => 'ids',
+        'lang' => '',
+    ]);
+    if (!$ids) return;
+
+    $target = (int) $ids[0];
+    if (function_exists('pll_get_post')) {
+        $translated = (int) pll_get_post($target, $requested);
+        if ($translated && get_post_status($translated) === 'publish') {
+            $target = $translated;
+        }
+    }
+
+    $product = function_exists('wc_get_product') ? wc_get_product($target) : null;
+    if (!$product) return;
+
+    $url = $product->get_permalink();
+    if (!$url) return;
+
+    wp_safe_redirect($url, 301);
+    exit;
+}, 1);
+
 // O WordPress publica posts na raiz (/slug/), mas o app os exibe em
 // /releases/ e /pt/lancamentos/. Sem este 301 a raiz responde 404.
 add_action('template_redirect', function () {
