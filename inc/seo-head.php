@@ -73,9 +73,13 @@ add_action('template_redirect', function () {
     $path = (string) strtok($_SERVER['REQUEST_URI'] ?? '/', '?');
     if (!preg_match('#^/(pt/loja/produto|shop/product)/([^/]+)/?$#', $path, $match)) return;
 
+    // Slug que vira vazio no sanitize faria get_posts() ignorar o filtro.
+    $slug = sanitize_title($match[2]);
+    if ($slug === '') return;
+
     $requested = $match[1] === 'pt/loja/produto' ? 'pt' : 'en';
     $ids = get_posts([
-        'name' => sanitize_title($match[2]),
+        'name' => $slug,
         'post_type' => 'product',
         'post_status' => 'publish',
         'numberposts' => 1,
@@ -92,7 +96,10 @@ add_action('template_redirect', function () {
         }
     }
 
-    $url = get_permalink($target);
+    $product = function_exists('wc_get_product') ? wc_get_product($target) : null;
+    if (!$product) return;
+
+    $url = $product->get_permalink();
     if (!$url) return;
 
     wp_safe_redirect($url, 301);
