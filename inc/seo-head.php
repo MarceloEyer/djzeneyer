@@ -56,7 +56,9 @@ add_action('template_redirect', function () {
     $path = (string) strtok($_SERVER['REQUEST_URI'] ?? '/', '?');
     if (rtrim($path, '/') !== '/pt/shop') return;
 
-    wp_safe_redirect(djz_frontend_url('/pt/loja/'), 301);
+    // Em requisição PT, home_url() já termina em /pt: usar a raiz do site.
+    $base = preg_replace('#/pt$#', '', untrailingslashit(home_url()));
+    wp_safe_redirect($base . '/pt/loja/', 301);
     exit;
 }, 1);
 
