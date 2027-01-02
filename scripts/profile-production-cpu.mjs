@@ -30,6 +30,7 @@ const browser = await puppeteer.launch({
   headless: true,
   args: ['--no-sandbox', '--disable-setuid-sandbox'],
 });
+let failures = 0;
 try {
   for (const [index, url] of urls.entries()) {
     for (let run = 1; run <= 3; run++) {
@@ -72,6 +73,9 @@ try {
           url, run, cpuThrottle: 4, timing, topSelfTime,
         }, null, 2));
         console.log(name, url, 'profile saved');
+      } catch (error) {
+        failures++;
+        console.error('Profile failed', url, 'run', run, String(error));
       } finally {
         await context.close();
       }
@@ -80,4 +84,5 @@ try {
 } finally {
   await browser.close();
 }
+if (failures > 0) process.exitCode = 1;
 
