@@ -264,6 +264,12 @@
 /* ========================================
    UTILITY CLASSES
    ======================================== */
+@utility animate-fade-up {
+  animation: fade-up 0.6s ease-out both;
+}
+@utility animate-fade-down {
+  animation: fade-down 0.4s ease-out both;
+}
 @layer utilities {
   .safe-html-contrast strong,
   .safe-html-contrast b,
@@ -326,12 +332,6 @@
   }
   .animate-glow {
     animation: glow 2s ease-in-out infinite alternate;
-  }
-  .animate-fade-up {
-    animation: fade-up 0.6s ease-out both;
-  }
-  .animate-fade-down {
-    animation: fade-down 0.4s ease-out both;
   }
   @keyframes glow {
     from {
