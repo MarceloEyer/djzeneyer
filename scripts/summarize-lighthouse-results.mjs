@@ -191,7 +191,7 @@ function buildSummary(lhrs) {
       (b.audits?.['total-blocking-time']?.numericValue ?? 0) - (a.audits?.['total-blocking-time']?.numericValue ?? 0))[0];
     const tasks = worst?.audits?.['long-tasks']?.details?.items ?? [];
     if (!tasks.length) continue;
-    lines.push('', 'Tarefas longas observadas na execução de maior TBT em ' + shortUrl(url) + ' (durações do trace):');
+    lines.push('', 'Tarefas longas na execução de maior TBT em ' + shortUrl(url) + ' (durações podem ser simuladas):');
     for (const task of [...tasks].sort((a, b) => b.duration - a.duration).slice(0, 3)) {
       let source = 'Sem atribuição';
       try { source = new URL(task.url).pathname.split('/').pop() || 'Documento'; } catch { /* sem URL */ }
@@ -199,7 +199,7 @@ function buildSummary(lhrs) {
       lines.push('- ' + source + ' · ' + Math.round(task.duration) + ' ms');
     }
   }
-  lines.push('', '_TBT pode usar simulação; durações de tarefas são observadas e a URL não identifica a função culpada._', '');
+  lines.push('', '_TBT e durações de tarefas podem usar simulação; a URL não identifica a função culpada._', '');
 
   const problems = [];
   for (const [url, runs] of groups) {
