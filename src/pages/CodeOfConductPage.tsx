@@ -10,7 +10,7 @@ const FADE_UP_INITIAL = { opacity: 0, y: 20 };
 const FADE_UP_ANIMATE = { opacity: 1, y: 0 };
 
 const CodeOfConductPage: React.FC = () => {
-  const { t, i18n } = useTranslation(['translation', 'conduct']);
+  const { t, i18n } = useTranslation(['conduct', 'translation']);
   const currentLang = useMemo(() => normalizeLanguage(i18n.language), [i18n.language]);
   const lastUpdated = t('conduct_page.last_updated_date');
   const canonicalUrl = useMemo(
@@ -105,7 +105,7 @@ const CodeOfConductPage: React.FC = () => {
   return (
     <>
       <HeadlessSEO
-        title={`${t('conduct_page.title')} | ${t('common.artist_name')}`}
+        title={`${t('conduct_page.title')} | ${t('translation:common.artist_name')}`}
         description={t('conduct_page.subtitle')}
         url={canonicalUrl}
       />

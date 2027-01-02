@@ -1,5 +1,6 @@
 import React, { memo, useMemo, useState, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
+import type { TFunction } from 'i18next';
 import { useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { HeadlessSEO } from '../components/HeadlessSEO';
@@ -56,7 +57,7 @@ const MediaKitCard = memo<{
   description: string;
   path: string;
   isExternal?: boolean;
-  t: (key: string) => string;
+  t: TFunction<'translation'>;
 }>(({ icon, title, description, path, isExternal, t }) => (
   <motion.a
     href={path}
@@ -119,7 +120,7 @@ const PressKitPage: React.FC = () => {
   );
 
   const whatsappUrl = useMemo(
-    () => `https://wa.me/${artist.identity.whatsapp || '5521987413091'}?text=${encodeURIComponent(t('presskit.contact.whatsapp_message'))}`,
+    () => `https://wa.me/${ARTIST.contact.whatsapp.number}?text=${encodeURIComponent(t('presskit.contact.whatsapp_message'))}`,
     [t, artist]
   );
 
@@ -183,28 +184,28 @@ const PressKitPage: React.FC = () => {
     () => [
       {
         title: t('presskit.media.photos'),
-        desc: t('presskit.media.photos_desc'),
+        description: t('presskit.media.photos_desc'),
         path: pressLinks.photos,
         icon: <ImageIcon size={32} />,
         isExternal: true
       },
       {
         title: t('presskit.media.bio'),
-        desc: t('presskit.media.bio_desc'),
+        description: t('presskit.media.bio_desc'),
         path: pressLinks.epk,
         icon: <FileText size={32} />,
         isExternal: false
       },
       {
         title: t('presskit.media.markdown'),
-        desc: t('presskit.media.markdown_desc'),
+        description: t('presskit.media.markdown_desc'),
         path: pressLinks.epkMd,
         icon: <FileText size={32} />,
         isExternal: false
       },
       {
         title: t('presskit.media.logos'),
-        desc: t('presskit.media.logos_desc'),
+        description: t('presskit.media.logos_desc'),
         path: pressLinks.logos,
         icon: <Music2 size={32} />,
         isExternal: false
@@ -223,7 +224,7 @@ const PressKitPage: React.FC = () => {
         imageAlt={t('og.image_alt.press')}
         preload={[
           {
-            href: '/images/artist/dj-zen-eyer-smiling-at-deck.jpg',
+            href: '/images/artist/dj-zen-eyer-smiling-at-deck.webp',
             as: 'image',
             fetchPriority: 'high',
           },
@@ -285,7 +286,7 @@ const PressKitPage: React.FC = () => {
                     whileHover={SUBTLE_SCALE_HOVER}
                   >
                     <img
-                      src="/images/artist/dj-zen-eyer-smiling-at-deck.jpg"
+                      src="/images/artist/dj-zen-eyer-smiling-at-deck.webp"
                       alt="Zen Eyer"
                       className="h-full w-full object-cover grayscale transition-all duration-700 group-hover:grayscale-0"
                       loading="eager"
@@ -375,7 +376,7 @@ const PressKitPage: React.FC = () => {
               </div>
 
               <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-                {(artist.festivals || EMPTY_FESTIVAL_ARRAY).slice(0, 9).map((festival: { name: string; country: string; date: string; flag: string }, index: number) => (
+                {(artist.festivals || EMPTY_FESTIVAL_ARRAY).slice(0, 9).map((festival, index) => (
                   <motion.div
                     key={index}
                     whileHover={SUBTLE_SCALE_HOVER}

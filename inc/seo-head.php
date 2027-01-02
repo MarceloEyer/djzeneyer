@@ -18,11 +18,93 @@ add_filter('pll_rel_hreflang_attributes', function ($hreflangs) {
         return $hreflangs;
     }
 
-    return array_map(static function ($url) {
+    $hreflangs = array_map(static function ($url) {
         $url = strtok($url, '?');
         return preg_replace('#/pt/shop/?$#', '/pt/loja/', $url);
     }, $hreflangs);
+
+    // Match the headless PT shop, without altering other WooCommerce pages.
+    if (function_exists('is_shop') && is_shop()) {
+        $hreflangs = djz_shop_hreflangs($hreflangs);
+    }
+    return $hreflangs;
 });
+
+/** Align the native shop's labels with the headless PT shop. */
+function djz_shop_hreflangs(array $hreflangs): array
+{
+    if (isset($hreflangs['pt'])) {
+        if (!isset($hreflangs['pt-BR'])) {
+            $hreflangs['pt-BR'] = $hreflangs['pt'];
+        }
+        unset($hreflangs['pt']);
+    }
+    if (!empty($hreflangs['en']) && !empty($hreflangs['pt-BR'])) {
+        $hreflangs['x-default'] = $hreflangs['en'];
+    }
+    return $hreflangs;
+}
+
+// /pt/shop/ é a cópia Woo/Polylang de /pt/loja/ (o canonical já aponta para
+// lá). Servida com 200, ela aponta hreflang para /shop/, que não aponta de
+// volta para ela: o Ahrefs acusa "Missing reciprocal hreflang". Um 301 tira a
+// cópia do rastreio. Com query (?add-to-cart, ?orderby) a página segue normal.
+add_action('template_redirect', function () {
+    if (is_admin() || is_preview() || !empty($_GET)) return;
+    if (!in_array($_SERVER['REQUEST_METHOD'] ?? 'GET', ['GET', 'HEAD'], true)) return;
+
+    $path = (string) strtok($_SERVER['REQUEST_URI'] ?? '/', '?');
+    if (rtrim($path, '/') !== '/pt/shop') return;
+
+    // Em requisição PT, home_url() já termina em /pt: usar a raiz do site.
+    $base = preg_replace('#/pt$#', '', untrailingslashit(home_url()));
+    wp_safe_redirect($base . '/pt/loja/', 301);
+    exit;
+}, 1);
+
+// A loja do app linka /pt/loja/produto/{slug} e /shop/product/{slug}, mas
+// essas rotas não são prerenderizadas: acesso direto (e crawler) recebe 404.
+// Envia para a página nativa do produto no idioma da URL. A navegação dentro
+// do app não passa pelo servidor e continua igual.
+add_action('template_redirect', function () {
+    if (is_admin() || is_preview()) return;
+    if (!in_array($_SERVER['REQUEST_METHOD'] ?? 'GET', ['GET', 'HEAD'], true)) return;
+
+    $path = (string) strtok($_SERVER['REQUEST_URI'] ?? '/', '?');
+    if (!preg_match('#^/(pt/loja/produto|shop/product)/([^/]+)/?$#', $path, $match)) return;
+
+    // Slug que vira vazio no sanitize faria get_posts() ignorar o filtro.
+    $slug = sanitize_title($match[2]);
+    if ($slug === '') return;
+
+    $requested = $match[1] === 'pt/loja/produto' ? 'pt' : 'en';
+    $ids = get_posts([
+        'name' => $slug,
+        'post_type' => 'product',
+        'post_status' => 'publish',
+        'numberposts' => 1,
+        'fields' => 'ids',
+        'lang' => '',
+    ]);
+    if (!$ids) return;
+
+    $target = (int) $ids[0];
+    if (function_exists('pll_get_post')) {
+        $translated = (int) pll_get_post($target, $requested);
+        if ($translated && get_post_status($translated) === 'publish') {
+            $target = $translated;
+        }
+    }
+
+    $product = function_exists('wc_get_product') ? wc_get_product($target) : null;
+    if (!$product) return;
+
+    $url = $product->get_permalink();
+    if (!$url) return;
+
+    wp_safe_redirect($url, 301);
+    exit;
+}, 1);
 
 // O WordPress publica posts na raiz (/slug/), mas o app os exibe em
 // /releases/ e /pt/lancamentos/. Sem este 301 a raiz responde 404.
@@ -38,6 +120,46 @@ add_action('template_redirect', function () {
     $prefix = $lang === 'pt' ? '/pt/lancamentos/' : '/releases/';
 
     wp_safe_redirect($base . $prefix . $slug . '/', 301);
+    exit;
+}, 2);
+
+// Slug trocado: /pt/lancamentos/antigo/ passa para o endereço atual. O
+// redirect nativo do WordPress só cobre a URL na raiz, não as rotas do app.
+add_action('template_redirect', function () {
+    if (is_admin() || is_preview()) return;
+
+    $path = (string) strtok($_SERVER['REQUEST_URI'] ?? '/', '?');
+    if (!preg_match('#^/(?:releases|pt/lancamentos)/([^/]+)/?$#', $path, $match)) return;
+
+    $old = sanitize_title($match[1]);
+    // Um post atual com esse slug tem prioridade sobre o histórico.
+    if (get_posts(['name' => $old, 'post_type' => 'post', 'post_status' => 'publish', 'fields' => 'ids', 'lang' => ''])) return;
+
+    $ids = get_posts(['meta_key' => '_wp_old_slug', 'meta_value' => $old, 'post_type' => 'post', 'post_status' => 'publish', 'numberposts' => -1, 'fields' => 'ids', 'lang' => '']);
+    if (!$ids) return;
+
+    // Só redireciona para um post publicado no idioma da URL: um dos que usaram
+    // o slug ou a tradução de um deles. Sem nenhum, a requisição segue normal.
+    $requested = str_starts_with($path, '/pt/') ? 'pt' : 'en';
+    $candidates = $ids;
+    if (function_exists('pll_get_post')) {
+        foreach ($ids as $id) $candidates[] = pll_get_post($id, $requested);
+    }
+    $target = 0;
+    foreach ($candidates as $id) {
+        if (!$id || get_post_status($id) !== 'publish') continue;
+        $lang = function_exists('pll_get_post_language') ? pll_get_post_language($id) : 'en';
+        if ($lang === $requested) {
+            $target = $id;
+            break;
+        }
+    }
+    if (!$target) return;
+
+    $base = preg_replace('#/pt$#', '', untrailingslashit(home_url()));
+    $prefix = $requested === 'pt' ? '/pt/lancamentos/' : '/releases/';
+
+    wp_safe_redirect($base . $prefix . get_post_field('post_name', $target) . '/', 301);
     exit;
 }, 2);
 

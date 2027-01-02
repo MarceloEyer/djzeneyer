@@ -53,7 +53,7 @@ const MediaPage: React.FC = () => {
         title: t(`published_works.${work.translationKey}.title`),
         description: t(`published_works.${work.translationKey}.description`),
       })),
-      ...((artist?.mediaClipping || ARTIST.mediaClipping || EMPTY_CLIPPING_ARRAY) as MediaClippingItem[]),
+      ...((artist?.mediaClipping || ARTIST.mediaClipping || EMPTY_CLIPPING_ARRAY) as readonly MediaClippingItem[]),
     ];
 
     const byIdentity = new Map<string, MediaClippingListItem>();

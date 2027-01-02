@@ -1,5 +1,4 @@
 // Regression coverage for populated shop rows and their translation scope.
-import React from 'react';
 import { cleanup, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, describe, expect, it, vi } from 'vitest';

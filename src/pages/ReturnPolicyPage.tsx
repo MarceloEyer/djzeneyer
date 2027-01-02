@@ -5,7 +5,7 @@ import { ARTIST } from '../data/artistData';
 import { getLocalizedRoute, normalizeLanguage } from '../config/routes';
 
 const ReturnPolicyPage: React.FC = () => {
-  const { t, i18n } = useTranslation(['translation', 'legal']);
+  const { t, i18n } = useTranslation(['legal', 'translation']);
   const currentLang = useMemo(() => normalizeLanguage(i18n.language), [i18n.language]);
 
   return (

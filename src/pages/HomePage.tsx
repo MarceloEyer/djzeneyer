@@ -131,8 +131,8 @@ const HomePage: React.FC = () => {
   const festivalsHighlight = useMemo(() => (artist?.festivals || ARTIST.festivals).slice(0, 6), [artist?.festivals]);
   const stats = useMemo(() => ([
     ...STATS_BASE,
-    { value: `${artist?.stats?.countriesPlayed || ARTIST.stats.countriesPlayed}`, labelKey: 'stat_countries', icon: Globe },
-    { value: `${new Date().getFullYear() - (artist?.stats?.startingYear || ARTIST.stats.startingYear)}+`, labelKey: 'stat_years', icon: Sparkles },
+    { value: `${artist?.stats?.countriesPlayed || ARTIST.stats.countriesPlayed}`, labelKey: 'stat_countries' as const, icon: Globe },
+    { value: `${new Date().getFullYear() - (artist?.stats?.startingYear || ARTIST.stats.startingYear)}+`, labelKey: 'stat_years' as const, icon: Sparkles },
   ]), [artist?.stats?.countriesPlayed, artist?.stats?.startingYear]);
 
   // ⚡ Bolt: Memoize localized routes to avoid O(N) recalculations on every render

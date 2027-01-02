@@ -72,7 +72,7 @@ const TicketsPage: React.FC = () => {
                   transition={{ delay: index * 0.1 }}
                   className="bg-surface rounded-xl overflow-hidden border border-border/10 group hover:border-primary/50 transition-colors"
                 >
-                  <Link to={getLocalizedRoute(`/shop/product/${ticket.slug}`, i18n.language)} className="block relative aspect-video overflow-hidden">
+                  <Link to={getLocalizedRoute(`/shop/product/${ticket.slug}`, normalizeLanguage(i18n.language))} className="block relative aspect-video overflow-hidden">
                     <img
                       src={safeUrl(ticket.images[0]?.src, 'https://placehold.co/600x400/1a1a1a/ffffff?text=Event')}
                       alt={ticket.name}
@@ -103,7 +103,7 @@ const TicketsPage: React.FC = () => {
                       </div>
 
                       <Link
-                        to={getLocalizedRoute(`/shop/product/${ticket.slug}`, i18n.language)}
+                        to={getLocalizedRoute(`/shop/product/${ticket.slug}`, normalizeLanguage(i18n.language))}
                         className="btn btn-outline btn-sm rounded-full flex items-center gap-2"
                       >
                         {t('nav.about')} <ArrowRight size={16} />

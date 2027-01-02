@@ -10,6 +10,7 @@ import React, { memo } from 'react';
 import { TrendingUp, Star, Award, Zap } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
+import type { Variants } from 'framer-motion';
 import { getNumberFormatter } from '../../utils/number';
 
 interface UserStats {
@@ -25,7 +26,7 @@ interface UserStatsCardsProps {
   stats: UserStats;
 }
 
-const cardVariants = {
+const cardVariants: Variants = {
   hover: { y: -5, transition: { type: 'spring', stiffness: 400, damping: 10 } }
 };
 

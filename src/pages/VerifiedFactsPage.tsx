@@ -110,7 +110,7 @@ const VerifiedFactsPage: React.FC = () => {
               {t('verified_facts.citable_summary')}
             </p>
             <dl className="grid gap-4 sm:grid-cols-2">
-              {[
+              {([
                 ['canonical', ARTIST.identity.stageName],
                 ['aliases', 'DJ Zen Eyer, djzeneyer, zeneyer'],
                 ['legal', ARTIST.identity.fullName],
@@ -118,7 +118,7 @@ const VerifiedFactsPage: React.FC = () => {
                 ['genre', 'Brazilian Zouk'],
                 ['occupations', t('verified_facts.occupations_value')],
                 ['residence', 'Niterói, Rio de Janeiro, Brazil'],
-              ].map(([key, value]) => (
+              ] as const).map(([key, value]) => (
                 <div key={key} className="rounded-xl border border-border/8 bg-text/[0.03] p-4">
                   <dt className="mb-1 text-xs font-bold uppercase tracking-widest text-primary/80">
                     {t(`verified_facts.identity.${key}`)}

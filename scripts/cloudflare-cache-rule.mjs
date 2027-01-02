@@ -119,10 +119,19 @@ const AI_CRAWL_PRIVATE_COOKIES = [
   'woocommerce_',
 ];
 
+// /pt/shop/ responde 301 para /pt/loja/ só sem query (inc/seo-head.php); com
+// query segue a página nativa. Como esta regra ignora a query na chave, um 301
+// em cache atenderia /pt/shop/?orderby=... e um 200 esconderia o 301. A URL sem
+// query continua coberta pela regra principal, que exige query vazia.
+export const AI_CRAWL_UNCACHED_PATHS = ['/pt/shop', '/pt/shop/'];
+
+const AI_CRAWL_UNCACHED_PATHS_CONDITION = `(not http.request.uri.path in {${AI_CRAWL_UNCACHED_PATHS.map((path) => `"${path}"`).join(' ')}})`;
+
 export const AI_CRAWL_CACHE_EXPRESSION = [
   '(http.host eq "djzeneyer.com")',
   '(http.request.method in {"GET" "HEAD"})',
   '(not http.request.uri.query contains "rest_route=")',
+  AI_CRAWL_UNCACHED_PATHS_CONDITION,
   ...AI_CRAWL_PRIVATE_PATHS.map((path) => `not starts_with(http.request.uri.path, "${path}")`),
   ...AI_CRAWL_PRIVATE_COOKIES.map((cookie) => `not http.cookie contains "${cookie}"`),
 ].join(' and ');
@@ -164,6 +173,9 @@ export const assertAiCrawlCacheRuleSafety = (rule) => {
   }
   if (!expression.includes('not http.request.uri.query contains "rest_route="')) {
     throw new Error('Unsafe AI-Crawl cache rule: rest_route requests must not be cached');
+  }
+  if (!expression.includes(AI_CRAWL_UNCACHED_PATHS_CONDITION)) {
+    throw new Error('Unsafe AI-Crawl cache rule: /pt/shop redirect depends on the query and must not be cached here');
   }
   return true;
 };

@@ -177,6 +177,7 @@
       "select_payment": "Por favor, selecione um método de pagamento.",
       "error_failed": "Falha na finalização",
       "generic_error": "Ocorreu um erro durante o checkout.",
+      "unconfirmed_error": "Não foi possível confirmar o seu pedido. Antes de tentar de novo, confira seu e-mail para não comprar duas vezes.",
       "success_title": "Pedido Confirmado!",
       "success_desc": "Obrigado pela sua compra. Você receberá um e-mail de confirmação em breve.",
       "back_shop": "Voltar para a Loja",
@@ -1186,13 +1187,29 @@
       "seo_title": "História e Origens do Zouk Brasileiro | DJ Zen Eyer",
       "seo_description": "Explore a rica história e as origens do Zouk Brasileiro, do Lambada à Cremosidade moderna.",
       "breadcrumb": "História",
-      "h1": "História do Zouk Brasileiro"
+      "h1": "História do Zouk Brasileiro",
+      "intro": "O Zouk Brasileiro é uma dança a dois brasileira que se desenvolveu a partir das raízes da Lambada e ganhou sua própria linguagem musical e de movimento.",
+      "origins_title": "Raízes na Lambada",
+      "origins": "O Zouk Brasileiro tomou forma no Brasil no começo dos anos 1990. Dançarinos mantiveram elementos da Lambada e os adaptaram a músicas mais lentas e estruturadas de outra forma, incluindo o Zouk das Antilhas Francesas.",
+      "transition_title": "Uma linguagem própria",
+      "transition": "A transição trouxe elasticidade de tempo, pausas, ondas corporais, movimento de cabeça controlado e interpretação de frases musicais mais longas. A relação com a Lambada é histórica, mas as duas danças não são intercambiáveis.",
+      "expansion_title": "Do Brasil para o mundo",
+      "expansion": "Pioneiros como Adílio Porto, Renata Peçanha e Jaime Arôxa ajudaram a desenvolver a técnica, o abraço e a linguagem corporal. Depois, professores levaram o Zouk Brasileiro a novos países, enquanto a música se ampliou para canções contemporâneas, R&B, produções eletrônicas, edits e remixes.",
+      "encyclopedia_link": "Leia a Enciclopédia do Zouk Brasileiro"
     },
     "zouk_musicality": {
       "seo_title": "Musicalidade e Ritmos do Zouk Brasileiro | DJ Zen Eyer",
       "seo_description": "Um guia definitivo sobre musicalidade, ritmos, BPM e o estilo Cremosidade no Zouk Brasileiro por DJ Zen Eyer.",
       "breadcrumb": "Musicalidade",
-      "h1": "Guia de Musicalidade Zouk"
+      "h1": "Guia de Musicalidade Zouk",
+      "intro": "Musicalidade no Zouk Brasileiro é ouvir, interpretar e responder à forma de uma música junto com a parceria.",
+      "listening_title": "Ouça além da batida",
+      "listening": "A resposta musical pode acompanhar ritmo, melodia, vocais, percussão, textura, acentos, silêncio, tensão e resolução. Boas escolhas de DJ deixam espaço para interpretação, em vez de forçar um único nível de energia durante todo o set.",
+      "bpm_title": "Tempo e BPM",
+      "bpm": "Os sets habituais de Zen Eyer ficam em torno de 65–85 BPM, dentro de um contexto mais amplo de pista de Zouk Brasileiro de aproximadamente 60–95 BPM. BPM é uma referência, não substituto para fraseado, groove, dinâmica ou conforto de quem dança.",
+      "cremosidade_title": "Cremosidade como objetivo de escuta",
+      "cremosidade": "Cremosidade é uma palavra da comunidade para uma sensação suave, fluida e conectada. Num set, isso pode significar dar tempo para uma frase respirar, construir transições com cuidado e escolher músicas que apoiem a conexão na pista.",
+      "encyclopedia_link": "Explore os termos de musicalidade na Enciclopédia"
     },
     "zouk_festivals": {
       "seo_title": "Diretório de Festivais de Zouk Brasileiro | DJ Zen Eyer",
@@ -1213,10 +1230,18 @@
       }
     },
     "artist_collaborations": {
-      "seo_title": "Colaborações e Entrevistas com Artistas | DJ Zen Eyer",
-      "seo_description": "Entrevistas e colaborações com artistas, produtores e bailarinos de Zouk.",
+      "seo_title": "Colaborações e Remixes com Artistas | DJ Zen Eyer",
+      "seo_description": "Colaborações de Zen Eyer no Zouk Brasileiro: o remix oficial de \"Don't Stop\", de Kaysha, e conexões com a cena de dança.",
       "breadcrumb": "Colaborações",
-      "h1": "Colaborações com Artistas"
+      "h1": "Colaborações com Artistas",
+      "intro": "As colaborações de Zen Eyer conectam DJing, remixagem e cultura do Zouk Brasileiro.",
+      "kaysha_title": "Kaysha — Remix de Don't Stop",
+      "kaysha": "Zen Eyer remixou \"Don't Stop\", de Kaysha, para o lançamento oficial Don't Stop (Remixes). A versão mantém a identidade caribenha de Kaysha e adapta a faixa para uma leitura mais fluida na dança a dois do Zouk Brasileiro.",
+      "community_title": "Uma cena feita de troca",
+      "community": "A cena mais ampla do Zouk Brasileiro é formada por dançarinos, DJs, produtores, professores e organizadores. A biografia pública de Zen Eyer documenta seu trabalho no time de DJs de Renata Peçanha e sua conexão contínua com o Rio Zouk Congress.",
+      "work_title": "A música como ponto de encontro",
+      "work": "Uma colaboração pode ser um remix, um lançamento, um set, uma entrevista ou um projeto compartilhado na pista. O fio comum é prático: respeitar o trabalho original, entender as necessidades dos dançarinos e deixar a música criar conexão.",
+      "music_link": "Ouça as músicas e remixes de Zen Eyer"
     }
   },
   "published_works": {

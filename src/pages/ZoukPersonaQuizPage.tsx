@@ -25,8 +25,11 @@ interface PersonaResult {
   icon: React.ReactNode;
 }
 
+type QuestionId = keyof typeof import('../locales/en/quiz.json')['quiz']['questions'] extends `q${infer N extends number}` ? N : never;
+const OPTION_KEYS = ['o1', 'o2', 'o3', 'o4'] as const;
+
 interface Question {
-  id: number;
+  id: QuestionId;
   options: {
     points: Partial<Record<PersonaType, number>>;
   }[];
@@ -363,12 +366,12 @@ const ZoukPersonaQuizPage: React.FC = () => {
     generateStoryImage({
       gradient: result.gradient,
       emoji: result.emoji,
-      kicker: t('quiz.ui.story_kicker'),
+      kicker: t('quiz:quiz.ui.story_kicker'),
       title,
       subtitle: t(`quiz.personas.${result.id}.subtitle`),
       message: t('quiz.ui.you_are'),
-      slogan: t('quiz.ui.story_slogan'),
-      quizLabel: t('quiz.ui.story_cta'),
+      slogan: t('quiz:quiz.ui.story_slogan'),
+      quizLabel: t('quiz:quiz.ui.story_cta'),
       quizUrlDisplay: `djzeneyer.com${quizPath}`,
     })
       .then((blob) => {
@@ -487,7 +490,7 @@ const ZoukPersonaQuizPage: React.FC = () => {
                 </div>
 
                 <h2 className="text-2xl md:text-3xl font-bold mb-8 text-center">
-                  {t(`quiz.questions.q${QUESTIONS[currentQuestion].id}.text`)}
+                  {t(`quiz:quiz.questions.q${QUESTIONS[currentQuestion].id}.text`)}
                 </h2>
 
                 <div className="space-y-4">
@@ -499,7 +502,7 @@ const ZoukPersonaQuizPage: React.FC = () => {
                       onClick={() => handleAnswer(option.points)}
                       className="w-full p-4 text-left bg-background/50 hover:bg-text/10 rounded-xl border border-border/5 transition-colors flex items-center justify-between group"
                     >
-                      <span className="text-lg">{t(`quiz.questions.q${QUESTIONS[currentQuestion].id}.options.o${index + 1}`)}</span>
+                      <span className="text-lg">{t(`quiz:quiz.questions.q${QUESTIONS[currentQuestion].id}.options.${OPTION_KEYS[index]}`)}</span>
                       <ChevronRight className="opacity-0 group-hover:opacity-100 transition-opacity text-primary" />
                     </motion.button>
                   ))}
@@ -535,7 +538,7 @@ const ZoukPersonaQuizPage: React.FC = () => {
                     className="btn bg-text text-background hover:brightness-95 flex items-center justify-center gap-2 px-8 py-3.5 rounded-full font-bold transition-all"
                   >
                     <Share2 size={20} />
-                    {t('quiz.ui.share_story')}
+                    {t('quiz:quiz.ui.share_story')}
                   </button>
                   <button
                     onClick={downloadStory}
@@ -543,14 +546,14 @@ const ZoukPersonaQuizPage: React.FC = () => {
                     className="btn border border-border/30 hover:bg-text/10 text-text flex items-center justify-center gap-2 px-8 py-3.5 rounded-full font-bold transition-all disabled:opacity-40"
                   >
                     <Download size={20} />
-                    {t('quiz.ui.download_story')}
+                    {t('quiz:quiz.ui.download_story')}
                   </button>
                   <button
                     onClick={copyText}
                     className="btn border border-border/30 hover:bg-text/10 text-text flex items-center justify-center gap-2 px-8 py-3.5 rounded-full font-bold transition-all"
                   >
                     {copied ? <Check size={20} /> : <Copy size={20} />}
-                    {copied ? t('quiz.ui.copied') : t('quiz.ui.copy_text')}
+                    {copied ? t('quiz.ui.copied') : t('quiz:quiz.ui.copy_text')}
                   </button>
                 </div>
 

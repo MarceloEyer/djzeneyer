@@ -1,0 +1,9 @@
+{
+  "extends": "./tsconfig.app.json",
+  "compilerOptions": {
+    /* Testes rodam no Node (Vitest); o código do app não enxerga esses globais. */
+    "types": ["node"]
+  },
+  "include": ["src"],
+  "exclude": []
+}

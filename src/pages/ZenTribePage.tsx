@@ -12,7 +12,10 @@
 
 import React, { memo, useMemo } from 'react';
 import { motion } from 'framer-motion';
+import type { Variants } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
+import type { TFunction } from 'i18next';
+import type { WordPressUser } from '../services/authService';
 import { HeadlessSEO } from '../components/HeadlessSEO';
 import { Breadcrumb } from '../components/Breadcrumb';
 import { getLocalizedRoute, normalizeLanguage } from '../config/routes';
@@ -27,7 +30,18 @@ import { ARTIST } from '../data/artistData';
 /**
  * Schema.org Organization (Tribo Zen)
  */
-const getOrganizationSchema = (t: (key: string) => string) => ({
+type ZenTribeT = TFunction<readonly ['zentribe', 'translation']>;
+
+interface MembershipTier {
+  name: string;
+  price: string;
+  features: string[];
+  color: string;
+  icon: React.ReactNode;
+  popular: boolean;
+}
+
+const getOrganizationSchema = (t: ZenTribeT) => ({
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -78,7 +92,7 @@ const ACHIEVEMENTS_DATA = [
   { emoji: '🦋', titleKey: 'zenTribe.achievements.marketer.title', descKey: 'zenTribe.achievements.marketer.desc', unlocked: false },
   { emoji: '🎪', titleKey: 'zenTribe.achievements.legend.title', descKey: 'zenTribe.achievements.legend.desc', unlocked: false },
   { emoji: '⏱️', titleKey: 'zenTribe.achievements.streak.title', descKey: 'zenTribe.achievements.streak.desc', unlocked: false },
-];
+] as const;
 
 // ============================================================================
 // COMPONENTES AUXILIARES (MEMOIZADOS)
@@ -94,7 +108,7 @@ interface BenefitCardProps {
   color: string;
 }
 
-const BENEFIT_CARD_VARIANTS = {
+const BENEFIT_CARD_VARIANTS: Variants = {
   hidden: { y: 20, opacity: 0 },
   visible: {
     y: 0,
@@ -121,9 +135,9 @@ BenefitCard.displayName = 'BenefitCard';
  * MembershipCard - Card de tier de membership
  */
 interface MembershipCardProps {
-  tier: Record<string, unknown>;
-  user: Record<string, unknown> | null;
-  t: (key: string) => string;
+  tier: MembershipTier;
+  user: WordPressUser | null;
+  t: ZenTribeT;
 }
 
 const MembershipCard = memo(({ tier, user, t }: MembershipCardProps) => (
@@ -180,7 +194,7 @@ interface AchievementCardProps {
   title: string;
   description: string;
   unlocked: boolean;
-  t: (key: string) => string;
+  t: ZenTribeT;
 }
 
 const AchievementCard = memo(({ emoji, title, description, unlocked, t }: AchievementCardProps) => (
@@ -204,7 +218,7 @@ AchievementCard.displayName = 'AchievementCard';
 // COMPONENTE PRINCIPAL
 // ============================================================================
 const ZenTribePage: React.FC = () => {
-  const { t, i18n } = useTranslation(['translation', 'zentribe']);
+  const { t, i18n } = useTranslation(['zentribe', 'translation']);
   const currentLang = useMemo(() => normalizeLanguage(i18n.language), [i18n.language]);
   const { user } = useUser();
 
@@ -276,8 +290,8 @@ const ZenTribePage: React.FC = () => {
       {/* HEADLESS SEO (PADRÃO SSOT CORRETO) */}
       {/* ====================================================================== */}
       <HeadlessSEO
-        title={t('tribe_page_title')}
-        description={t('tribe_page_meta_desc')}
+        title={t('translation:tribe_page_title')}
+        description={t('translation:tribe_page_meta_desc')}
         url={currentUrl}
         image={ARTIST.site.baseUrl + "/images/zen-tribe-og.jpg"}
         type="website"
@@ -300,7 +314,7 @@ const ZenTribePage: React.FC = () => {
               transition={{ duration: 0.5 }}
             >
               <div className="flex justify-center">
-                <Breadcrumb items={[{ label: t('nav.tribe') }]} className="mb-6" />
+                <Breadcrumb items={[{ label: t('translation:nav.tribe') }]} className="mb-6" />
               </div>
               <div className="inline-block mb-4">
                 <div className="rounded-full border border-[#B1A47E]/70 bg-[#F3EBDD]/75 px-6 py-2 text-sm font-bold uppercase tracking-wider text-[#6F8F4E] shadow-sm shadow-[#B1A47E]/15">

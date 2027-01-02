@@ -250,7 +250,7 @@ const ReleaseDetailPage: React.FC = () => {
         imageHeight={1200}
         type="music.song"
         url={pageUrl}
-        schema={schema}
+        schema={schema ?? undefined}
         noindex={false}
       />
 
@@ -268,7 +268,7 @@ const ReleaseDetailPage: React.FC = () => {
 
           <Breadcrumb
             items={[
-              { label: t('music.pageTitle'), to: musicHubRoute },
+              { label: t('music.pageTitle'), path: musicHubRoute },
               { label: release.name },
             ]}
           />
